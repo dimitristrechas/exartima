@@ -1,0 +1,19 @@
+---
+description: Next.js public pages — semantics, Greek, accessibility
+globs: "app/**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# Exartima public Next.js
+
+- `<html lang="el">` on root layout
+- Semantic landmarks: `header`, `nav`, `main#main`, `footer`
+- One `h1` per page; logical heading order
+- Skip link to `#main` as first focusable
+- Search: accessible name + `aria-live="polite"` for results
+- STT mic: `aria-label`, keyboard operable, supplemental to typing
+- Footer link to `/αποποίηση-ευθύνης` on every page
+- Part page: «Έτσι το λένε στο συνεργείο» for aliases
+- Descriptive link text (part names on cards)
+
+See [docs/agent/frontend.md](../../docs/agent/frontend.md) and [docs/agent/a11y-aa.md](../../docs/agent/a11y-aa.md).

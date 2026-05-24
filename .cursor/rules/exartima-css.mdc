@@ -1,0 +1,18 @@
+---
+description: Native CSS conventions for Exartima public frontend
+globs: "**/*.css"
+alwaysApply: false
+---
+
+# Exartima CSS
+
+- **Native CSS only** on public site — no Tailwind, Bootstrap, CSS-in-JS
+- Use custom properties in `tokens.css` / `globals.css`
+- `:focus-visible` on all interactive elements
+- Respect `prefers-reduced-motion`
+- Min touch target 44×44px on mobile controls
+- Contrast: WCAG AA (4.5:1 text, 3:1 large UI)
+- CSS Modules for component scope: `Component.module.css`
+- Use logical properties where helpful (`margin-inline`)
+
+Payload admin UI: do not apply these rules.

@@ -1,0 +1,25 @@
+---
+description: Payload CMS collections and domain rules for Exartima
+globs: "**/payload.config.ts,src/payload/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Exartima Payload
+
+Collections: `categories`, `parts` (MVP); `content_reports` (Phase 2).
+
+## Domain enum
+
+`car` | `motorcycle` | `scooter` | `tool` | `construction` | `chorafi`
+
+v1 publishes **car** only.
+
+## Required behavior
+
+- `publishedAt` set when part first published
+- `image_alt_el` required when image present
+- `summary_el` max 160 characters
+- Single admin user; no public registration
+- Cloudinary for uploads
+
+Schema details: [docs/agent/payload-schema.md](../../docs/agent/payload-schema.md)

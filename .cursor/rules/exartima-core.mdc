@@ -1,0 +1,29 @@
+---
+description: Exartima core stack, Greek UI, brand voice, and PRD as source of truth
+alwaysApply: true
+---
+
+# Exartima core
+
+Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before large changes.
+
+## Stack (do not substitute)
+
+- Next.js + Payload CMS 3 on Hetzner VPS
+- Cloudinary images, Umami analytics
+- Native CSS on public site (no Tailwind/CSS-in-JS)
+- WCAG 2.1 **Level AA** on public UI
+
+## Product rules
+
+- Greek public UI only (`lang="el"`); friend tone (εσύ)
+- v1 domain: `car` only
+- No `/οροι-συνεργειου` — aliases on part pages + search
+- Part canonical URL: `/εξαρτήματα/:slug`
+- No commits unless user asks; no secrets in repo
+- **GitHub Flow** + **Conventional Commits** (`feat: …`); **Lefthook** pre-commit/pre-push — see PRD §10.1–10.3
+
+## Docs
+
+- Playbooks: `docs/agent/`
+- Content help: `exartima-write-part` skill
