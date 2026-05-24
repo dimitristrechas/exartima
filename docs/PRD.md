@@ -1,7 +1,7 @@
 # Exartima — Product Requirements Document
 
-**Version:** 0.1 (Phase 0)  
-**Status:** Pre-development — agent toolkit + PRD  
+**Version:** 0.2 (Phase 1)  
+**Status:** MVP in progress — Phase 0 (PRD + agent toolkit) complete  
 **Canonical agent entry:** [AGENTS.md](../AGENTS.md)
 
 ---
@@ -343,16 +343,18 @@ NEXT_PUBLIC_UMAMI_SCRIPT_URL=
 
 ## 11. Roadmap
 
-| Phase | Scope |
-|-------|--------|
-| **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit |
-| **1 (MVP)** | App, ~80 car parts, search, STT, legal, AA launch |
-| **2** | Content flags, `/ο/` redirects, more parts |
-| **3** | Moto/scooter + domain filter |
-| **4** | Tools (`tool`) |
-| **5** | Construction |
-| **6** | Farm (`chorafi`) |
-| **7+** | Optional: make/model, diagrams, cloud STT |
+| Phase | Scope | Status |
+|-------|--------|--------|
+| **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit | **Complete** |
+| **1 (MVP)** | App, ~80 car parts, search, STT, legal, AA launch | **In progress** |
+| **2** | Content flags, `/ο/` redirects, more parts | Planned |
+| **3** | Moto/scooter + domain filter | Planned |
+| **4** | Tools (`tool`) | Planned |
+| **5** | Construction | Planned |
+| **6** | Farm (`chorafi`) | Planned |
+| **7+** | Optional: make/model, diagrams, cloud STT | Future |
+
+Human-facing summary: [README.md](../README.md#product-phase).
 
 ---
 
@@ -368,6 +370,8 @@ NEXT_PUBLIC_UMAMI_SCRIPT_URL=
 ---
 
 ## 13. For AI implementers (Cursor & Codex)
+
+**Current phase:** **1 (MVP)** — Phase 0 complete. Follow MVP build order below; status table in [README.md](../README.md#product-phase).
 
 ### Tool matrix
 
@@ -405,6 +409,10 @@ NEXT_PUBLIC_UMAMI_SCRIPT_URL=
 | Home | Search dominant; 8–12 recent; AA pass |
 | Legal | `/αποποίηση-ευθύνης` in footer everywhere |
 | Admin | Single user; publish sets `publishedAt`; Cloudinary image |
+
+### README
+
+- [README.md](../README.md) must include a **Product phase** section: highlight the current phase, one-line status, and a roadmap table aligned with [§11](#11-roadmap). Agents update it when the project moves to a new phase.
 
 ### Canonical naming
 

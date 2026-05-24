@@ -10,6 +10,8 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 **Exartima** is a Greek-first web reference for car parts and garage slang. Users search or browse to learn what a part is and what their mechanic meant. v1 is **cars only** (`domain: car`). Educational only — not repair advice.
 
+**Product phase:** **1 (MVP)** in progress — Phase 0 complete (PRD + `docs/agent/` + `.cursor/` toolkit). Current status: [README.md](README.md#product-phase).
+
 ## Stack (fixed)
 
 | Layer | Choice |
@@ -127,6 +129,7 @@ Full DoD: PRD §13.
 ## Working agreements
 
 - PRD + this file override chat assumptions.
+- **[README.md](README.md)** always includes a **Product phase** overview (current phase + roadmap table); update it when advancing phases — see PRD §11.
 - Update this file when commands or paths change.
 - Prefer minimal diffs; match existing conventions.
 - Follow **GitHub Flow** and **Conventional Commits** (`feat: description`); respect **Lefthook** hooks.

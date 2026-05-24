@@ -27,3 +27,4 @@ Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before la
 
 - Playbooks: `docs/agent/`
 - Content help: `exartima-write-part` skill
+- **README.md** must include a **Product phase** overview: current phase, short status, and roadmap table (sync with [PRD §11](../../docs/PRD.md#11-roadmap)); update when phase changes
