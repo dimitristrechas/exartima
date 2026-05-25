@@ -13,7 +13,7 @@
 
 **Problem:** Greek drivers often hear informal or technical terms at garages (“μπουζί”, “δίσκος”, “ψαλίδι”) without knowing the official part name, what it does, or whether it matters for their car.
 
-**Solution:** A free, Greek-first web reference that:
+**Solution:** A free-at-launch, Greek-first web reference that:
 
 1. Lists **common universal parts** with short explanations and optional photos.
 2. Lets users **look up slang/shop terms** and land on the correct part entry.
@@ -60,7 +60,8 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ### Non-goals (v1)
 
-- Shopping, prices, suppliers, affiliate links.
+- Shopping, prices, suppliers, affiliate links (see [§14](#14-monetization-post-mvp) for optional later models).
+- Any monetization UI (ads, donate, sponsors) — deferred until post-MVP ([§14](#14-monetization-post-mvp)).
 - Repair guides, torque specs, fitment, OBD, maintenance schedules.
 - User accounts, comments, crowdsourced edits.
 - `/οροι-συνεργειου` or any separate A–Z garage-terms section.
@@ -353,6 +354,7 @@ NEXT_PUBLIC_UMAMI_SCRIPT_URL=
 | **5** | Construction | Planned |
 | **6** | Farm (`chorafi`) | Planned |
 | **7+** | Optional: make/model, diagrams, cloud STT | Future |
+| **8** | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future |
 
 Human-facing summary: [README.md](../README.md#product-phase).
 
@@ -364,7 +366,8 @@ Human-facing summary: [README.md](../README.md#product-phase).
 - Wrong alias mapping → Phase 2 flags.
 - STT Greek accuracy varies by browser.
 - Legal text: adapt Appendix D; consider counsel before scale.
-- Open: production domain, Umami co-location, CI vs manual deploy, cookie banner.
+- Open: production domain, Umami co-location, CI vs manual deploy, cookie banner (required if display ads or non-essential trackers — [§14](#14-monetization-post-mvp)).
+- Monetization vs trust: ads or sponsors near educational copy can feel like upsell; keep editorial firewall ([§14](#14-monetization-post-mvp)).
 - Resolved: GitHub Flow, Conventional Commits, Lefthook hooks, Biome for lint/format (§10.1–10.4).
 
 ---
@@ -419,6 +422,69 @@ Human-facing summary: [README.md](../README.md#product-phase).
 - Part slug: lowercase Greek transliteration or descriptive, e.g. `mpouzi`, `takakia-frenon`.
 - Category slug: e.g. `frena`, `kinitiras`.
 - Routes: Greek path segments as in §7.
+
+---
+
+## 14. Monetization (post-MVP)
+
+**MVP (Phases 0–1):** No revenue features — no display ads, no «στήριξε» / Buy Me a Coffee block, no affiliate or sponsor modules. Umami analytics only ([§10](#10-infrastructure-tooling--styling)). Keeps launch focused on content, AA, and trust.
+
+**Goal (later):** Cover hosting (Hetzner), Cloudinary, domain, and solo-author time **without** turning Exartima into a shop or repair upsell site. Revenue must stay secondary to the educational reference.
+
+### 14.1 Principles
+
+| Principle | Rule |
+|-----------|------|
+| Trust | Monetization never changes part copy, search ranking, or alias mapping for payment. |
+| Transparency | When any revenue exists, state it plainly on `/σχετικά` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek). |
+| Accessibility | Donate controls and ad containers meet [§9](#9-accessibility-wcag-21-aa); no auto-playing audio/video ads; respect `prefers-reduced-motion`. |
+| Privacy | Third-party ad or payment scripts need a cookie/consent story if they set non-essential cookies (EU/Greece). Prefer providers with minimal tracking. |
+| Greek UX | User-facing labels in Greek (e.g. «Στήριξε το Exartima», not English-only vendor defaults). |
+
+### 14.2 Recommended rollout
+
+| Stage | When | What to ship |
+|-------|------|----------------|
+| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early) | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/σχετικά`. |
+| **B — Display ads** | Only after baseline traffic (e.g. sustained organic sessions — target TBD in Umami) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill). |
+| **C — Sponsorship** | Optional, much later | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part `description_el`. |
+| **D — Affiliate / leads** | Deprioritized | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
+
+Start with **A**; add **B** only if support does not cover costs and metrics justify ad UX cost.
+
+### 14.3 Options (comparison)
+
+| Model | Examples | Pros | Cons | Fit for Exartima |
+|-------|----------|------|------|------------------|
+| **Voluntary support** | [Buy Me a Coffee](https://www.buymeacoffee.com/), [Ko-fi](https://ko-fi.com/), GitHub Sponsors, PayPal.me | Simple, no paywall, aligns with «free reference»; low engineering; readers who value the site can tip | Unpredictable income; not scalable alone | **Best first step** — matches solo author and friend-tone brand |
+| **Display ads** | AdSense, Carbon, Ezoic (avoid unless desperate) | Passive income at scale | Clutter, CLS/layout risk, a11y and consent burden; can cheapen trust on medical-adjacent «parts» content | **Second** — use sparingly, below educational content |
+| **Sponsored content** | Garage chain, parts retailer | Higher CPM than generic ads | Editorial conflict; users may assume sponsored copy is biased | Only with firewall + explicit label; not in part body |
+| **Affiliate / marketplace links** | Skroutz, e-shops, «αγόρασε εδώ» | High per-click value in auto vertical | Feels like e-commerce; competes with «not a shop» promise | **Not recommended** for core UX; if tested, isolate and disclose |
+| **Premium / paywall** | Substack-style, PDF guides | Recurring revenue | Cuts reach; wrong for a broad Greek reference in early growth | **Out of scope** until brand and corpus are very large |
+| **API / B2B licensing** | White-label term API for apps | Scalable | Needs product and sales motion | Phase 7+ fantasy only |
+
+### 14.4 Placement rules (if display ads)
+
+- **Never** in or above hero search, inside search results, or inside STT controls.
+- **Allowed:** footer band, below part article (after aliases section), category list sidebar on desktop only if layout still passes AA at 320px width.
+- **Forbidden:** interstitials, pop-unders, sticky overlays covering content, auto-play video.
+- Cap ad density (e.g. ≤1 unit per part page, ≤2 on long category pages).
+- Load ads **async**; do not block LCP of title and explanation.
+
+### 14.5 Implementation notes (when building Phase 8)
+
+- Env-driven: `NEXT_PUBLIC_SUPPORT_URL=` (or provider-specific IDs); feature-flag monetization in layout.
+- No new Payload collections required for support link; ad slots can be static components + third-party script in root layout or part template.
+- Extend disclaimer ([Appendix D](#appendix-d-legal-disclaimer-greek)) with a short paragraph: optional donations, and if applicable that third-party ads may use cookies — link to cookie policy when added.
+- Re-run [Appendix E](#appendix-e-accessibility-launch-checklist) after adding donate button or ad regions.
+
+### 14.6 Suggested Greek copy (Phase 8)
+
+| Context | Copy |
+|---------|------|
+| Footer support link | Στήριξε το Exartima (προαιρετική δωρεά) |
+| About page | Αν σου είναι χρήσιμο το site, μπορείς να στηρίξεις το κόστος hosting και τη συντήρηση περιεχομένου — χωρίς paywall. |
+| Ad disclosure (if ads) | Χρησιμοποιούμε διακριτικές διαφημίσεις για να καλύπτουμε τα έξοδα λειτουργίας. Δεν επηρεάζουν το εκπαιδευτικό κείμενο. |
 
 ---
 

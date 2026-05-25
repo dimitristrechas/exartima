@@ -18,6 +18,7 @@
 | **5** | Construction | Planned |
 | **6** | Farm (`chorafi`) | Planned |
 | **7+** | Optional: make/model, diagrams, cloud STT | Future |
+| **8** | Monetization pilot (support link first; ads later) | Future |
 
 Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section when the project advances a phase.**
 
