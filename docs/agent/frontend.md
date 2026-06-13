@@ -8,33 +8,48 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Hero search, recent parts, categories |
+| `/` | Hero search, popular-term chips, recent parts, categories |
 | `/αναζήτηση` | Search results |
 | `/κατηγορίες` | Category index |
 | `/κατηγορίες/[slug]` | Parts in category |
 | `/εξαρτήματα/[slug]` | Part detail |
 | `/σχετικά` | About |
-| `/αποποίηση-ευθύνης` | Legal (footer everywhere) |
+| `/αποποίηση-ευθύνης` | Disclaimer (footer everywhere) |
+| `/πολιτική-απορρήτου` | Privacy + consent controls (footer everywhere) |
+
+**Domains:** `exartima.app` (prod) · `staging.exartima.app` (noindex).
 
 ## Homepage rules
 
 1. Search is **visually dominant** (hero).
-2. «Προσφάτως προστέθηκαν»: 8–12 items, `publishedAt` DESC, `status=published`, `domains` includes `car`.
-3. Categories secondary (below fold OK).
+2. **«Δημοφιλή όροι συνεργείου»:** 6–10 chips from `docs/content/priority-aliases.md`.
+3. «Προσφάτως προστέθηκαν»: 8–12 items, `publishedAt` DESC, `status=published`, `domains` includes `car`.
+4. Categories secondary (below fold OK).
 
 ## Search
 
 - Query param `?q=`.
-- Group results: alias hit vs related.
-- Empty state: PRD Appendix C copy.
+- **Diacritic-insensitive** matching; **tiered ranking** (alias → name → summary/keywords → block text).
+- Group results: **Άμεση αντιστοίχιση όρου** vs **Σχετικά εξαρτήματα**.
+- Disambiguation: multiple alias hits as separate rows with `summary_el`/category disambiguator.
+- Empty state: PRD Appendix C copy + popular-term chips.
 - `aria-live="polite"` for result count.
 
 ## Part page
 
 - `h1` = `name_el`.
+- Four block sections with fixed `h2` order (Τι είναι / Τι κάνει / Πού βρίσκεται / Πότε…).
 - Section **«Έτσι το λένε στο συνεργείο»** listing `aliases_el`.
-- Optional disclaimer line + link to legal page.
+- **«Μην το μπερδέψεις με»** for collision `relatedParts`; **«Σχετικά εξαρτήματα»** for other links.
+- Disclaimer microcopy + link to `/αποποίηση-ευθύνης` only.
 - Breadcrumbs: `Αρχική > Category > Part`.
+- Image or category placeholder required.
+
+## Consent & analytics
+
+- Consent banner before PostHog: «Αποδοχή» / «Συνέχεια χωρίς ανάλυση».
+- Footer: Αποποίηση ευθύνης · Πολιτική απορρήτου · Σχετικά · «Ρυθμίσεις απορρήτου».
+- PostHog on **production only**, after opt-in; no script on staging.
 
 ## Speech-to-text
 
@@ -54,10 +69,18 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 ## Data fetching
 
-- Fetch published parts/categories from Payload local API or direct DB in Server Components.
-- On publish: visible immediately (SSR) or `revalidatePath` — prefer simple SSR for MVP.
+- **SSR on every request** — Server Components fetch on each request (no ISR/SSG cache for MVP).
+- **Payload Local API** for all public page reads (`payload.find`, etc.).
+- **Postgres SQL** in a dedicated search module only — tiered ranking, Greek normalization (shared with PostHog query normalization).
+- Do not hand-write SQL outside the search module.
 
-## SEO (implement when stable)
+## Health
 
-- Unique `<title>` and meta description per part.
+- `GET /api/health` — 200 if app + Postgres OK; used by Uptime Kuma on staging and prod.
+
+## SEO (MVP)
+
+- Unique `<title>` and meta description per part (`name_el` + `summary_el`).
 - Canonical URL per part slug.
+- `sitemap.xml` for published routes; Open Graph (image or placeholder).
+- Staging: `noindex`.

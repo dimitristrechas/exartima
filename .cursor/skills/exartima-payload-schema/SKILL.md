@@ -16,7 +16,14 @@ v1 content uses **`car` only**.
 ## MVP collections
 
 - `categories`
-- `parts`
+- `parts` (body **blocks**: whatIs, whatItDoes, where, whenYouHear)
 - `users` (admin only)
 
 Phase 2: `content_reports`
+
+## Validation highlights
+
+- All body blocks required on publish
+- `relatedParts` reciprocal when aliases overlap
+- 100% image or category placeholder at publish
+- Search SQL + seed lint covered by Vitest

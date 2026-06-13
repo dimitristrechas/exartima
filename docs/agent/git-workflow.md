@@ -32,9 +32,15 @@ lefthook install
 | Hook | Typical commands |
 |------|------------------|
 | pre-commit | Biome on staged files |
-| pre-push | `pnpm lint`, `pnpm typecheck` |
+| pre-push | `pnpm lint`, `pnpm typecheck`, `pnpm test` |
 
 Do not skip hooks unless the user explicitly requests `--no-verify`.
+
+## CI (GitHub Actions)
+
+On PRs and deploy branches: `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest), then Docker build.
+
+Deploy branches: push image to public GHCR (`:staging` / `:prod`), trigger Dokploy webhook. See [deploy-hetzner.md](deploy-hetzner.md).
 
 ## Lint & format
 

@@ -1,6 +1,6 @@
 # Exartima — Product Requirements Document
 
-**Version:** 0.2 (Phase 1)  
+**Version:** 0.4 (Phase 1)  
 **Status:** MVP in progress — Phase 0 (PRD + agent toolkit) complete  
 **Canonical agent entry:** [AGENTS.md](../AGENTS.md)
 
@@ -24,6 +24,8 @@
 
 **Evolution:** Start with **cars**; later motorcycles & scooters, garage **tools**, **οικοδομή (construction)**, **χωράφι (farm)** — schema supports all from day 1.
 
+**MVP north star (decoder-first):** Launch success is defined by **slang/alias lookup** — the user heard a term at the συνεργείο and finds the right part quickly. Category browse and «Προσφάτως προστέθηκαν» are **secondary** discovery paths.
+
 ---
 
 ## 2. Problem statement
@@ -36,8 +38,8 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 | Persona | Need | Success moment |
 |---------|------|----------------|
-| **Νέος οδηγός** | Decode what the mechanic said | Finds “μπουζί” → spark plug + plain explanation |
-| **DIY-curious** | Learn what parts exist and do | Browses “Φρένα” → understands pad vs disc |
+| **Νέος οδηγός** *(primary)* | Decode what the mechanic said | Finds “μπουζί” → spark plug + plain explanation |
+| **DIY-curious** *(secondary)* | Learn what parts exist and do | Browses “Φρένα” → understands pad vs disc |
 | **Έμπορος/συνεργείο (secondary)** | Quick term reminder | Uses search; not primary in v1 |
 
 **Assumptions:**
@@ -46,6 +48,7 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 - Universal/common parts (not make/model-specific in v1).
 - v1 domain: `car` only.
 - Single author (developer); no editorial review in v1.
+- **Slang-first content:** corpus seeded from a priority alias list ([§6](#6-content-model-payload-cms)), not balanced category quotas.
 
 ---
 
@@ -73,10 +76,12 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 | Metric | Target |
 |--------|--------|
-| Content | ≥80 parts, ≥150 aliases, ≥90% with image or placeholder |
+| Content | **~50 parts** at launch (slang-first); priority alias list covered; **100%** with Cloudinary image **or** category placeholder |
 | Discovery | Median time-to-part <30s from home (n=5) |
 | Quality | 4/5 users can explain part after one page (qualitative) |
-| Traffic | Organic impressions for Greek part + slang (baseline TBD) |
+| Traffic | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing)) |
+
+*Scale toward ~80 parts in Phase 2; even category coverage is not a launch blocker.*
 
 ---
 
@@ -87,14 +92,17 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 1. **Hero search** — most prominent control; placeholder e.g. «Ψάξε εξάρτημα ή όρο που άκουσες στο συνεργείο…»; submits to `/αναζήτηση?q=`.
 2. **Speech-to-text** — mic beside search ([§5.2.1](#521-speech-to-text-mvp)).
 3. **«Προσφάτως προστέθηκαν»** — 8–12 newest `published` parts by `publishedAt`.
-4. **Secondary:** category links; optional «Δημοφιλή όροι συνεργείου» chips.
+4. **Secondary:** category links.
+5. **«Δημοφιλή όροι συνεργείου»** — **6–10 chips** from `docs/content/priority-aliases.md` (terms flagged `chip: true`); on homepage and search empty state ([§5.2](#52-search)).
 
 ### 5.2 Search
 
-- Index: `name_el`, `aliases_el`, `keywords_el`, `summary_el`, `description_el`.
+- **Matching (MVP):** case-insensitive, **diacritic-insensitive** (ά→α, etc.). No Greeklish or fuzzy substring matching at launch.
+- **Index:** `name_el`, `aliases_el`, `keywords_el`, `summary_el`, and full text of all part body blocks ([§6](#6-content-model-payload-cms)). Implemented via **Postgres SQL** with app-layer Greek normalization.
+- **Tiered ranking:** alias match → `name_el` → `summary_el` / `keywords_el` → block text. Alias hits appear under **Άμεση αντιστοίχιση όρου**; block-text-only hits under **Σχετικά εξαρτήματα**.
 - Same field + STT on `/αναζήτηση`.
-- Results: **Άμεση αντιστοίχιση όρου** vs **Σχετικά εξαρτήματα**.
-- Empty: «Δεν το βρήκαμε — δοκίμασε άλλη λέξη.»
+- **Disambiguation:** when one slang maps to multiple parts, list **all** alias hits in **Άμεση αντιστοίχιση όρου**, each with a one-line disambiguator (`summary_el` snippet or category name). User picks the correct part.
+- **Empty state:** «Δεν το βρήκαμε — δοκίμασε άλλη λέξη.» plus **6–10 «Δημοφιλή όροι» chips** (soft coverage signal).
 
 #### 5.2.1 Speech-to-text (MVP)
 
@@ -109,8 +117,8 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 - Section **«Έτσι το λένε στο συνεργείο»** on every part.
 - Search ranks alias hits first.
 - **No** `/οροι-συνεργειου` route (ever).
-- Optional `/ο/:aliasSlug` → 301 to part (nice-to-have).
-- Disambiguation when one slang maps to multiple parts.
+- Optional `/ο/:aliasSlug` → 301 to part (Phase 2 nice-to-have).
+- **Related parts on collisions:** when the same term appears in multiple parts’ `aliases_el`, those parts **must** link each other via `relatedParts` (enforced at publish / seed lint). Section heading: **«Μην το μπερδέψεις με»**. Other optional `relatedParts` use heading **«Σχετικά εξαρτήματα»**.
 
 ### 5.4 Catalog
 
@@ -122,14 +130,18 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 - Images via **Cloudinary** (optional per part).
 - `image_alt_el` required when image set.
+- **Launch requirement:** every published part has a Cloudinary image **or** category placeholder (icon / neutral SVG). Real photos are not a launch blocker.
 - Placeholder when no image (category icon / neutral SVG).
 
-### 5.6 Legal & trust (launch blockers)
+### 5.6 Legal, privacy & trust (launch blockers)
 
-- **`/αποποίηση-ευθύνης`** — footer link on **every** public page.
+- **`/αποποίηση-ευθύνης`** — educational liability; footer link on **every** public page.
+- **`/πολιτική-απορρήτου`** — PostHog disclosure, normalized search-term telemetry, consent controls (**«Άλλαξε τις ρυθμίσεις απορρήτου»**); footer link on **every** public page.
 - **`/σχετικά`** — minimal OK.
-- Optional one-liner on part pages linking to disclaimer.
-- Full example text: [Appendix D](#appendix-d-legal-disclaimer-greek).
+- **Footer (all public pages):** Αποποίηση ευθύνης · Πολιτική απορρήτου · Σχετικά. Footer also exposes **«Ρυθμίσεις απορρήτου»** to reopen the consent banner.
+- **Consent banner (MVP):** strict **opt-in** before PostHog loads; **«Αποδοχή»** / **«Συνέχεια χωρίς ανάλυση»** (equals reject); choice in `localStorage`; user can change anytime from the privacy page.
+- Part pages: one-liner educational disclaimer linking to `/αποποίηση-ευθύνης` only (not analytics copy).
+- Disclaimer example: [Appendix D](#appendix-d-legal-disclaimer-greek). Privacy page outline: [Appendix H](#appendix-h-privacy-page-outline).
 
 ### 5.7 Content flags (Phase 2+)
 
@@ -137,11 +149,21 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 - Payload `content_reports`; developer triage in `/admin`.
 - Phases 3–6 extend to other domains.
 
+### 5.8 SEO & sharing
+
+- Per-route Greek `<title>` and meta `description` (from `name_el` + `summary_el`).
+- Auto-generated `sitemap.xml` for published parts and categories; `robots.txt` allows crawl on production.
+- **Open Graph** tags (title, description, image — part image or placeholder).
+- **`staging.exartima.app`:** `noindex` on all routes.
+- JSON-LD structured data: deferred post-MVP.
+
 ---
 
 ## 6. Content model (Payload CMS)
 
-**Authoring:** Payload `/admin` on Hetzner; single developer account. Not git-only (Keystatic out).
+**Authoring:** Payload `/admin` on **staging** (`staging.exartima.app`); single developer account. Production `/admin` blocked. Not git-only (Keystatic out).
+
+**Source of truth (hybrid):** Git seed files under `seed/` plus `docs/content/priority-aliases.md` are **canonical for MVP**. Import into staging Postgres for preview; promote to production on deploy ([§10.5](#105-deploy--environments)). CMS edits export back to git before prod promote.
 
 ### Collection: `parts`
 
@@ -149,15 +171,15 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 |-------|----------|-------|
 | `slug` | yes | Stable id, e.g. `mpouzi` |
 | `name_el` | yes | Official Greek name |
-| `summary_el` | yes | ≤160 chars |
-| `description_el` | yes | Rich text; friend tone |
+| `summary_el` | yes | ≤160 chars; also search disambiguator |
+| `body` | yes | **Blocks** (all required on publish): `whatIs`, `whatItDoes`, `where`, `whenYouHear` — rich text; friend tone; public template renders fixed `h2` order |
 | `domains` | yes | Default `["car"]`; see enum |
 | `categories` | yes | Relation; ≥1 |
 | `aliases_el` | yes | Array of shop terms |
 | `keywords_el` | no | Extra search |
 | `image` | no | Cloudinary via plugin |
 | `image_alt_el` | conditional | Required if image |
-| `relatedParts` | no | Relation |
+| `relatedParts` | conditional | Required when alias overlaps with another part ([§5.3](#53-shop-terms-on-part-pages)) |
 | `status` | yes | `draft` \| `published` |
 | `publishedAt` | yes | On first publish |
 
@@ -202,9 +224,12 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 /εξαρτήματα/:slug          → Part detail
 /αναζήτηση?q=              → Search
 /σχετικά                   → About
-/αποποίηση-ευθύνης         → Legal (required)
-/ο/:alias                  → Optional 301 → part
+/αποποίηση-ευθύνης         → Disclaimer (required)
+/πολιτική-απορρήτου        → Privacy + consent controls (required)
+/ο/:alias                  → Optional 301 → part (Phase 2)
 ```
+
+**Domains:** Production `https://exartima.app` · Staging `https://staging.exartima.app` (noindex).
 
 ### User flows
 
@@ -236,6 +261,7 @@ Summary:
 - Keyboard-complete; `:focus-visible`; 44px touch targets.
 - Semantic HTML; one `h1` per page; search `aria-live` for results.
 - STT supplemental only; labeled mic control.
+- Consent banner: keyboard-complete; focus trap or logical tab order; `aria-live` for status if needed.
 - Contrast ≥4.5:1 text; `prefers-reduced-motion` respected.
 
 Payload `/admin`: default UI; custom a11y out of scope v1.
@@ -246,12 +272,22 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 
 | Area | Decision |
 |------|----------|
-| App | Next.js + Payload 3 on Hetzner VPS |
-| DB | SQLite (MVP) or Postgres |
+| App | Next.js App Router + Payload 3 (embedded monolith) |
+| Runtime | **Node 24 LTS**; TypeScript **`strict: true`** |
+| Rendering | **SSR** on every request (no ISR/SSG cache for MVP) |
+| Data reads | **Payload Local API** for pages; **Postgres SQL** for search only |
+| Search | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search)) |
+| DB | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`) |
+| Hosting | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications |
+| Edge | **Cloudflare** proxy (Full strict TLS); cache static assets only |
+| Domains | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex) |
 | Images | Cloudinary (+ Payload plugin) |
-| Analytics | Umami (async script) |
+| Analytics | **PostHog Cloud EU** on production only; explicit events; no Umami |
+| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames |
 | CSS | Native CSS + CSS Modules; no Tailwind/CSS-in-JS |
-| Admin | `/admin`; recommend `staging.*` for edits |
+| Admin | `/admin` on **staging only**; blocked on production |
+| Deploy | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments)) |
+| Tests | **Vitest** unit/integration (search, seed lint); no browser E2E for MVP |
 | Git workflow | **GitHub Flow** (see [§10.1](#101-git--branching)) |
 | Commits | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits)) |
 | Git hooks | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook)) |
@@ -301,7 +337,7 @@ Optional scope: `feat(search): alias-first ranking`. Body/footer optional for br
 | Hook | Purpose (target) |
 |------|------------------|
 | **pre-commit** | Format + lint staged files (Biome); block commit on failure |
-| **pre-push** | `pnpm lint` (full tree), `pnpm typecheck`, optionally `pnpm build` |
+| **pre-push** | `pnpm lint` (full tree), `pnpm typecheck`, `pnpm test` |
 
 Install after clone: `lefthook install` (document in README when scaffold exists). Hooks are mandatory for contributors; agents must not bypass with `--no-verify` unless the user explicitly requests it.
 
@@ -321,6 +357,29 @@ Commit-message validation (Conventional Commits) may run on `commit-msg` via Lef
 
 **Next.js note:** `next lint` is deprecated/removed in recent Next.js versions; run Biome directly in scripts and Lefthook, not via a Next.js wrapper.
 
+### 10.5 Deploy & environments
+
+| Environment | Branch | Dokploy app | Hostname | GHCR tag | DB | Seed | Analytics |
+|-------------|--------|-------------|----------|----------|-----|------|-----------|
+| **Staging** | `staging` | `exartima-staging` | `staging.exartima.app` | `:staging` | `exartima_staging` | **Auto** on deploy | None |
+| **Production** | `main` | `exartima-prod` | `exartima.app` | `:prod` | `exartima_prod` | **Manual** on promote | PostHog (after consent) |
+
+**Platform:** single Hetzner VPS; **Dokploy** + Traefik; **Cloudflare** proxy (Full strict). One Postgres service, two databases (separate DB users). `/admin` enabled on staging only.
+
+**Build & deploy:** GitHub Actions on GitHub runners runs lint, typecheck, Vitest, then `docker build` and push to **public GHCR** — **no build on the VPS**. Action calls Dokploy webhook; Dokploy pulls the branch-tagged image and restarts the container. Staging post-deploy hook runs `pnpm seed`; prod seed is manual when promoting content from git.
+
+PR CI: lint + typecheck + test (optionally Docker build without push).
+
+**Backups:** Dokploy / VPS volume snapshots (no off-box `pg_dump` for MVP).
+
+**PostHog (production only):** load script **only after** consent. **No** session replay, **no** autocapture, anonymous users. Explicit events: `search_submitted`, `search_no_results`, `search_result_click`, `part_viewed`, `popular_term_chip_click`, `consent_accepted`, `consent_rejected`. Search events include **normalized query** (lowercase, diacritic-stripped — same as search index); disclosed on `/πολιτική-απορρήτου`.
+
+**Sentry:** client + server errors (free tier); not consent-gated; brief disclosure on `/πολιτική-απορρήτου`.
+
+**Uptime Kuma:** monitor `GET /api/health` on both hostnames (includes Postgres check).
+
+Playbook: [docs/agent/deploy-hetzner.md](agent/deploy-hetzner.md).
+
 ### Environment variables (names only)
 
 ```
@@ -329,15 +388,10 @@ PAYLOAD_SECRET=
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
-NEXT_PUBLIC_UMAMI_WEBSITE_ID=
-NEXT_PUBLIC_UMAMI_SCRIPT_URL=
-```
-
-### Umami snippet (pattern)
-
-```html
-<script async defer src="${NEXT_PUBLIC_UMAMI_SCRIPT_URL}"
-  data-website-id="${NEXT_PUBLIC_UMAMI_WEBSITE_ID}"></script>
+NEXT_PUBLIC_POSTHOG_KEY=
+NEXT_PUBLIC_POSTHOG_HOST=
+SENTRY_DSN=
+NEXT_PUBLIC_SENTRY_DSN=
 ```
 
 ---
@@ -347,7 +401,7 @@ NEXT_PUBLIC_UMAMI_SCRIPT_URL=
 | Phase | Scope | Status |
 |-------|--------|--------|
 | **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit | **Complete** |
-| **1 (MVP)** | App, ~80 car parts, search, STT, legal, AA launch | **In progress** |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch | **In progress** |
 | **2** | Content flags, `/ο/` redirects, more parts | Planned |
 | **3** | Moto/scooter + domain filter | Planned |
 | **4** | Tools (`tool`) | Planned |
@@ -362,13 +416,13 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ## 12. Risks & open questions
 
-- Solo author content velocity.
-- Wrong alias mapping → Phase 2 flags.
+- Solo author content velocity (~50 slang-first parts).
+- Wrong alias mapping → Phase 2 flags; mitigated by `relatedParts` on collisions and PostHog `search_no_results`.
 - STT Greek accuracy varies by browser.
-- Legal text: adapt Appendix D; consider counsel before scale.
-- Open: production domain, Umami co-location, CI vs manual deploy, cookie banner (required if display ads or non-essential trackers — [§14](#14-monetization-post-mvp)).
+- Legal text: adapt Appendix D and Appendix H; consider counsel before scale.
 - Monetization vs trust: ads or sponsors near educational copy can feel like upsell; keep editorial firewall ([§14](#14-monetization-post-mvp)).
-- Resolved: GitHub Flow, Conventional Commits, Lefthook hooks, Biome for lint/format (§10.1–10.4).
+- **Resolved:** decoder-first north star; slang-first ~50 parts; Postgres; `exartima.app` / `staging.exartima.app`; hybrid git seed; Dokploy + Traefik on single Hetzner VPS; GHCR image deploy (no VPS build); Cloudflare Full strict; SSR; Payload Local API + Postgres SQL search; Node 24 LTS; `/admin` staging-only; auto-seed staging / manual-seed prod; Sentry + Uptime Kuma; PostHog Cloud EU + consent banner; tiered search; GitHub Flow, Conventional Commits, Lefthook, Biome, Vitest (§10.1–10.5).
+- **Deferred (not launch-blocking):** Greeklish search, `/ο/:alias` redirects, content flags, JSON-LD, ≥80 parts, heavy real photography beyond placeholders.
 
 ---
 
@@ -389,29 +443,39 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ### MVP build order
 
-1. Scaffold Next.js + Payload (SQLite); **Biome** + **Lefthook** (`lefthook.yml`, `biome.json`); Docker sketch for Hetzner.
-2. Define `categories` + `parts` collections per [Appendix A](#appendix-a-payload-schema-sketch).
-3. Seed categories + 10 pilot parts; then scale to ~80.
-4. Public layout: `lang="el"`, skip link, footer with legal link.
-5. `/αποποίηση-ευθύνης` + `/σχετικά`.
-6. Homepage: hero search, recent parts, categories.
-7. `/αναζήτηση` with alias-first ranking + `aria-live`.
-8. `/κατηγορίες`, `/εξαρτήματα/[slug]`, aliases section.
-9. STT component (el-GR) on home + search.
-10. Cloudinary uploads in admin.
-11. Umami script in root layout.
-12. Run [Appendix E](#appendix-e-accessibility-launch-checklist) — **block launch if fail**.
+1. Scaffold Next.js + Payload (**Postgres**); **Biome** + **Lefthook** + **Vitest**; Dockerfile (`standalone`, Node 24); Dokploy-ready GHCR pipeline.
+2. Define `categories` + `parts` collections (body **blocks**) per [Appendix A](#appendix-a-payload-schema-sketch); seed linter for alias collisions + `relatedParts`.
+3. Add `docs/content/priority-aliases.md`; seed categories + pilot parts; scale slang-first to **~50**.
+4. Public layout: `lang="el"`, skip link, three footer links + «Ρυθμίσεις απορρήτου».
+5. `/αποποίηση-ευθύνης` + `/πολιτική-απορρήτου` + `/σχετικά`.
+6. Consent banner (opt-in PostHog); no analytics on staging.
+7. Homepage: hero search, popular-term chips, recent parts, categories.
+8. `/αναζήτηση` — diacritic-insensitive, tiered ranking, disambiguation rows, empty state + chips, `aria-live`.
+9. `/κατηγορίες`, `/εξαρτήματα/[slug]` — blocks, aliases, related sections, disclaimer microcopy.
+10. STT component (el-GR) on home + search.
+11. Cloudinary uploads + category placeholders.
+12. SEO: meta tags, `sitemap.xml`, Open Graph; staging `noindex`.
+13. GitHub Actions → GHCR → Dokploy webhooks; staging auto-seed; `/api/health` ([§10.5](#105-deploy--environments)).
+14. Run [Appendix E](#appendix-e-accessibility-launch-checklist) — **block launch if fail**.
 
 ### Definition of done (MVP features)
 
 | Feature | Done when |
 |---------|-----------|
-| Search | Label/aria-label, keyboard, grouped results, empty state, `aria-live` count |
+| Search | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
 | STT | Mic works or hidden; fills field; user confirms; disclaimer mentions voice |
-| Part page | h1, aliases section, disclaimer link, alt on images |
-| Home | Search dominant; 8–12 recent; AA pass |
-| Legal | `/αποποίηση-ευθύνης` in footer everywhere |
-| Admin | Single user; publish sets `publishedAt`; Cloudinary image |
+| Part page | h1; four block sections; aliases; related sections; disclaimer microcopy; image or placeholder |
+| Home | Search dominant; 6–10 popular chips; 8–12 recent; AA pass |
+| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent |
+| Analytics | PostHog prod only, after opt-in; normalized query events; no staging script |
+| Observability | Sentry errors; `/api/health` monitored on staging + prod |
+| SEO | Titles, descriptions, sitemap, OG; staging noindex |
+| Admin | Single user; publish sets `publishedAt`; hybrid git seed promoted on deploy |
+| Content | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete |
+
+### Launch gate (`exartima.app`)
+
+All rows in the Definition of done table above, plus Appendix E pass. Not required for day one: Greeklish, `/ο/:alias`, content flags, JSON-LD, ≥80 parts.
 
 ### README
 
@@ -427,7 +491,7 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ## 14. Monetization (post-MVP)
 
-**MVP (Phases 0–1):** No revenue features — no display ads, no «στήριξε» / Buy Me a Coffee block, no affiliate or sponsor modules. Umami analytics only ([§10](#10-infrastructure-tooling--styling)). Keeps launch focused on content, AA, and trust.
+**MVP (Phases 0–1):** No revenue features — no display ads, no «στήριξε» / Buy Me a Coffee block, no affiliate or sponsor modules. PostHog analytics on production only, after consent ([§10](#10-infrastructure-tooling--styling)). Keeps launch focused on content, AA, and trust.
 
 **Goal (later):** Cover hosting (Hetzner), Cloudinary, domain, and solo-author time **without** turning Exartima into a shop or repair upsell site. Revenue must stay secondary to the educational reference.
 
@@ -446,8 +510,8 @@ Human-facing summary: [README.md](../README.md#product-phase).
 | Stage | When | What to ship |
 |-------|------|----------------|
 | **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early) | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/σχετικά`. |
-| **B — Display ads** | Only after baseline traffic (e.g. sustained organic sessions — target TBD in Umami) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill). |
-| **C — Sponsorship** | Optional, much later | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part `description_el`. |
+| **B — Display ads** | Only after baseline traffic (e.g. sustained organic sessions — target TBD in PostHog) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill). |
+| **C — Sponsorship** | Optional, much later | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part body blocks. |
 | **D — Affiliate / leads** | Deprioritized | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
 
 Start with **A**; add **B** only if support does not cover costs and metrics justify ad UX cost.
@@ -498,10 +562,11 @@ See [docs/agent/payload-schema.md](agent/payload-schema.md) for collection defin
 // Illustrative — implement in payload.config.ts
 type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'chorafi';
 
-// parts: slug, name_el, summary_el, description (richText), domains[],
-//   categories (hasMany), aliases_el (array), keywords_el, image, image_alt_el,
+// parts: slug, name_el, summary_el, body (blocks: whatIs, whatItDoes, where, whenYouHear),
+//   domains[], categories (hasMany), aliases_el (array), keywords_el, image, image_alt_el,
 //   relatedParts, status, publishedAt
 // categories: slug, name_el, description_el, sort_order, domains[]
+// priority-aliases: docs/content/priority-aliases.md (term → slug(s), chip flag)
 ```
 
 ### Appendix B: Sample part record
@@ -511,6 +576,12 @@ type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'chor
   "slug": "mpouzi",
   "name_el": "Μπουζί (μπουζί ανάφλεξης)",
   "summary_el": "Μικρό εξάρτημα που ανάβει το καύσιμο στον κύλινδρο — το ακούς συχνά σε service.",
+  "body": {
+    "whatIs": "Το μπουζί είναι ένα μικρό εξάρτημα στον κινητήρα που «ανάβει» το μείγμα αέρα–καυσίμου μέσα στον κύλινδρο.",
+    "whatItDoes": "Δημιουργεί σπίθα στην κατάλληλη στιγμή ώστε να λειτουργεί ο κινητήρας.",
+    "where": "Στον κινητήρα, ένα σε κάθε κύλινδρο (στα περισσότερα αυτοκινήτων).",
+    "whenYouHear": "Σε service («αλλαγή μπουζιών»), όταν έχεις πρόβλημα ανάφλεξης ή κατανάλωση."
+  },
   "domains": ["car"],
   "categories": ["kinitiras"],
   "aliases_el": ["μπουζί", "μπουζιά", "ντούζες"],
@@ -535,6 +606,11 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 | Recent heading | Προσφάτως προστέθηκαν |
 | Aliases heading | Έτσι το λένε στο συνεργείο |
 | Part disclaimer | Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή. |
+| Consent accept | Αποδοχή |
+| Consent continue without | Συνέχεια χωρίς ανάλυση |
+| Privacy settings (footer) | Ρυθμίσεις απορρήτου |
+| Related (collision) | Μην το μπερδέψεις με |
+| Related (optional) | Σχετικά εξαρτήματα |
 | 404 | Δεν βρήκαμε αυτή τη σελίδα. |
 | Skip link | Παράλειψη στο κύριο περιεχόμενο |
 
@@ -557,8 +633,9 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 ### Appendix E: Accessibility launch checklist
 
 - [ ] Keyboard: Home → search → results → part → footer legal → back
+- [ ] Consent banner: keyboard-complete; accept and «Συνέχεια χωρίς ανάλυση»; reopen from footer
 - [ ] Skip link focuses `#main`
-- [ ] axe/Lighthouse: no **critical** a11y issues on home, search, part, disclaimer
+- [ ] axe/Lighthouse: no **critical** a11y issues on home, search, part, disclaimer, privacy
 - [ ] 200% zoom on 320px width: no broken layout / horizontal scroll on main flows
 - [ ] VoiceOver or TalkBack: search field, result count, part title announced
 - [ ] Focus visible on all interactive elements
@@ -588,7 +665,22 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 **Έτσι το λένε στο συνεργείο**  
 μπουζί · μπουζιά · ντούζες
 
+### Appendix H: Privacy page outline
+
+> **Προσοχή:** Προσαρμόστε και συμβουλευτείτε νομικό σύμβουλο πριν τη δημοσίευση.
+
+**Πολιτική απορρήτου** (`/πολιτική-απορρήτου`) should cover:
+
+1. **Τι συλλέγουμε** — PostHog Cloud EU (explicit events only, μετά από consent; no session replay); normalized όροι αναζήτησης για βελτίωση περιεχομένου. **Sentry** για τεχνικά σφάλματα (όχι analytics, χωρίς consent gate).
+2. **Τι δεν συλλέγουμε** — λογαριασμούς, φωνητικό (STT stays in browser per Appendix D).
+3. **Νομική βάση / consent** — analytics μόνο μετά από «Αποδοχή»; «Συνέχεια χωρίς ανάλυση» = χωρίς PostHog.
+4. **Άλλαξε τις ρυθμίσεις** — control to reopen consent banner.
+5. **Retention** — link to PostHog policy; state approximate retention.
+6. **Επικοινωνία** — contact for privacy questions.
+
 ### Appendix G: Starter part list (~25, v1 `car`)
+
+*Slang-first seed: extend toward **~50** using `docs/content/priority-aliases.md`, not category quotas.*
 
 | # | slug | name_el | category | aliases (sample) |
 |---|------|---------|----------|------------------|

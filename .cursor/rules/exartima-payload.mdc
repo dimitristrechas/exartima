@@ -19,7 +19,7 @@ v1 publishes **car** only.
 - `publishedAt` set when part first published
 - `image_alt_el` required when image present
 - `summary_el` max 160 characters
-- Single admin user; no public registration
+- Single admin user; no public registration; `/admin` on staging only
 - Cloudinary for uploads
 
 Schema details: [docs/agent/payload-schema.md](../../docs/agent/payload-schema.md)

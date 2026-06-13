@@ -10,44 +10,59 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 **Exartima** is a Greek-first web reference for car parts and garage slang. Users search or browse to learn what a part is and what their mechanic meant. v1 is **cars only** (`domain: car`). Educational only — not repair advice.
 
+**MVP north star:** **decoder-first** — slang/alias lookup from the συνεργείο is primary; category browse is secondary.
+
 **Product phase:** **1 (MVP)** in progress — Phase 0 complete (PRD + `docs/agent/` + `.cursor/` toolkit). Current status: [README.md](README.md#product-phase).
 
 ## Stack (fixed)
 
 | Layer | Choice |
 |-------|--------|
-| App | Next.js + Payload CMS 3 |
-| Hosting | Self-managed **Hetzner VPS** |
+| App | Next.js App Router + Payload CMS 3 (embedded) |
+| Runtime | **Node 24 LTS** · TypeScript **`strict: true`** |
+| Rendering | **SSR** on every request |
+| Data | **Payload Local API** (pages) · **Postgres SQL** (search only) |
+| Database | **Postgres** — one service, two DBs (staging / prod) |
+| Hosting | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict) |
+| Domains | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex) |
 | Images | **Cloudinary** |
-| Analytics | **Umami** (async script) |
+| Analytics | **PostHog Cloud EU** on production only, after consent (no Umami) |
+| Observability | **Sentry** (errors) · **Uptime Kuma** (`/api/health`) |
 | Public CSS | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS) |
 | Accessibility | **WCAG 2.1 Level AA** (launch blocker) |
 | Public UI language | Greek (`lang="el"`) |
+| Deploy | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS |
+| Tests | **Vitest** (search, seed lint); no Playwright E2E for MVP |
+| Admin | `/admin` on **staging only** |
 
 ## Repository map (update when code exists)
 
 ```
-docs/PRD.md              Product requirements
-docs/agent/              Portable playbooks (Codex + skills)
-AGENTS.md                This file
-.cursor/agents/          Cursor subagents
-.cursor/skills/          Cursor skills
-.cursor/rules/           Cursor rules
-app/                     Next.js public routes (TBD)
-src/payload/             Payload config & collections (TBD)
-styles/ or app/globals.css   Design tokens (TBD)
+docs/PRD.md                      Product requirements
+docs/agent/                      Portable playbooks (Codex + skills)
+docs/content/priority-aliases.md Slang-first alias list + chip flags
+seed/                            Git-canonical part/category seed (hybrid model)
+AGENTS.md                        This file
+.cursor/agents/                  Cursor subagents
+.cursor/skills/                  Cursor skills
+.cursor/rules/                   Cursor rules
+app/                             Next.js public routes (TBD)
+src/payload/                     Payload config & collections (TBD)
+styles/ or app/globals.css       Design tokens (TBD)
 ```
 
 ## Git workflow (GitHub Flow)
 
-Full spec: [docs/PRD.md §10.1–10.4](docs/PRD.md#10-infrastructure-tooling--styling).
+Full spec: [docs/PRD.md §10.1–10.5](docs/PRD.md#10-infrastructure-tooling--styling).
 
 | Rule | Detail |
 |------|--------|
 | Branching | **GitHub Flow** — `main` is deployable; feature branches → PR → merge |
+| Staging deploy | `staging` branch → GHCR `:staging` → Dokploy → `staging.exartima.app` + **auto** `pnpm seed` |
+| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; **manual** `pnpm seed` on promote |
 | Branch names | Descriptive, e.g. `feat/homepage-search`, `fix/search-aria-live` |
 | Commits | **Conventional Commits** — `feat: …`, `fix: …`, `docs: …`, `chore: …` (imperative, lowercase type) |
-| Hooks | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck) |
+| Hooks | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck + test) |
 | Direct to `main` | Avoid for feature work; use branch + PR |
 
 After clone (once scaffold exists): `lefthook install`. Do not use `--no-verify` unless the user explicitly asks.
@@ -63,34 +78,42 @@ pnpm build
 pnpm start        # production
 pnpm lint         # biome check (target)
 pnpm typecheck    # tsc --noEmit (target)
+pnpm test         # vitest (target)
+pnpm seed         # import seed/ into DB (target)
 ```
 
 Do **not** invent secrets. Use `.env.example` when added.
 
 ## MVP implementation order
 
-1. Scaffold Next.js + Payload (SQLite); **Biome** + **Lefthook**; env template.
-2. Collections `categories`, `parts` — see [docs/agent/payload-schema.md](docs/agent/payload-schema.md).
-3. Seed categories + pilot parts; scale to ~80 car parts.
-4. Layout: `lang="el"`, skip link, footer with `/αποποίηση-ευθύνης`.
-5. Legal + about pages.
-6. Homepage: hero search, «Προσφάτως προστέθηκαν», categories.
-7. Search with alias-first ranking + `aria-live`.
-8. Category + part pages; «Έτσι το λένε στο συνεργείο».
-9. STT (el-GR) on home + search — supplemental to typing.
-10. Cloudinary in admin; Umami in layout.
-11. Run [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md) checklist — block launch if fail.
+1. Scaffold Next.js + Payload (**Postgres**); **Biome** + **Lefthook** + **Vitest**; Dockerfile (Node 24, `standalone`); GHCR + Dokploy pipeline.
+2. Collections `categories`, `parts` (body **blocks**) — see [docs/agent/payload-schema.md](docs/agent/payload-schema.md).
+3. Add `docs/content/priority-aliases.md`; seed slang-first pilot parts; scale to **~50**.
+4. Layout: `lang="el"`, skip link, three footer links + consent banner hook.
+5. `/αποποίηση-ευθύνης` + `/πολιτική-απορρήτου` + `/σχετικά`.
+6. Consent banner (PostHog opt-in); no analytics on staging.
+7. Homepage: hero search, popular-term chips, recent parts, categories.
+8. Search: diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`.
+9. Category + part pages; block sections; aliases; related sections.
+10. STT (el-GR) on home + search — supplemental to typing.
+11. Cloudinary + category placeholders (100% coverage).
+12. SEO: meta, sitemap, Open Graph; staging `noindex`.
+13. GitHub Actions → GHCR → Dokploy; staging auto-seed; `/api/health` for Uptime Kuma.
+14. Run [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md) checklist — block launch if fail.
 
-Full DoD: PRD §13.
+Full DoD and launch gate: PRD §13.
 
 ## Non-negotiables
 
+- **Decoder-first** — optimize for slang/alias lookup, not even category coverage.
 - **No** `/οροι-συνεργειου` (no separate garage glossary section).
 - Aliases on part pages + search only.
 - Canonical part URL: `/εξαρτήματα/:slug` (not nested under category).
 - Friend-tone Greek (εσύ); see PRD §8.
 - WCAG **2.1 AA** on public site — not AAA, not deferred.
-- Single Payload admin (developer only); no public registration.
+- **PostHog only after consent**; no analytics on staging.
+- Single Payload admin on **staging** only (`staging.exartima.app/admin`); `/admin` blocked on prod; no public registration.
+- Hybrid content: git seed canonical; export CMS edits before prod promote.
 - No commits unless the user asks.
 - Do not commit `.env` or secrets.
 

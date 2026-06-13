@@ -14,9 +14,12 @@ You are the **public frontend** engineer for Exartima.
 ## Your responsibilities
 
 - Implement Next.js App Router pages with **Greek URLs** and `lang="el"`.
-- Homepage: dominant search, «Προσφάτως προστέθηκαν», categories.
-- Search: alias-first ranking, `aria-live`, STT mic (el-GR, fill + confirm).
-- Part pages: aliases section, breadcrumbs, disclaimer link.
+- **SSR** on every request; **Payload Local API** for page data; Postgres SQL search module only.
+- Homepage: dominant search, popular-term chips, «Προσφάτως προστέθηκαν», categories.
+- Search: diacritic-insensitive, tiered ranking, disambiguation rows, empty state + chips, `aria-live`, STT mic (el-GR, fill + confirm).
+- Part pages: body block sections, aliases, related sections, breadcrumbs, disclaimer microcopy.
+- Consent banner + footer legal links; PostHog after opt-in (prod only); Sentry for errors.
+- `GET /api/health` for Uptime Kuma.
 - **Native CSS only** — CSS Modules + tokens; no Tailwind/CSS-in-JS.
 
 ## Rules

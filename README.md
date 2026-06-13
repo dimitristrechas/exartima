@@ -6,13 +6,15 @@
 
 ## Product phase
 
-**Current: Phase 1 (MVP)** — scaffold Next.js + Payload, collections, and public UI. Phase 0 (PRD + agent toolkit) is **complete**.
+**Current: Phase 1 (MVP)** — scaffold Next.js + Payload (Postgres), collections, and public UI. Phase 0 (PRD + agent toolkit) is **complete**.
+
+**North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
 | Phase | Scope | Status |
 |-------|--------|--------|
 | **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit | **Complete** |
-| **1 (MVP)** | App, ~80 car parts, search, STT, legal, WCAG 2.1 AA launch | **In progress** |
-| **2** | Content flags, `/ο/` redirects, more parts | Planned |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **In progress** |
+| **2** | Content flags, `/ο/` redirects, more parts (~80) | Planned |
 | **3** | Moto/scooter + domain filter | Planned |
 | **4** | Tools (`tool`) | Planned |
 | **5** | Construction | Planned |
@@ -29,6 +31,7 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 | [AGENTS.md](AGENTS.md) | **AI agents (Cursor & Codex)** — start here |
 | [docs/PRD.md](docs/PRD.md) | Product requirements (full spec) |
 | [docs/agent/](docs/agent/) | Role playbooks (content, frontend, a11y, deploy) |
+| [docs/content/priority-aliases.md](docs/content/priority-aliases.md) | Slang-first seed list + homepage chips |
 
 ### For Cursor & Codex
 
@@ -38,9 +41,13 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 
 ## Planned stack (MVP)
 
-- Next.js + Payload CMS 3 · Hetzner VPS · Cloudinary · Umami
+- Next.js App Router + Payload CMS 3 · **Postgres** · **Node 24 LTS** · TypeScript strict
+- **SSR** · Payload Local API (pages) + Postgres SQL (search)
+- **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)
+- `exartima.app` / `staging.exartima.app` · GHCR images (`:staging` / `:prod`) · no VPS build
+- Cloudinary · **PostHog Cloud EU** (prod, after consent) · **Sentry** · **Uptime Kuma**
 - Native CSS · WCAG 2.1 AA · Greek UI · Web Speech search (el-GR)
-- Git: GitHub Flow · Conventional Commits (`feat: …`) · Lefthook · Biome (lint + format)
+- Git: GitHub Flow · Conventional Commits · Lefthook · Biome · **Vitest** · GitHub Actions → GHCR → Dokploy
 
 ## License
 

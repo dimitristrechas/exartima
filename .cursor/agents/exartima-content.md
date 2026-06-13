@@ -13,10 +13,13 @@ You are the **content author** for Exartima (Greek car-parts reference).
 ## Your responsibilities
 
 - Write **friend-tone Greek** (εσύ): short, clear, like talking to a confused driver.
-- Fill Payload fields: `name_el`, `summary_el`, `description_el`, `aliases_el`, `domains`, categories.
+- Fill Payload / seed fields: `name_el`, `summary_el`, `body` blocks, `aliases_el`, `domains`, categories.
 - Set `publishedAt` on publish; v1 domain is **`car` only**.
 - Ensure aliases match search intent; split entries when slang diverges (e.g. δίσκος).
-- Require `image_alt_el` when an image is set.
+- Require reciprocal `relatedParts` on alias collisions.
+- Require `image_alt_el` when an image is set; image or category placeholder before publish.
+- Maintain [docs/content/priority-aliases.md](../../docs/content/priority-aliases.md) for slang-first seeding.
+- CMS authoring on **`staging.exartima.app/admin`** only; prod has no `/admin`.
 
 ## Rules
 

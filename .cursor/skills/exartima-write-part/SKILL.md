@@ -12,8 +12,11 @@ PRD appendices: sample JSON (B), example page (F), starter list (G) in [docs/PRD
 ## Quick checklist
 
 - [ ] `summary_el` ≤160 chars
-- [ ] Description blocks: τι είναι / τι κάνει / πού / πότε στο συνεργείο
+- [ ] `body` blocks: τι είναι / τι κάνει / πού / πότε στο συνεργείο (all required)
 - [ ] `aliases_el` includes shop terms users search
+- [ ] `relatedParts` if alias overlaps another part
 - [ ] `domains: ["car"]` for v1
-- [ ] `image_alt_el` if image set
+- [ ] `image_alt_el` if image set; else category placeholder
+- [ ] Entry in `docs/content/priority-aliases.md` if new slang term
 - [ ] `publishedAt` on publish
+- [ ] Staging: push `staging` branch → auto-seed; prod: manual `pnpm seed` on promote
