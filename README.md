@@ -6,7 +6,7 @@
 
 ## Product phase
 
-**Current: Phase 1 (MVP)** — scaffold Next.js + Payload (Postgres), collections, and public UI. Phase 0 (PRD + agent toolkit) is **complete**.
+**Current: Phase 1 (MVP)** — implement in **16 sequential steps** (local monolith → features → deploy → a11y gate). Phase 0 (PRD + agent toolkit) is **complete**. Build order: [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md).
 
 **North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
@@ -31,6 +31,7 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 | [AGENTS.md](AGENTS.md) | **AI agents (Cursor & Codex)** — start here |
 | [docs/PRD.md](docs/PRD.md) | Product requirements (full spec) |
 | [docs/agent/](docs/agent/) | Role playbooks (content, frontend, a11y, deploy) |
+| [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md) | **16-step MVP sequence** with verification checklists |
 | [docs/content/priority-aliases.md](docs/content/priority-aliases.md) | Slang-first seed list + homepage chips |
 
 ### For Cursor & Codex

@@ -86,20 +86,28 @@ Do **not** invent secrets. Use `.env.example` when added.
 
 ## MVP implementation order
 
-1. Scaffold Next.js + Payload (**Postgres**); **Biome** + **Lefthook** + **Vitest**; Dockerfile (Node 24, `standalone`); GHCR + Dokploy pipeline.
-2. Collections `categories`, `parts` (body **blocks**) — see [docs/agent/payload-schema.md](docs/agent/payload-schema.md).
-3. Add `docs/content/priority-aliases.md`; seed slang-first pilot parts; scale to **~50**.
-4. Layout: `lang="el"`, skip link, three footer links + consent banner hook.
-5. `/αποποίηση-ευθύνης` + `/πολιτική-απορρήτου` + `/σχετικά`.
-6. Consent banner (PostHog opt-in); no analytics on staging.
-7. Homepage: hero search, popular-term chips, recent parts, categories.
-8. Search: diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`.
-9. Category + part pages; block sections; aliases; related sections.
-10. STT (el-GR) on home + search — supplemental to typing.
-11. Cloudinary + category placeholders (100% coverage).
-12. SEO: meta, sitemap, Open Graph; staging `noindex`.
-13. GitHub Actions → GHCR → Dokploy; staging auto-seed; `/api/health` for Uptime Kuma.
-14. Run [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md) checklist — block launch if fail.
+**16 sequential steps** — do not start step N+1 until step N verification passes. Full build spec + verify checklists: **[docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md)**.
+
+| Step | Scope |
+|------|--------|
+| **1** | Local monolith: Next.js + Payload + Postgres (`docker-compose`, `.env.example`, `pnpm dev`, `/admin`) |
+| **2** | Toolchain: Biome, Lefthook, Vitest smoke test |
+| **3** | Collections `categories`, `parts` (body blocks), publish hooks — [payload-schema.md](docs/agent/payload-schema.md) |
+| **4** | Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions |
+| **5** | Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check) |
+| **6** | Public layout (`lang="el"`, skip link, footer) + legal pages |
+| **7** | Consent banner + PostHog gate (prod + opt-in only) |
+| **8** | Homepage: hero search, chips, recent parts, categories |
+| **9** | Search: diacritic-insensitive, tiered ranking, disambiguation, `aria-live` |
+| **10** | Category + part pages; aliases; related sections |
+| **11** | STT (`el-GR`) on home + search |
+| **12** | Cloudinary + category placeholders (100% coverage) |
+| **13** | SEO: meta, sitemap, Open Graph; staging `noindex` |
+| **14** | Scale seed to **~50** slang-first parts |
+| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; staging auto-seed; prod `/admin` blocked |
+| **16** | [a11y-aa.md](docs/agent/a11y-aa.md) launch gate — block launch if fail |
+
+**First PR:** steps 1–2 only. **Second PR:** steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
 
 Full DoD and launch gate: PRD §13.
 
@@ -130,6 +138,7 @@ Full DoD and launch gate: PRD §13.
 
 | Task | Cursor skill | Playbook |
 |------|--------------|----------|
+| MVP build sequence | — | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
 | Git / commits / hooks | — | [git-workflow.md](docs/agent/git-workflow.md) |
 | Write/edit part | `.cursor/skills/exartima-write-part/` | [content.md](docs/agent/content.md) |
 | Change schema | `.cursor/skills/exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md) |

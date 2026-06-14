@@ -443,20 +443,26 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ### MVP build order
 
-1. Scaffold Next.js + Payload (**Postgres**); **Biome** + **Lefthook** + **Vitest**; Dockerfile (`standalone`, Node 24); Dokploy-ready GHCR pipeline.
-2. Define `categories` + `parts` collections (body **blocks**) per [Appendix A](#appendix-a-payload-schema-sketch); seed linter for alias collisions + `relatedParts`.
-3. Add `docs/content/priority-aliases.md`; seed categories + pilot parts; scale slang-first to **~50**.
-4. Public layout: `lang="el"`, skip link, three footer links + «Ρυθμίσεις απορρήτου».
-5. `/αποποίηση-ευθύνης` + `/πολιτική-απορρήτου` + `/σχετικά`.
-6. Consent banner (opt-in PostHog); no analytics on staging.
-7. Homepage: hero search, popular-term chips, recent parts, categories.
-8. `/αναζήτηση` — diacritic-insensitive, tiered ranking, disambiguation rows, empty state + chips, `aria-live`.
-9. `/κατηγορίες`, `/εξαρτήματα/[slug]` — blocks, aliases, related sections, disclaimer microcopy.
-10. STT component (el-GR) on home + search.
-11. Cloudinary uploads + category placeholders.
-12. SEO: meta tags, `sitemap.xml`, Open Graph; staging `noindex`.
-13. GitHub Actions → GHCR → Dokploy webhooks; staging auto-seed; `/api/health` ([§10.5](#105-deploy--environments)).
-14. Run [Appendix E](#appendix-e-accessibility-launch-checklist) — **block launch if fail**.
+**16 sequential steps** with per-step verification checklists. Canonical spec: [docs/agent/mvp-build-order.md](agent/mvp-build-order.md). Summary (same order as [AGENTS.md](../AGENTS.md#mvp-implementation-order)):
+
+1. Local monolith — Next.js + Payload + Postgres (`docker-compose`, `pnpm dev`, `/admin`)
+2. Toolchain — Biome, Lefthook, Vitest
+3. Collections — `categories`, `parts` (body blocks), publish hooks; [Appendix A](#appendix-a-payload-schema-sketch)
+4. Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions + `relatedParts`
+5. Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check)
+6. Public layout (`lang="el"`, skip link, footer) + `/αποποίηση-ευθύνης`, `/πολιτική-απορρήτου`, `/σχετικά`
+7. Consent banner (opt-in PostHog); no analytics on staging
+8. Homepage — hero search, popular-term chips, recent parts, categories
+9. `/αναζήτηση` — diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`
+10. `/κατηγορίες`, `/εξαρτήματα/[slug]` — blocks, aliases, related sections, disclaimer microcopy
+11. STT (`el-GR`) on home + search
+12. Cloudinary uploads + category placeholders (100% coverage)
+13. SEO — meta tags, `sitemap.xml`, Open Graph; staging `noindex`
+14. Scale seed to **~50** slang-first parts ([priority-aliases.md](../content/priority-aliases.md))
+15. GitHub Actions → GHCR → Dokploy; staging auto-seed; prod `/admin` blocked; `/api/health` monitored ([§10.5](#105-deploy--environments))
+16. [Appendix E](#appendix-e-accessibility-launch-checklist) / [a11y-aa.md](agent/a11y-aa.md) — **block launch if fail**
+
+**PR guidance:** first mergeable PR = steps 1–2; second = steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
 
 ### Definition of done (MVP features)
 
