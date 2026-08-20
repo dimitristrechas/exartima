@@ -9,6 +9,8 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 - `chip: true` — show on homepage and search empty state (target **6–10** at launch).
 - Multiple `part_slug` values — search disambiguation (grouped rows).
 - Reciprocal `relatedParts` required when alias overlaps.
+- **Target register: mainland Standard Modern Greek (ΚΝΕ).** Exclude Cypriot dialect variants entirely (e.g. στόπερ, ριμς, ραδιατέρ — ELETO Cypriot-terminology paper) from aliases and seeds in all phases, not just v1.
+- Sources for term evidence are tiered; see PRD [§12](../PRD.md#12-risks--open-questions).
 
 | term | part_slug(s) | chip | notes |
 |------|--------------|------|-------|

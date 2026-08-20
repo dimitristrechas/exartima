@@ -157,6 +157,7 @@ Playbooks in `docs/agent/` are harness-neutral and shared by all four.
 | MVP build sequence    | —                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
 | Git / commits / hooks | —                          | [git-workflow.md](docs/agent/git-workflow.md)       |
 | Write/edit part       | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
+| Suggest terms for approval (N) | `exartima-suggest-terms/` | [suggest-terms.md](docs/agent/suggest-terms.md) |
 | Change schema         | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
 | Review a11y           | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
 | Deploy VPS            | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
