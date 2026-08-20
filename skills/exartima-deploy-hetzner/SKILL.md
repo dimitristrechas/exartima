@@ -5,7 +5,7 @@ description: Deploy Exartima to Hetzner VPS with Dokploy, Traefik, GHCR images, 
 
 # Deploy Exartima to Hetzner
 
-Read the full playbook: [docs/agent/deploy-hetzner.md](../../docs/agent/deploy-hetzner.md)
+Read the full playbook: `docs/agent/deploy-hetzner.md`
 
 ## Reminders
 

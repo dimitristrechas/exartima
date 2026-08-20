@@ -5,9 +5,9 @@ description: Run WCAG 2.1 AA accessibility review on Exartima public UI. Use pro
 
 # Exartima accessibility (AA)
 
-Read the full checklist: [docs/agent/a11y-aa.md](../../docs/agent/a11y-aa.md)
+Read the full checklist: `docs/agent/a11y-aa.md`
 
-PRD Appendix E in [docs/PRD.md](../../docs/PRD.md).
+PRD Appendix E in `docs/PRD.md`.
 
 **Target:** WCAG 2.1 Level AA — launch blocker.
 

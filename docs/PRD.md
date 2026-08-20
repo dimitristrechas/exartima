@@ -9,7 +9,7 @@
 ## 1. Overview & vision
 
 **One-liner (Greek-facing):**  
-*Εξάρτημα — μάθε τα ανταλλακτικά του αυτοκινήτου σου και κατάλαβε τι σου λέει το συνεργείο.*
+_Εξάρτημα — μάθε τα ανταλλακτικά του αυτοκινήτου σου και κατάλαβε τι σου λέει το συνεργείο._
 
 **Problem:** Greek drivers often hear informal or technical terms at garages (“μπουζί”, “δίσκος”, “ψαλίδι”) without knowing the official part name, what it does, or whether it matters for their car.
 
@@ -36,11 +36,11 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ## 3. Users & personas
 
-| Persona | Need | Success moment |
-|---------|------|----------------|
-| **Νέος οδηγός** *(primary)* | Decode what the mechanic said | Finds “μπουζί” → spark plug + plain explanation |
-| **DIY-curious** *(secondary)* | Learn what parts exist and do | Browses “Φρένα” → understands pad vs disc |
-| **Έμπορος/συνεργείο (secondary)** | Quick term reminder | Uses search; not primary in v1 |
+| Persona                           | Need                          | Success moment                                  |
+| --------------------------------- | ----------------------------- | ----------------------------------------------- |
+| **Νέος οδηγός** _(primary)_       | Decode what the mechanic said | Finds “μπουζί” → spark plug + plain explanation |
+| **DIY-curious** _(secondary)_     | Learn what parts exist and do | Browses “Φρένα” → understands pad vs disc       |
+| **Έμπορος/συνεργείο (secondary)** | Quick term reminder           | Uses search; not primary in v1                  |
 
 **Assumptions:**
 
@@ -57,7 +57,7 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 ### Goals (v1)
 
 - Find any supported part via browse, search, or slang alias.
-- Each part page answers: *Τι είναι; Τι κάνει; Πού βρίσκεται (απλά); Πότε ακούς γι’ αυτό στο συνεργείο;*
+- Each part page answers: _Τι είναι; Τι κάνει; Πού βρίσκεται (απλά); Πότε ακούς γι’ αυτό στο συνεργείο;_
 - Readable by non-experts.
 - **WCAG 2.1 Level AA** on public site from launch.
 
@@ -74,14 +74,14 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ### Success metrics
 
-| Metric | Target |
-|--------|--------|
-| Content | **~50 parts** at launch (slang-first); priority alias list covered; **100%** with Cloudinary image **or** category placeholder |
-| Discovery | Median time-to-part <30s from home (n=5) |
-| Quality | 4/5 users can explain part after one page (qualitative) |
-| Traffic | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing)) |
+| Metric    | Target                                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Content   | **~50 parts** at launch (slang-first); priority alias list covered; **100%** with Cloudinary image **or** category placeholder |
+| Discovery | Median time-to-part <30s from home (n=5)                                                                                       |
+| Quality   | 4/5 users can explain part after one page (qualitative)                                                                        |
+| Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))                                        |
 
-*Scale toward ~80 parts in Phase 2; even category coverage is not a launch blocker.*
+_Scale toward ~80 parts in Phase 2; even category coverage is not a launch blocker._
 
 ---
 
@@ -167,49 +167,49 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ### Collection: `parts`
 
-| Field | Required | Notes |
-|-------|----------|-------|
-| `slug` | yes | Stable id, e.g. `mpouzi` |
-| `name_el` | yes | Official Greek name |
-| `summary_el` | yes | ≤160 chars; also search disambiguator |
-| `body` | yes | **Blocks** (all required on publish): `whatIs`, `whatItDoes`, `where`, `whenYouHear` — rich text; friend tone; public template renders fixed `h2` order |
-| `domains` | yes | Default `["car"]`; see enum |
-| `categories` | yes | Relation; ≥1 |
-| `aliases_el` | yes | Array of shop terms |
-| `keywords_el` | no | Extra search |
-| `image` | no | Cloudinary via plugin |
-| `image_alt_el` | conditional | Required if image |
-| `relatedParts` | conditional | Required when alias overlaps with another part ([§5.3](#53-shop-terms-on-part-pages)) |
-| `status` | yes | `draft` \| `published` |
-| `publishedAt` | yes | On first publish |
+| Field          | Required    | Notes                                                                                                                                                   |
+| -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slug`         | yes         | Stable id, e.g. `mpouzi`                                                                                                                                |
+| `name_el`      | yes         | Official Greek name                                                                                                                                     |
+| `summary_el`   | yes         | ≤160 chars; also search disambiguator                                                                                                                   |
+| `body`         | yes         | **Blocks** (all required on publish): `whatIs`, `whatItDoes`, `where`, `whenYouHear` — rich text; friend tone; public template renders fixed `h2` order |
+| `domains`      | yes         | Default `["car"]`; see enum                                                                                                                             |
+| `categories`   | yes         | Relation; ≥1                                                                                                                                            |
+| `aliases_el`   | yes         | Array of shop terms                                                                                                                                     |
+| `keywords_el`  | no          | Extra search                                                                                                                                            |
+| `image`        | no          | Cloudinary via plugin                                                                                                                                   |
+| `image_alt_el` | conditional | Required if image                                                                                                                                       |
+| `relatedParts` | conditional | Required when alias overlaps with another part ([§5.3](#53-shop-terms-on-part-pages))                                                                   |
+| `status`       | yes         | `draft` \| `published`                                                                                                                                  |
+| `publishedAt`  | yes         | On first publish                                                                                                                                        |
 
 ### Collection: `categories`
 
-| Field | Required |
-|-------|----------|
-| `slug`, `name_el`, `description_el`, `sort_order` | yes |
-| `domains` | yes |
+| Field                                             | Required |
+| ------------------------------------------------- | -------- |
+| `slug`, `name_el`, `description_el`, `sort_order` | yes      |
+| `domains`                                         | yes      |
 
 ### Domain enum
 
-| Slug | Greek label | Phase |
-|------|---------------|-------|
-| `car` | Αυτοκίνητο | v1 |
-| `motorcycle` | Μοτοσυκλέτα | 3 |
-| `scooter` | Σκούτερ | 3 |
-| `tool` | Εργαλεία (συνεργείο) | 4 |
-| `construction` | Οικοδομή | 5 |
-| `chorafi` | Χωράφι (φάρμα) | 6 |
+| Slug           | Greek label          | Phase |
+| -------------- | -------------------- | ----- |
+| `car`          | Αυτοκίνητο           | v1    |
+| `motorcycle`   | Μοτοσυκλέτα          | 3     |
+| `scooter`      | Σκούτερ              | 3     |
+| `tool`         | Εργαλεία (συνεργείο) | 4     |
+| `construction` | Οικοδομή             | 5     |
+| `chorafi`      | Χωράφι (φάρμα)       | 6     |
 
 `chorafi` = **farm** (αγροτικά), not abstract “field”.
 
 ### Disambiguation examples (document in content)
 
-| Term | May mean | Action |
-|------|----------|--------|
-| δίσκος | Brake disc vs clutch disc | Separate entries + related links |
-| σωλήνας | Brake line vs fuel line vs farm hose | Domain-specific entries |
-| φίλτρο | Air / oil / fuel / cabin | Separate entries |
+| Term    | May mean                             | Action                           |
+| ------- | ------------------------------------ | -------------------------------- |
+| δίσκος  | Brake disc vs clutch disc            | Separate entries + related links |
+| σωλήνας | Brake line vs fuel line vs farm hose | Domain-specific entries          |
+| φίλτρο  | Air / oil / fuel / cabin             | Separate entries                 |
 
 ---
 
@@ -270,40 +270,40 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 
 ## 10. Infrastructure, tooling & styling
 
-| Area | Decision |
-|------|----------|
-| App | Next.js App Router + Payload 3 (embedded monolith) |
-| Runtime | **Node 24 LTS**; TypeScript **`strict: true`** |
-| Rendering | **SSR** on every request (no ISR/SSG cache for MVP) |
-| Data reads | **Payload Local API** for pages; **Postgres SQL** for search only |
-| Search | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search)) |
-| DB | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`) |
-| Hosting | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications |
-| Edge | **Cloudflare** proxy (Full strict TLS); cache static assets only |
-| Domains | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex) |
-| Images | Cloudinary (+ Payload plugin) |
-| Analytics | **PostHog Cloud EU** on production only; explicit events; no Umami |
-| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames |
-| CSS | Native CSS + CSS Modules; no Tailwind/CSS-in-JS |
-| Admin | `/admin` on **staging only**; blocked on production |
-| Deploy | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments)) |
-| Tests | **Vitest** unit/integration (search, seed lint); no browser E2E for MVP |
-| Git workflow | **GitHub Flow** (see [§10.1](#101-git--branching)) |
-| Commits | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits)) |
-| Git hooks | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook)) |
-| Lint & format | **Biome** (see [§10.4](#104-lint--format)) |
+| Area            | Decision                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| App             | Next.js App Router + Payload 3 (embedded monolith)                                                                 |
+| Runtime         | **Node 24 LTS**; TypeScript **`strict: true`**                                                                     |
+| Rendering       | **SSR** on every request (no ISR/SSG cache for MVP)                                                                |
+| Data reads      | **Payload Local API** for pages; **Postgres SQL** for search only                                                  |
+| Search          | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search))                                      |
+| DB              | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`)                                 |
+| Hosting         | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications                                                  |
+| Edge            | **Cloudflare** proxy (Full strict TLS); cache static assets only                                                   |
+| Domains         | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)                                                  |
+| Images          | Cloudinary (+ Payload plugin)                                                                                      |
+| Analytics       | **PostHog Cloud EU** on production only; explicit events; no Umami                                                 |
+| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames                                          |
+| CSS             | Native CSS + CSS Modules; no Tailwind/CSS-in-JS                                                                    |
+| Admin           | `/admin` on **staging only**; blocked on production                                                                |
+| Deploy          | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments)) |
+| Tests           | **Vitest** unit/integration (search, seed lint); no browser E2E for MVP                                            |
+| Git workflow    | **GitHub Flow** (see [§10.1](#101-git--branching))                                                                 |
+| Commits         | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits))                                           |
+| Git hooks       | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook))                                        |
+| Lint & format   | **Biome** (see [§10.4](#104-lint--format))                                                                         |
 
 ### 10.1 Git & branching
 
 **Strategy:** [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow).
 
-| Rule | Detail |
-|------|--------|
-| Default branch | `main` — always deployable |
-| Feature work | Branch from `main`, e.g. `feat/homepage-search`, `fix/search-aria-live` |
-| Integration | Open a PR into `main`; review + CI green before merge |
-| Releases | Tag or deploy from `main` (no long-lived `develop` in v1) |
-| Hotfixes | Short branch from `main` → PR → merge → deploy |
+| Rule           | Detail                                                                  |
+| -------------- | ----------------------------------------------------------------------- |
+| Default branch | `main` — always deployable                                              |
+| Feature work   | Branch from `main`, e.g. `feat/homepage-search`, `fix/search-aria-live` |
+| Integration    | Open a PR into `main`; review + CI green before merge                   |
+| Releases       | Tag or deploy from `main` (no long-lived `develop` in v1)               |
+| Hotfixes       | Short branch from `main` → PR → merge → deploy                          |
 
 Agents and humans: do not commit directly to `main` for feature work; use a branch and PR unless the user explicitly requests otherwise.
 
@@ -318,15 +318,15 @@ docs: document lefthook setup in AGENTS.md
 chore: bump payload dependency
 ```
 
-| Type | Use for |
-|------|---------|
-| `feat` | New user-facing capability |
-| `fix` | Bug fix |
-| `docs` | Documentation only |
-| `chore` | Tooling, deps, config (no product behavior change) |
-| `refactor` | Code change without behavior change |
-| `test` | Tests only |
-| `ci` | CI/CD config |
+| Type       | Use for                                            |
+| ---------- | -------------------------------------------------- |
+| `feat`     | New user-facing capability                         |
+| `fix`      | Bug fix                                            |
+| `docs`     | Documentation only                                 |
+| `chore`    | Tooling, deps, config (no product behavior change) |
+| `refactor` | Code change without behavior change                |
+| `test`     | Tests only                                         |
+| `ci`       | CI/CD config                                       |
 
 Optional scope: `feat(search): alias-first ranking`. Body/footer optional for breaking changes or issue refs.
 
@@ -334,10 +334,10 @@ Optional scope: `feat(search): alias-first ranking`. Body/footer optional for br
 
 **Tool:** [Lefthook](https://github.com/evilmartians/lefthook) — fast, language-agnostic hook runner (committed `lefthook.yml`).
 
-| Hook | Purpose (target) |
-|------|------------------|
+| Hook           | Purpose (target)                                            |
+| -------------- | ----------------------------------------------------------- |
 | **pre-commit** | Format + lint staged files (Biome); block commit on failure |
-| **pre-push** | `pnpm lint` (full tree), `pnpm typecheck`, `pnpm test` |
+| **pre-push**   | `pnpm lint` (full tree), `pnpm typecheck`, `pnpm test`      |
 
 Install after clone: `lefthook install` (document in README when scaffold exists). Hooks are mandatory for contributors; agents must not bypass with `--no-verify` unless the user explicitly requests it.
 
@@ -347,11 +347,11 @@ Commit-message validation (Conventional Commits) may run on `commit-msg` via Lef
 
 **Decision (greenfield):** [**Biome**](https://biomejs.dev/) — unified linter + formatter (single `biome.json`, `pnpm lint` → `biome check`).
 
-| Option | Fit for Exartima |
-|--------|------------------|
-| **Biome** (chosen) | New Next.js + TS repo; one config; very fast local + CI; built-in React/TS rules; partial `jsx-a11y`; Next.js domain in Biome 2. Matches minimal tooling and Lefthook speed. |
-| ESLint + Prettier | Mature ecosystem; best when you need many ESLint plugins or existing config. More moving parts (`eslint-config-prettier`, slower). |
-| Oxlint (+ Oxfmt) | Lint-only speed leader; Next.js plugin available in `create-next-app`. Formatting is separate (Oxfmt). Good for huge repos or incremental ESLint migration — heavier than Biome for a small greenfield app. |
+| Option             | Fit for Exartima                                                                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Biome** (chosen) | New Next.js + TS repo; one config; very fast local + CI; built-in React/TS rules; partial `jsx-a11y`; Next.js domain in Biome 2. Matches minimal tooling and Lefthook speed.                                |
+| ESLint + Prettier  | Mature ecosystem; best when you need many ESLint plugins or existing config. More moving parts (`eslint-config-prettier`, slower).                                                                          |
+| Oxlint (+ Oxfmt)   | Lint-only speed leader; Next.js plugin available in `create-next-app`. Formatting is separate (Oxfmt). Good for huge repos or incremental ESLint migration — heavier than Biome for a small greenfield app. |
 
 **Not a substitute for launch a11y:** WCAG 2.1 AA remains the manual checklist ([§9](#9-accessibility-wcag-21-aa), [Appendix E](#appendix-e-accessibility-launch-checklist)) — Biome catches some markup issues only.
 
@@ -359,10 +359,10 @@ Commit-message validation (Conventional Commits) may run on `commit-msg` via Lef
 
 ### 10.5 Deploy & environments
 
-| Environment | Branch | Dokploy app | Hostname | GHCR tag | DB | Seed | Analytics |
-|-------------|--------|-------------|----------|----------|-----|------|-----------|
-| **Staging** | `staging` | `exartima-staging` | `staging.exartima.app` | `:staging` | `exartima_staging` | **Auto** on deploy | None |
-| **Production** | `main` | `exartima-prod` | `exartima.app` | `:prod` | `exartima_prod` | **Manual** on promote | PostHog (after consent) |
+| Environment    | Branch    | Dokploy app        | Hostname               | GHCR tag   | DB                 | Seed                  | Analytics               |
+| -------------- | --------- | ------------------ | ---------------------- | ---------- | ------------------ | --------------------- | ----------------------- |
+| **Staging**    | `staging` | `exartima-staging` | `staging.exartima.app` | `:staging` | `exartima_staging` | **Auto** on deploy    | None                    |
+| **Production** | `main`    | `exartima-prod`    | `exartima.app`         | `:prod`    | `exartima_prod`    | **Manual** on promote | PostHog (after consent) |
 
 **Platform:** single Hetzner VPS; **Dokploy** + Traefik; **Cloudflare** proxy (Full strict). One Postgres service, two databases (separate DB users). `/admin` enabled on staging only.
 
@@ -398,17 +398,17 @@ NEXT_PUBLIC_SENTRY_DSN=
 
 ## 11. Roadmap
 
-| Phase | Scope | Status |
-|-------|--------|--------|
-| **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit | **Complete** |
-| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch | **In progress** |
-| **2** | Content flags, `/ο/` redirects, more parts | Planned |
-| **3** | Moto/scooter + domain filter | Planned |
-| **4** | Tools (`tool`) | Planned |
-| **5** | Construction | Planned |
-| **6** | Farm (`chorafi`) | Planned |
-| **7+** | Optional: make/model, diagrams, cloud STT | Future |
-| **8** | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future |
+| Phase       | Scope                                                                                                          | Status          |
+| ----------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
+| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**    |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **In progress** |
+| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Planned         |
+| **3**       | Moto/scooter + domain filter                                                                                   | Planned         |
+| **4**       | Tools (`tool`)                                                                                                 | Planned         |
+| **5**       | Construction                                                                                                   | Planned         |
+| **6**       | Farm (`chorafi`)                                                                                               | Planned         |
+| **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future          |
+| **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future          |
 
 Human-facing summary: [README.md](../README.md#product-phase).
 
@@ -426,20 +426,22 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ---
 
-## 13. For AI implementers (Cursor & Codex)
+## 13. For AI implementers (Cursor · Codex · Claude Code · OpenCode)
 
 **Current phase:** **1 (MVP)** — Phase 0 complete. Follow MVP build order below; status table in [README.md](../README.md#product-phase).
 
 ### Tool matrix
 
-| Artifact | Cursor | Codex |
-|----------|--------|-------|
-| [AGENTS.md](../AGENTS.md) | Onboarding | Auto-loaded |
-| This PRD | Read for tasks | Read when AGENTS says |
-| [docs/agent/](agent/) | Via skills | Read playbooks directly (incl. [git-workflow.md](agent/git-workflow.md)) |
-| `.cursor/agents/` | Subagents | Use `docs/agent/*.md` |
-| `.cursor/skills/` | Skills | N/A |
-| `.cursor/rules/` | Rules | Essentials in AGENTS.md |
+Shared content: `agents/`, `skills/`, and `docs/agent/` (canonical). Harness directories symlink to `agents/` and `skills/` — see [AGENTS.md](../AGENTS.md#harness-layout-single-source-symlinks).
+
+| Artifact                  | Cursor                     | Codex                   | Claude Code                | OpenCode                     |
+| ------------------------- | -------------------------- | ----------------------- | -------------------------- | ---------------------------- |
+| [AGENTS.md](../AGENTS.md) | Onboarding                 | Auto-loaded             | Via `CLAUDE.md` symlink    | Onboarding                   |
+| This PRD                  | Read for tasks             | Read when AGENTS says   | Read when AGENTS says      | Read when AGENTS says        |
+| [docs/agent/](agent/)     | Via skills                 | Read playbooks directly | Via skills                 | Read playbooks directly      |
+| `agents/`                 | `.cursor/agents/` symlinks | —                       | `.claude/agents/` symlinks | `.opencode/agents/` symlinks |
+| `skills/`                 | `.cursor/skills/` symlinks | N/A                     | `.claude/skills/` symlinks | `.opencode/skills/` symlinks |
+| `.cursor/rules/`          | Rules                      | Essentials in AGENTS.md | Essentials in AGENTS.md    | Essentials in AGENTS.md      |
 
 ### MVP build order
 
@@ -466,18 +468,18 @@ Human-facing summary: [README.md](../README.md#product-phase).
 
 ### Definition of done (MVP features)
 
-| Feature | Done when |
-|---------|-----------|
-| Search | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
-| STT | Mic works or hidden; fills field; user confirms; disclaimer mentions voice |
-| Part page | h1; four block sections; aliases; related sections; disclaimer microcopy; image or placeholder |
-| Home | Search dominant; 6–10 popular chips; 8–12 recent; AA pass |
-| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent |
-| Analytics | PostHog prod only, after opt-in; normalized query events; no staging script |
-| Observability | Sentry errors; `/api/health` monitored on staging + prod |
-| SEO | Titles, descriptions, sitemap, OG; staging noindex |
-| Admin | Single user; publish sets `publishedAt`; hybrid git seed promoted on deploy |
-| Content | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete |
+| Feature         | Done when                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
+| STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                      |
+| Part page       | h1; four block sections; aliases; related sections; disclaimer microcopy; image or placeholder  |
+| Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                       |
+| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                 |
+| Analytics       | PostHog prod only, after opt-in; normalized query events; no staging script                     |
+| Observability   | Sentry errors; `/api/health` monitored on staging + prod                                        |
+| SEO             | Titles, descriptions, sitemap, OG; staging noindex                                              |
+| Admin           | Single user; publish sets `publishedAt`; hybrid git seed promoted on deploy                     |
+| Content         | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete              |
 
 ### Launch gate (`exartima.app`)
 
@@ -503,35 +505,35 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 
 ### 14.1 Principles
 
-| Principle | Rule |
-|-----------|------|
-| Trust | Monetization never changes part copy, search ranking, or alias mapping for payment. |
-| Transparency | When any revenue exists, state it plainly on `/σχετικά` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek). |
-| Accessibility | Donate controls and ad containers meet [§9](#9-accessibility-wcag-21-aa); no auto-playing audio/video ads; respect `prefers-reduced-motion`. |
-| Privacy | Third-party ad or payment scripts need a cookie/consent story if they set non-essential cookies (EU/Greece). Prefer providers with minimal tracking. |
-| Greek UX | User-facing labels in Greek (e.g. «Στήριξε το Exartima», not English-only vendor defaults). |
+| Principle     | Rule                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trust         | Monetization never changes part copy, search ranking, or alias mapping for payment.                                                                  |
+| Transparency  | When any revenue exists, state it plainly on `/σχετικά` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek).                      |
+| Accessibility | Donate controls and ad containers meet [§9](#9-accessibility-wcag-21-aa); no auto-playing audio/video ads; respect `prefers-reduced-motion`.         |
+| Privacy       | Third-party ad or payment scripts need a cookie/consent story if they set non-essential cookies (EU/Greece). Prefer providers with minimal tracking. |
+| Greek UX      | User-facing labels in Greek (e.g. «Στήριξε το Exartima», not English-only vendor defaults).                                                          |
 
 ### 14.2 Recommended rollout
 
-| Stage | When | What to ship |
-|-------|------|----------------|
-| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early) | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/σχετικά`. |
-| **B — Display ads** | Only after baseline traffic (e.g. sustained organic sessions — target TBD in PostHog) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill). |
-| **C — Sponsorship** | Optional, much later | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part body blocks. |
-| **D — Affiliate / leads** | Deprioritized | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
+| Stage                     | When                                                                                  | What to ship                                                                                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early)                                         | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/σχετικά`.                                                                 |
+| **B — Display ads**       | Only after baseline traffic (e.g. sustained organic sessions — target TBD in PostHog) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill).                                                                                |
+| **C — Sponsorship**       | Optional, much later                                                                  | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part body blocks.                                                                                        |
+| **D — Affiliate / leads** | Deprioritized                                                                         | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
 
 Start with **A**; add **B** only if support does not cover costs and metrics justify ad UX cost.
 
 ### 14.3 Options (comparison)
 
-| Model | Examples | Pros | Cons | Fit for Exartima |
-|-------|----------|------|------|------------------|
-| **Voluntary support** | [Buy Me a Coffee](https://www.buymeacoffee.com/), [Ko-fi](https://ko-fi.com/), GitHub Sponsors, PayPal.me | Simple, no paywall, aligns with «free reference»; low engineering; readers who value the site can tip | Unpredictable income; not scalable alone | **Best first step** — matches solo author and friend-tone brand |
-| **Display ads** | AdSense, Carbon, Ezoic (avoid unless desperate) | Passive income at scale | Clutter, CLS/layout risk, a11y and consent burden; can cheapen trust on medical-adjacent «parts» content | **Second** — use sparingly, below educational content |
-| **Sponsored content** | Garage chain, parts retailer | Higher CPM than generic ads | Editorial conflict; users may assume sponsored copy is biased | Only with firewall + explicit label; not in part body |
-| **Affiliate / marketplace links** | Skroutz, e-shops, «αγόρασε εδώ» | High per-click value in auto vertical | Feels like e-commerce; competes with «not a shop» promise | **Not recommended** for core UX; if tested, isolate and disclose |
-| **Premium / paywall** | Substack-style, PDF guides | Recurring revenue | Cuts reach; wrong for a broad Greek reference in early growth | **Out of scope** until brand and corpus are very large |
-| **API / B2B licensing** | White-label term API for apps | Scalable | Needs product and sales motion | Phase 7+ fantasy only |
+| Model                             | Examples                                                                                                  | Pros                                                                                                  | Cons                                                                                                     | Fit for Exartima                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Voluntary support**             | [Buy Me a Coffee](https://www.buymeacoffee.com/), [Ko-fi](https://ko-fi.com/), GitHub Sponsors, PayPal.me | Simple, no paywall, aligns with «free reference»; low engineering; readers who value the site can tip | Unpredictable income; not scalable alone                                                                 | **Best first step** — matches solo author and friend-tone brand  |
+| **Display ads**                   | AdSense, Carbon, Ezoic (avoid unless desperate)                                                           | Passive income at scale                                                                               | Clutter, CLS/layout risk, a11y and consent burden; can cheapen trust on medical-adjacent «parts» content | **Second** — use sparingly, below educational content            |
+| **Sponsored content**             | Garage chain, parts retailer                                                                              | Higher CPM than generic ads                                                                           | Editorial conflict; users may assume sponsored copy is biased                                            | Only with firewall + explicit label; not in part body            |
+| **Affiliate / marketplace links** | Skroutz, e-shops, «αγόρασε εδώ»                                                                           | High per-click value in auto vertical                                                                 | Feels like e-commerce; competes with «not a shop» promise                                                | **Not recommended** for core UX; if tested, isolate and disclose |
+| **Premium / paywall**             | Substack-style, PDF guides                                                                                | Recurring revenue                                                                                     | Cuts reach; wrong for a broad Greek reference in early growth                                            | **Out of scope** until brand and corpus are very large           |
+| **API / B2B licensing**           | White-label term API for apps                                                                             | Scalable                                                                                              | Needs product and sales motion                                                                           | Phase 7+ fantasy only                                            |
 
 ### 14.4 Placement rules (if display ads)
 
@@ -550,10 +552,10 @@ Start with **A**; add **B** only if support does not cover costs and metrics jus
 
 ### 14.6 Suggested Greek copy (Phase 8)
 
-| Context | Copy |
-|---------|------|
-| Footer support link | Στήριξε το Exartima (προαιρετική δωρεά) |
-| About page | Αν σου είναι χρήσιμο το site, μπορείς να στηρίξεις το κόστος hosting και τη συντήρηση περιεχομένου — χωρίς paywall. |
+| Context                | Copy                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Footer support link    | Στήριξε το Exartima (προαιρετική δωρεά)                                                                                |
+| About page             | Αν σου είναι χρήσιμο το site, μπορείς να στηρίξεις το κόστος hosting και τη συντήρηση περιεχομένου — χωρίς paywall.    |
 | Ad disclosure (if ads) | Χρησιμοποιούμε διακριτικές διαφημίσεις για να καλύπτουμε τα έξοδα λειτουργίας. Δεν επηρεάζουν το εκπαιδευτικό κείμενο. |
 
 ---
@@ -566,7 +568,13 @@ See [docs/agent/payload-schema.md](agent/payload-schema.md) for collection defin
 
 ```typescript
 // Illustrative — implement in payload.config.ts
-type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'chorafi';
+type Domain =
+  | "car"
+  | "motorcycle"
+  | "scooter"
+  | "tool"
+  | "construction"
+  | "chorafi";
 
 // parts: slug, name_el, summary_el, body (blocks: whatIs, whatItDoes, where, whenYouHear),
 //   domains[], categories (hasMany), aliases_el (array), keywords_el, image, image_alt_el,
@@ -602,23 +610,23 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 
 ### Appendix C: UI copy examples
 
-| Context | Copy |
-|---------|------|
-| Search placeholder | Ψάξε εξαρτημα ή όρο που άκουσες στο συνεργείο… |
-| Search empty | Δεν το βρήκαμε — δοκίμασε άλλη λέξη. |
-| STT button | Πες τον όρο |
-| STT listening | Ακούω… |
-| STT unsupported | Ο browser σου δεν υποστηρίζει φωνή — γράψε τον όρο. |
-| Recent heading | Προσφάτως προστέθηκαν |
-| Aliases heading | Έτσι το λένε στο συνεργείο |
-| Part disclaimer | Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή. |
-| Consent accept | Αποδοχή |
-| Consent continue without | Συνέχεια χωρίς ανάλυση |
-| Privacy settings (footer) | Ρυθμίσεις απορρήτου |
-| Related (collision) | Μην το μπερδέψεις με |
-| Related (optional) | Σχετικά εξαρτήματα |
-| 404 | Δεν βρήκαμε αυτή τη σελίδα. |
-| Skip link | Παράλειψη στο κύριο περιεχόμενο |
+| Context                   | Copy                                                   |
+| ------------------------- | ------------------------------------------------------ |
+| Search placeholder        | Ψάξε εξαρτημα ή όρο που άκουσες στο συνεργείο…         |
+| Search empty              | Δεν το βρήκαμε — δοκίμασε άλλη λέξη.                   |
+| STT button                | Πες τον όρο                                            |
+| STT listening             | Ακούω…                                                 |
+| STT unsupported           | Ο browser σου δεν υποστηρίζει φωνή — γράψε τον όρο.    |
+| Recent heading            | Προσφάτως προστέθηκαν                                  |
+| Aliases heading           | Έτσι το λένε στο συνεργείο                             |
+| Part disclaimer           | Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή. |
+| Consent accept            | Αποδοχή                                                |
+| Consent continue without  | Συνέχεια χωρίς ανάλυση                                 |
+| Privacy settings (footer) | Ρυθμίσεις απορρήτου                                    |
+| Related (collision)       | Μην το μπερδέψεις με                                   |
+| Related (optional)        | Σχετικά εξαρτήματα                                     |
+| 404                       | Δεν βρήκαμε αυτή τη σελίδα.                            |
+| Skip link                 | Παράλειψη στο κύριο περιεχόμενο                        |
 
 ### Appendix D: Legal disclaimer (Greek)
 
@@ -654,7 +662,7 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 
 **Μπουζί (μπουζί ανάφλεξης)**
 
-*Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή.* [Αποποίηση ευθύνης](/αποποίηση-ευθύνης)
+_Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή._ [Αποποίηση ευθύνης](/αποποίηση-ευθύνης)
 
 **Τι είναι**  
 Το μπουζί είναι ένα μικρό εξάρτημα στον κινητήρα που «ανάβει» το μείγμα αέρα–καυσίμου μέσα στον κύλινδρο.
@@ -686,38 +694,38 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 
 ### Appendix G: Starter part list (~25, v1 `car`)
 
-*Slang-first seed: extend toward **~50** using `docs/content/priority-aliases.md`, not category quotas.*
+_Slang-first seed: extend toward **~50** using `docs/content/priority-aliases.md`, not category quotas._
 
-| # | slug | name_el | category | aliases (sample) |
-|---|------|---------|----------|------------------|
-| 1 | mpouzi | Μπουζί | kinitiras | μπουζί, ντούζες |
-| 2 | filtro-aeros | Φίλτρο αέρα | kinitiras | φίλτρο, φιλτρο αερα |
-| 3 | filtro-ladiou | Φίλτρο λαδιού | kinitiras | φίλτρο λαδιού |
-| 4 | imantas-kinitira | Ιμάντας κινητήρα | kinitiras | ιμάντας, τσιέλο |
-| 5 | takakia-frenon | Τακάκια φρένων | frena | τακάκια, φρένα |
-| 6 | diskos-frenou | Δίσκος φρένου | frena | δίσκος, δισκος |
-| 7 | ugro-frenon | Υγρό φρένων | frena | φρένα, υγρό |
-| 8 | amortiser | Αμορτισέρ | anarsi | αμορτισέρ, αμορτισερ |
-| 9 | ελατηριο | Ελατήριο | anarsi | ελατήρια |
-| 10 | μπαταρια | Μπαταρία | ilektrika | μπαταρία, μπαταρια |
-| 11 | δυναμό | Δυναμό (alternator) | ilektrika | δυναμό, δυναμο |
-| 12 | μίζα | Μίζα | ilektrika | μίζα, μιζα |
-| 13 | φανάρι-εμπρός | Φανάρι εμπρός | ilektrika | φανάρια, προβολέας |
-| 14 | ψαλίδι-υαλοκαθαριστήρα | Ψαλίδι υαλοκαθαριστήρα | esoteriko | ψαλίδια |
-| 15 | εξάτμιση | Εξάτμιση (καταλύτης) | exatmisi | εξάτμιση, καταλύτης |
-| 16 | σιλαντέρ | Σιλενσιέρ | exatmisi | σιλενσιέρ |
-| 17 | συμπλέκτης | Συμπλέκτης | metadosi | κλατς, συμπλεκτης |
-| 18 | σασμάν | Σασμάν | metadosi | κιβώτιο |
-| 19 | ιμάντας-χρονισμού | Ιμάντας χρονισμού | kinitiras | ιμάντας, χρονισμός |
-| 20 | αντλία-νερού | Αντλία νερού | kinitiras | αντλία |
-| 21 | ψυγείο-νερού | Ψυγείο νερού (radiator) | kinitiras | ψυγείο, ραδιάτορα |
-| 22 | αεροφρένα | Αεροφρένα | frena | αεροφρένα |
-| 23 | ακρόμπαραλο | Ακρόμπαρλο | anarsi | ακρό, μπάρα |
-| 24 | ρουλεμάν-τροχού | Ρουλεμάν τροχού | anarsi | ρουλεμάν |
-| 25 | φίλτρο-καμπίνας | Φίλτρο καμπίνας | klimatismos | φίλτρο καμπίνας |
+| #   | slug                   | name_el                 | category    | aliases (sample)     |
+| --- | ---------------------- | ----------------------- | ----------- | -------------------- |
+| 1   | mpouzi                 | Μπουζί                  | kinitiras   | μπουζί, ντούζες      |
+| 2   | filtro-aeros           | Φίλτρο αέρα             | kinitiras   | φίλτρο, φιλτρο αερα  |
+| 3   | filtro-ladiou          | Φίλτρο λαδιού           | kinitiras   | φίλτρο λαδιού        |
+| 4   | imantas-kinitira       | Ιμάντας κινητήρα        | kinitiras   | ιμάντας, τσιέλο      |
+| 5   | takakia-frenon         | Τακάκια φρένων          | frena       | τακάκια, φρένα       |
+| 6   | diskos-frenou          | Δίσκος φρένου           | frena       | δίσκος, δισκος       |
+| 7   | ugro-frenon            | Υγρό φρένων             | frena       | φρένα, υγρό          |
+| 8   | amortiser              | Αμορτισέρ               | anarsi      | αμορτισέρ, αμορτισερ |
+| 9   | ελατηριο               | Ελατήριο                | anarsi      | ελατήρια             |
+| 10  | μπαταρια               | Μπαταρία                | ilektrika   | μπαταρία, μπαταρια   |
+| 11  | δυναμό                 | Δυναμό (alternator)     | ilektrika   | δυναμό, δυναμο       |
+| 12  | μίζα                   | Μίζα                    | ilektrika   | μίζα, μιζα           |
+| 13  | φανάρι-εμπρός          | Φανάρι εμπρός           | ilektrika   | φανάρια, προβολέας   |
+| 14  | ψαλίδι-υαλοκαθαριστήρα | Ψαλίδι υαλοκαθαριστήρα  | esoteriko   | ψαλίδια              |
+| 15  | εξάτμιση               | Εξάτμιση (καταλύτης)    | exatmisi    | εξάτμιση, καταλύτης  |
+| 16  | σιλαντέρ               | Σιλενσιέρ               | exatmisi    | σιλενσιέρ            |
+| 17  | συμπλέκτης             | Συμπλέκτης              | metadosi    | κλατς, συμπλεκτης    |
+| 18  | σασμάν                 | Σασμάν                  | metadosi    | κιβώτιο              |
+| 19  | ιμάντας-χρονισμού      | Ιμάντας χρονισμού       | kinitiras   | ιμάντας, χρονισμός   |
+| 20  | αντλία-νερού           | Αντλία νερού            | kinitiras   | αντλία               |
+| 21  | ψυγείο-νερού           | Ψυγείο νερού (radiator) | kinitiras   | ψυγείο, ραδιάτορα    |
+| 22  | αεροφρένα              | Αεροφρένα               | frena       | αεροφρένα            |
+| 23  | ακρόμπαραλο            | Ακρόμπαρλο              | anarsi      | ακρό, μπάρα          |
+| 24  | ρουλεμάν-τροχού        | Ρουλεμάν τροχού         | anarsi      | ρουλεμάν             |
+| 25  | φίλτρο-καμπίνας        | Φίλτρο καμπίνας         | klimatismos | φίλτρο καμπίνας      |
 
-*Fix typos in slugs when implementing (e.g. use ASCII transliteration consistently).*
+_Fix typos in slugs when implementing (e.g. use ASCII transliteration consistently)._
 
 ---
 
-*End of PRD*
+_End of PRD_

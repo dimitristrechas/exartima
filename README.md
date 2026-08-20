@@ -10,35 +10,35 @@
 
 **North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
-| Phase | Scope | Status |
-|-------|--------|--------|
-| **0** | PRD, AGENTS.md, docs/agent, .cursor toolkit | **Complete** |
+| Phase       | Scope                                                                                     | Status          |
+| ----------- | ----------------------------------------------------------------------------------------- | --------------- |
+| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                               | **Complete**    |
 | **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **In progress** |
-| **2** | Content flags, `/ο/` redirects, more parts (~80) | Planned |
-| **3** | Moto/scooter + domain filter | Planned |
-| **4** | Tools (`tool`) | Planned |
-| **5** | Construction | Planned |
-| **6** | Farm (`chorafi`) | Planned |
-| **7+** | Optional: make/model, diagrams, cloud STT | Future |
-| **8** | Monetization pilot (support link first; ads later) | Future |
+| **2**       | Content flags, `/ο/` redirects, more parts (~80)                                          | Planned         |
+| **3**       | Moto/scooter + domain filter                                                              | Planned         |
+| **4**       | Tools (`tool`)                                                                            | Planned         |
+| **5**       | Construction                                                                              | Planned         |
+| **6**       | Farm (`chorafi`)                                                                          | Planned         |
+| **7+**      | Optional: make/model, diagrams, cloud STT                                                 | Future          |
+| **8**       | Monetization pilot (support link first; ads later)                                        | Future          |
 
 Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section when the project advances a phase.**
 
 ## Documentation
 
-| Doc | Audience |
-|-----|----------|
-| [AGENTS.md](AGENTS.md) | **AI agents (Cursor & Codex)** — start here |
-| [docs/PRD.md](docs/PRD.md) | Product requirements (full spec) |
-| [docs/agent/](docs/agent/) | Role playbooks (content, frontend, a11y, deploy) |
-| [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md) | **16-step MVP sequence** with verification checklists |
-| [docs/content/priority-aliases.md](docs/content/priority-aliases.md) | Slang-first seed list + homepage chips |
+| Doc                                                                  | Audience                                                          |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                                               | **AI agents (Cursor, Codex, Claude Code, OpenCode)** — start here |
+| [docs/PRD.md](docs/PRD.md)                                           | Product requirements (full spec)                                  |
+| [docs/agent/](docs/agent/)                                           | Role playbooks (content, frontend, a11y, deploy)                  |
+| [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md)       | **16-step MVP sequence** with verification checklists             |
+| [docs/content/priority-aliases.md](docs/content/priority-aliases.md) | Slang-first seed list + homepage chips                            |
 
-### For Cursor & Codex
+### For AI agents (Cursor · Codex · Claude Code · OpenCode)
 
-1. Read **[AGENTS.md](AGENTS.md)**
+1. Read **[AGENTS.md](AGENTS.md)** (Claude Code: same file via [CLAUDE.md](CLAUDE.md))
 2. Read **[docs/PRD.md](docs/PRD.md)** before implementation work
-3. Use playbooks under `docs/agent/` or `.cursor/skills/` for specialized tasks
+3. Use playbooks under `docs/agent/` or skills under `skills/` (symlinked into each harness directory)
 
 ## Planned stack (MVP)
 

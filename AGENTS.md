@@ -1,6 +1,6 @@
 # AGENTS.md — Exartima
 
-This repository is optimized for **Cursor** and **OpenAI Codex**.
+This repository is optimized for **Cursor**, **OpenAI Codex**, **Claude Code**, and **OpenCode**.
 
 ## Start here (both tools)
 
@@ -16,36 +16,39 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 ## Stack (fixed)
 
-| Layer | Choice |
-|-------|--------|
-| App | Next.js App Router + Payload CMS 3 (embedded) |
-| Runtime | **Node 24 LTS** · TypeScript **`strict: true`** |
-| Rendering | **SSR** on every request |
-| Data | **Payload Local API** (pages) · **Postgres SQL** (search only) |
-| Database | **Postgres** — one service, two DBs (staging / prod) |
-| Hosting | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict) |
-| Domains | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex) |
-| Images | **Cloudinary** |
-| Analytics | **PostHog Cloud EU** on production only, after consent (no Umami) |
-| Observability | **Sentry** (errors) · **Uptime Kuma** (`/api/health`) |
-| Public CSS | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS) |
-| Accessibility | **WCAG 2.1 Level AA** (launch blocker) |
-| Public UI language | Greek (`lang="el"`) |
-| Deploy | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS |
-| Tests | **Vitest** (search, seed lint); no Playwright E2E for MVP |
-| Admin | `/admin` on **staging only** |
+| Layer              | Choice                                                                        |
+| ------------------ | ----------------------------------------------------------------------------- |
+| App                | Next.js App Router + Payload CMS 3 (embedded)                                 |
+| Runtime            | **Node 24 LTS** · TypeScript **`strict: true`**                               |
+| Rendering          | **SSR** on every request                                                      |
+| Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                |
+| Database           | **Postgres** — one service, two DBs (staging / prod)                          |
+| Hosting            | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict) |
+| Domains            | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)             |
+| Images             | **Cloudinary**                                                                |
+| Analytics          | **PostHog Cloud EU** on production only, after consent (no Umami)             |
+| Observability      | **Sentry** (errors) · **Uptime Kuma** (`/api/health`)                         |
+| Public CSS         | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS)                          |
+| Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                        |
+| Public UI language | Greek (`lang="el"`)                                                           |
+| Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS       |
+| Tests              | **Vitest** (search, seed lint); no Playwright E2E for MVP                     |
+| Admin              | `/admin` on **staging only**                                                  |
 
 ## Repository map (update when code exists)
 
 ```
 docs/PRD.md                      Product requirements
-docs/agent/                      Portable playbooks (Codex + skills)
+docs/agent/                      Portable playbooks (all harnesses)
 docs/content/priority-aliases.md Slang-first alias list + chip flags
 seed/                            Git-canonical part/category seed (hybrid model)
-AGENTS.md                        This file
-.cursor/agents/                  Cursor subagents
-.cursor/skills/                  Cursor skills
-.cursor/rules/                   Cursor rules
+AGENTS.md                        Onboarding (Codex auto-loads; Claude via CLAUDE.md symlink)
+CLAUDE.md                        Symlink → AGENTS.md (Claude Code)
+agents/                          Canonical subagents (edit here)
+skills/                          Canonical skills (edit here)
+.cursor/                         Cursor rules + symlinks to agents/ and skills/
+.claude/                         Claude Code symlinks to agents/ and skills/
+.opencode/                       OpenCode symlinks to agents/ and skills/
 app/                             Next.js public routes (TBD)
 src/payload/                     Payload config & collections (TBD)
 styles/ or app/globals.css       Design tokens (TBD)
@@ -55,15 +58,15 @@ styles/ or app/globals.css       Design tokens (TBD)
 
 Full spec: [docs/PRD.md §10.1–10.5](docs/PRD.md#10-infrastructure-tooling--styling).
 
-| Rule | Detail |
-|------|--------|
-| Branching | **GitHub Flow** — `main` is deployable; feature branches → PR → merge |
-| Staging deploy | `staging` branch → GHCR `:staging` → Dokploy → `staging.exartima.app` + **auto** `pnpm seed` |
-| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; **manual** `pnpm seed` on promote |
-| Branch names | Descriptive, e.g. `feat/homepage-search`, `fix/search-aria-live` |
-| Commits | **Conventional Commits** — `feat: …`, `fix: …`, `docs: …`, `chore: …` (imperative, lowercase type) |
-| Hooks | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck + test) |
-| Direct to `main` | Avoid for feature work; use branch + PR |
+| Rule              | Detail                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| Branching         | **GitHub Flow** — `main` is deployable; feature branches → PR → merge                              |
+| Staging deploy    | `staging` branch → GHCR `:staging` → Dokploy → `staging.exartima.app` + **auto** `pnpm seed`       |
+| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; **manual** `pnpm seed` on promote                |
+| Branch names      | Descriptive, e.g. `feat/homepage-search`, `fix/search-aria-live`                                   |
+| Commits           | **Conventional Commits** — `feat: …`, `fix: …`, `docs: …`, `chore: …` (imperative, lowercase type) |
+| Hooks             | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck + test)              |
+| Direct to `main`  | Avoid for feature work; use branch + PR                                                            |
 
 After clone (once scaffold exists): `lefthook install`. Do not use `--no-verify` unless the user explicitly asks.
 
@@ -88,24 +91,24 @@ Do **not** invent secrets. Use `.env.example` when added.
 
 **16 sequential steps** — do not start step N+1 until step N verification passes. Full build spec + verify checklists: **[docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md)**.
 
-| Step | Scope |
-|------|--------|
-| **1** | Local monolith: Next.js + Payload + Postgres (`docker-compose`, `.env.example`, `pnpm dev`, `/admin`) |
-| **2** | Toolchain: Biome, Lefthook, Vitest smoke test |
-| **3** | Collections `categories`, `parts` (body blocks), publish hooks — [payload-schema.md](docs/agent/payload-schema.md) |
-| **4** | Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions |
-| **5** | Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check) |
-| **6** | Public layout (`lang="el"`, skip link, footer) + legal pages |
-| **7** | Consent banner + PostHog gate (prod + opt-in only) |
-| **8** | Homepage: hero search, chips, recent parts, categories |
-| **9** | Search: diacritic-insensitive, tiered ranking, disambiguation, `aria-live` |
-| **10** | Category + part pages; aliases; related sections |
-| **11** | STT (`el-GR`) on home + search |
-| **12** | Cloudinary + category placeholders (100% coverage) |
-| **13** | SEO: meta, sitemap, Open Graph; staging `noindex` |
-| **14** | Scale seed to **~50** slang-first parts |
-| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; staging auto-seed; prod `/admin` blocked |
-| **16** | [a11y-aa.md](docs/agent/a11y-aa.md) launch gate — block launch if fail |
+| Step   | Scope                                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------ |
+| **1**  | Local monolith: Next.js + Payload + Postgres (`docker-compose`, `.env.example`, `pnpm dev`, `/admin`)              |
+| **2**  | Toolchain: Biome, Lefthook, Vitest smoke test                                                                      |
+| **3**  | Collections `categories`, `parts` (body blocks), publish hooks — [payload-schema.md](docs/agent/payload-schema.md) |
+| **4**  | Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions                                                |
+| **5**  | Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check)                                            |
+| **6**  | Public layout (`lang="el"`, skip link, footer) + legal pages                                                       |
+| **7**  | Consent banner + PostHog gate (prod + opt-in only)                                                                 |
+| **8**  | Homepage: hero search, chips, recent parts, categories                                                             |
+| **9**  | Search: diacritic-insensitive, tiered ranking, disambiguation, `aria-live`                                         |
+| **10** | Category + part pages; aliases; related sections                                                                   |
+| **11** | STT (`el-GR`) on home + search                                                                                     |
+| **12** | Cloudinary + category placeholders (100% coverage)                                                                 |
+| **13** | SEO: meta, sitemap, Open Graph; staging `noindex`                                                                  |
+| **14** | Scale seed to **~50** slang-first parts                                                                            |
+| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; staging auto-seed; prod `/admin` blocked                                   |
+| **16** | [a11y-aa.md](docs/agent/a11y-aa.md) launch gate — block launch if fail                                             |
 
 **First PR:** steps 1–2 only. **Second PR:** steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
 
@@ -125,38 +128,63 @@ Full DoD and launch gate: PRD §13.
 - No commits unless the user asks.
 - Do not commit `.env` or secrets.
 
+## Harness layout (single source, symlinks)
+
+Shared agent/skill content lives once under `agents/` and `skills/`. Each harness directory symlinks to those files — **edit the canonical paths**, not the symlinks.
+
+| Harness         | Onboarding                           | Subagents                       | Skills                          | Rules / notes                                |
+| --------------- | ------------------------------------ | ------------------------------- | ------------------------------- | -------------------------------------------- |
+| **Cursor**      | [AGENTS.md](AGENTS.md)               | `.cursor/agents/` → `agents/`   | `.cursor/skills/` → `skills/`   | `.cursor/rules/` (Cursor-only)               |
+| **Codex**       | [AGENTS.md](AGENTS.md) (auto-loaded) | —                               | —                               | Playbooks in `docs/agent/`                   |
+| **Claude Code** | [CLAUDE.md](CLAUDE.md) → `AGENTS.md` | `.claude/agents/` → `agents/`   | `.claude/skills/` → `skills/`   | No duplicated rules; essentials in AGENTS.md |
+| **OpenCode**    | [AGENTS.md](AGENTS.md)               | `.opencode/agents/` → `agents/` | `.opencode/skills/` → `skills/` | Playbooks in `docs/agent/`                   |
+
+Playbooks in `docs/agent/` are harness-neutral and shared by all four.
+
 ## Specialized roles
 
-| Role | Cursor subagent | Codex / shared playbook |
-|------|-----------------|-------------------------|
-| Content / Payload | `.cursor/agents/exartima-content.md` | [docs/agent/content.md](docs/agent/content.md) |
-| Public frontend | `.cursor/agents/exartima-frontend.md` | [docs/agent/frontend.md](docs/agent/frontend.md) |
-| Accessibility AA | `.cursor/agents/exartima-a11y.md` | [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md) |
-| Infra / deploy | `.cursor/agents/exartima-infra.md` | [docs/agent/deploy-hetzner.md](docs/agent/deploy-hetzner.md) |
+| Role              | Subagent (`agents/`)   | Playbook                                                     |
+| ----------------- | ---------------------- | ------------------------------------------------------------ |
+| Content / Payload | `exartima-content.md`  | [docs/agent/content.md](docs/agent/content.md)               |
+| Public frontend   | `exartima-frontend.md` | [docs/agent/frontend.md](docs/agent/frontend.md)             |
+| Accessibility AA  | `exartima-a11y.md`     | [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md)               |
+| Infra / deploy    | `exartima-infra.md`    | [docs/agent/deploy-hetzner.md](docs/agent/deploy-hetzner.md) |
 
 ## Workflow index
 
-| Task | Cursor skill | Playbook |
-|------|--------------|----------|
-| MVP build sequence | — | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
-| Git / commits / hooks | — | [git-workflow.md](docs/agent/git-workflow.md) |
-| Write/edit part | `.cursor/skills/exartima-write-part/` | [content.md](docs/agent/content.md) |
-| Change schema | `.cursor/skills/exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md) |
-| Review a11y | `.cursor/skills/exartima-a11y-aa/` | [a11y-aa.md](docs/agent/a11y-aa.md) |
-| Deploy VPS | `.cursor/skills/exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md) |
+| Task                  | Skill (`skills/`)          | Playbook                                            |
+| --------------------- | -------------------------- | --------------------------------------------------- |
+| MVP build sequence    | —                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
+| Git / commits / hooks | —                          | [git-workflow.md](docs/agent/git-workflow.md)       |
+| Write/edit part       | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
+| Change schema         | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
+| Review a11y           | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
+| Deploy VPS            | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
 
 ## Cursor-only
 
 - **Rules:** `.cursor/rules/exartima-core.mdc` (always), `exartima-css.mdc`, `exartima-next-public.mdc`, `exartima-payload.mdc`.
-- **Subagents:** Use Task tool with agents above for focused work.
-- **Skills:** Read skill `SKILL.md` then linked playbook.
+- **Subagents:** Use Task tool with agents in `agents/` (also at `.cursor/agents/`).
+- **Skills:** Read skill `SKILL.md` in `skills/` (also at `.cursor/skills/`), then linked playbook.
 
 ## Codex-only
 
-- No `.cursor/skills` — open the **playbook** from the table above.
+- No `skills/` invocation — open the **playbook** from the workflow index.
 - `AGENTS.md` is auto-loaded; **you must read `docs/PRD.md`** for full requirements.
 - Optional personal overrides: `~/.codex/AGENTS.md` (not in repo).
 - Keep combined project docs under ~32 KiB; long checklists live in `docs/agent/`.
+
+## Claude Code-only
+
+- `CLAUDE.md` symlinks to `AGENTS.md` — do not duplicate onboarding text.
+- Subagents and skills resolve via `.claude/agents/` and `.claude/skills/` symlinks.
+- Cursor rules (`.cursor/rules/`) are not mirrored; follow essentials in AGENTS.md + PRD.
+
+## OpenCode-only
+
+- Subagents and skills resolve via `.opencode/agents/` and `.opencode/skills/` symlinks.
+- Read playbooks directly from `docs/agent/` when a skill points there.
+- No duplicated onboarding — start from `AGENTS.md`.
 
 ## Working agreements
 

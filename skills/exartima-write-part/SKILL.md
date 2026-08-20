@@ -5,9 +5,9 @@ description: Write or edit Exartima car parts and categories in Payload with fri
 
 # Write Exartima part content
 
-Read the full playbook: [docs/agent/content.md](../../docs/agent/content.md)
+Read the full playbook: `docs/agent/content.md`
 
-PRD appendices: sample JSON (B), example page (F), starter list (G) in [docs/PRD.md](../../docs/PRD.md).
+PRD appendices: sample JSON (B), example page (F), starter list (G) in `docs/PRD.md`.
 
 ## Quick checklist
 

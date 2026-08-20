@@ -5,7 +5,7 @@ description: Define or change Exartima Payload collections, domain enum, validat
 
 # Exartima Payload schema
 
-Read the full playbook: [docs/agent/payload-schema.md](../../docs/agent/payload-schema.md)
+Read the full playbook: `docs/agent/payload-schema.md`
 
 ## Domain enum
 
