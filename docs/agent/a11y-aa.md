@@ -12,7 +12,8 @@ PRD: [../PRD.md](../PRD.md) §9, Appendix E.
 - [ ] Tab order: search → recent → nav → content → footer.
 - [ ] All actions work without mouse (search, mic, links, forms).
 - [ ] `:focus-visible` clear on buttons, links, inputs.
-- [ ] No focus trap except intentional modals (Phase 2 flags).
+- [ ] Consent banner: keyboard-complete; accept and «Συνέχεια χωρίς ανάλυση»; reopen from footer «Ρυθμίσεις απορρήτου».
+- [ ] No focus trap except consent banner (manage focus appropriately).
 
 ### Perceivable
 
@@ -39,7 +40,7 @@ PRD: [../PRD.md](../PRD.md) §9, Appendix E.
 
 ### Automated & manual
 
-- [ ] axe or Lighthouse: **no critical** issues on home, search, part, disclaimer.
+- [ ] axe or Lighthouse: **no critical** issues on home, search, part, disclaimer, privacy.
 - [ ] 200% zoom @320px width: usable, no horizontal scroll on main flows.
 - [ ] VoiceOver or TalkBack smoke test on search + part page.
 
@@ -49,7 +50,8 @@ PRD: [../PRD.md](../PRD.md) §9, Appendix E.
 - Icon-only mic without `aria-label`.
 - Color-only status indicators.
 - Auto-submit voice without user confirmation (use fill + confirm).
-- Missing footer link to `/αποποίηση-ευθύνης`.
+- Missing footer links to `/αποποίηση-ευθύνης`, `/πολιτική-απορρήτου`, `/σχετικά`.
+- PostHog loading before consent (must be opt-in).
 
 ## Out of scope v1
 
