@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { ConsentSettingsButton } from '@/components/consent/ConsentSettingsButton';
+
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
@@ -45,8 +47,11 @@ export default function PrivacyPage() {
 
       <h2>Άλλαξε τις ρυθμίσεις απορρήτου</h2>
       <p>
-        Μπορείς να αλλάξεις την επιλογή σου ανά πάσα στιγμή από το «Ρυθμίσεις απορρήτου» στο
+        Μπορείς να αλλάξεις την επιλογή σου ανά πάσα στιγμή — εδώ ή από το «Ρυθμίσεις απορρήτου» στο
         υποσέλιδο κάθε σελίδας.
+      </p>
+      <p>
+        <ConsentSettingsButton className="privacy-settings-button" />
       </p>
 
       <h2>Διατήρηση δεδομένων</h2>
