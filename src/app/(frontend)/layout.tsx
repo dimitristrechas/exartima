@@ -1,18 +1,60 @@
-import type React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+
+import { ConsentProvider } from '@/components/consent/ConsentProvider';
+import { ConsentSettingsButton } from '@/components/consent/ConsentSettingsButton';
+
 import './styles.css';
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+export const metadata: Metadata = {
+  title: {
+    default: 'Exartima — Μάθε τα ανταλλακτικά του αυτοκινήτου σου',
+    template: '%s | Exartima',
+  },
+  description:
+    'Ελληνικός εκπαιδευτικός οδηγός ανταλλακτικών: μάθε τι είναι κάθε εξάρτημα και τι σου λέει το συνεργείο.',
 };
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
+export default function RootLayout(props: { children: ReactNode }) {
   const { children } = props;
 
   return (
-    <html lang="en">
+    <html lang="el">
       <body>
-        <main>{children}</main>
+        <ConsentProvider>
+          <a className="skip-link" href="#main">
+            Παράλειψη στο κύριο περιεχόμενο
+          </a>
+          <header className="site-header">
+            <div className="site-header__inner">
+              <Link className="site-header__home" href="/">
+                Exartima
+              </Link>
+            </div>
+          </header>
+          <main id="main">{children}</main>
+          <footer className="site-footer">
+            <div className="site-footer__inner">
+              <nav aria-label="Υποσέλιδο">
+                <ul className="site-footer__nav">
+                  <li>
+                    <Link href="/disclaimer">Αποποίηση ευθύνης</Link>
+                  </li>
+                  <li>
+                    <Link href="/privacy">Πολιτική απορρήτου</Link>
+                  </li>
+                  <li>
+                    <Link href="/about">Σχετικά</Link>
+                  </li>
+                  <li>
+                    <ConsentSettingsButton />
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </footer>
+        </ConsentProvider>
       </body>
     </html>
   );

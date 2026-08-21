@@ -22,7 +22,7 @@ Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before la
 - **Decoder-first** — slang/alias lookup is the MVP north star
 - v1 domain: `car` only
 - No `/οροι-συνεργειου` — aliases on part pages + search
-- Part canonical URL: `/εξαρτήματα/:slug`
+- Part canonical URL: `/parts/:slug` — routes English/ASCII, UI Greek
 - No commits unless user asks; no secrets in repo
 - **GitHub Flow** + **Conventional Commits** (`feat: …`); **Lefthook** pre-commit/pre-push — see PRD §10.1–10.3
 

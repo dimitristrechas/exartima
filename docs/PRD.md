@@ -89,7 +89,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 ### 5.1 Homepage
 
-1. **Hero search** — most prominent control; placeholder e.g. «Ψάξε εξάρτημα ή όρο που άκουσες στο συνεργείο…»; submits to `/αναζήτηση?q=`.
+1. **Hero search** — most prominent control; placeholder e.g. «Ψάξε εξάρτημα ή όρο που άκουσες στο συνεργείο…»; submits to `/search?q=`.
 2. **Speech-to-text** — mic beside search ([§5.2.1](#521-speech-to-text-mvp)).
 3. **«Προσφάτως προστέθηκαν»** — 8–12 newest `published` parts by `publishedAt`.
 4. **Secondary:** category links.
@@ -100,7 +100,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 - **Matching (MVP):** case-insensitive, **diacritic-insensitive** (ά→α, etc.). No Greeklish or fuzzy substring matching at launch.
 - **Index:** `name_el`, `aliases_el`, `keywords_el`, `summary_el`, and full text of all part body blocks ([§6](#6-content-model-payload-cms)). Implemented via **Postgres SQL** with app-layer Greek normalization.
 - **Tiered ranking:** alias match → `name_el` → `summary_el` / `keywords_el` → block text. Alias hits appear under **Άμεση αντιστοίχιση όρου**; block-text-only hits under **Σχετικά εξαρτήματα**.
-- Same field + STT on `/αναζήτηση`.
+- Same field + STT on `/search`.
 - **Disambiguation:** when one slang maps to multiple parts, list **all** alias hits in **Άμεση αντιστοίχιση όρου**, each with a one-line disambiguator (`summary_el` snippet or category name). User picks the correct part.
 - **Empty state:** «Δεν το βρήκαμε — δοκίμασε άλλη λέξη.» plus **6–10 «Δημοφιλή όροι» chips** (soft coverage signal).
 
@@ -124,7 +124,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 - Flat categories (v1 `car`): Κινητήρας, Φρένα, Ανάρτηση, Ηλεκτρικά, Καρόσσι, Εξάτμιση, Μετάδοση, Κλιματισμός, Εσωτερικό.
 - Part cards: name, teaser, thumbnail or placeholder.
-- Canonical URL: `/εξαρτήματα/:partSlug`.
+- Canonical URL: `/parts/:partSlug`.
 
 ### 5.5 Media
 
@@ -135,12 +135,12 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 ### 5.6 Legal, privacy & trust (launch blockers)
 
-- **`/αποποίηση-ευθύνης`** — educational liability; footer link on **every** public page.
-- **`/πολιτική-απορρήτου`** — PostHog disclosure, normalized search-term telemetry, consent controls (**«Άλλαξε τις ρυθμίσεις απορρήτου»**); footer link on **every** public page.
-- **`/σχετικά`** — minimal OK.
+- **`/disclaimer`** — educational liability; footer link on **every** public page.
+- **`/privacy`** — PostHog disclosure, normalized search-term telemetry, consent controls (**«Άλλαξε τις ρυθμίσεις απορρήτου»**); footer link on **every** public page.
+- **`/about`** — minimal OK.
 - **Footer (all public pages):** Αποποίηση ευθύνης · Πολιτική απορρήτου · Σχετικά. Footer also exposes **«Ρυθμίσεις απορρήτου»** to reopen the consent banner.
 - **Consent banner (MVP):** strict **opt-in** before PostHog loads; **«Αποδοχή»** / **«Συνέχεια χωρίς ανάλυση»** (equals reject); choice in `localStorage`; user can change anytime from the privacy page.
-- Part pages: one-liner educational disclaimer linking to `/αποποίηση-ευθύνης` only (not analytics copy).
+- Part pages: one-liner educational disclaimer linking to `/disclaimer` only (not analytics copy).
 - Disclaimer example: [Appendix D](#appendix-d-legal-disclaimer-greek). Privacy page outline: [Appendix H](#appendix-h-privacy-page-outline).
 
 ### 5.7 Content flags (Phase 2+)
@@ -218,16 +218,18 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 ### Sitemap (v1)
 
 ```
-/                          → Home
-/κατηγορίες                → Categories
-/κατηγορίες/:slug          → Parts in category
-/εξαρτήματα/:slug          → Part detail
-/αναζήτηση?q=              → Search
-/σχετικά                   → About
-/αποποίηση-ευθύνης         → Disclaimer (required)
-/πολιτική-απορρήτου        → Privacy + consent controls (required)
-/ο/:alias                  → Optional 301 → part (Phase 2)
+/                     → Home
+/categories           → Categories
+/categories/:slug     → Parts in category
+/parts/:slug          → Part detail
+/search?q=            → Search
+/about                → About
+/disclaimer           → Disclaimer (required)
+/privacy              → Privacy + consent controls (required)
+/ο/:alias             → Optional 301 → part (Phase 2)
 ```
+
+**URLs are English/ASCII (not Greek or Greeklish)** — UI text and page content remain Greek (`lang="el"`). ASCII routes avoid Unicode normalization issues and improve shareability.
 
 **Domains:** Production `https://exartima.app` · Staging `https://staging.exartima.app` (noindex).
 
@@ -372,9 +374,9 @@ PR CI: lint + typecheck + test (optionally Docker build without push).
 
 **Backups:** Dokploy / VPS volume snapshots (no off-box `pg_dump` for MVP).
 
-**PostHog (production only):** load script **only after** consent. **No** session replay, **no** autocapture, anonymous users. Explicit events: `search_submitted`, `search_no_results`, `search_result_click`, `part_viewed`, `popular_term_chip_click`, `consent_accepted`, `consent_rejected`. Search events include **normalized query** (lowercase, diacritic-stripped — same as search index); disclosed on `/πολιτική-απορρήτου`.
+**PostHog (production only):** load script **only after** consent. **No** session replay, **no** autocapture, anonymous users. Explicit events: `search_submitted`, `search_no_results`, `search_result_click`, `part_viewed`, `popular_term_chip_click`, `consent_accepted`, `consent_rejected`. Search events include **normalized query** (lowercase, diacritic-stripped — same as search index); disclosed on `/privacy`.
 
-**Sentry:** client + server errors (free tier); not consent-gated; brief disclosure on `/πολιτική-απορρήτου`.
+**Sentry:** client + server errors (free tier); not consent-gated; brief disclosure on `/privacy`.
 
 **Uptime Kuma:** monitor `GET /api/health` on both hostnames (includes Postgres check).
 
@@ -453,11 +455,11 @@ Shared content: `agents/`, `skills/`, and `docs/agent/` (canonical). Harness dir
 3. Collections — `categories`, `parts` (body blocks), publish hooks; [Appendix A](#appendix-a-payload-schema-sketch)
 4. Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions + `relatedParts`
 5. Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check)
-6. Public layout (`lang="el"`, skip link, footer) + `/αποποίηση-ευθύνης`, `/πολιτική-απορρήτου`, `/σχετικά`
+6. Public layout (`lang="el"`, skip link, footer) + `/disclaimer`, `/privacy`, `/about`
 7. Consent banner (opt-in PostHog); no analytics on staging
 8. Homepage — hero search, popular-term chips, recent parts, categories
-9. `/αναζήτηση` — diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`
-10. `/κατηγορίες`, `/εξαρτήματα/[slug]` — blocks, aliases, related sections, disclaimer microcopy
+9. `/search` — diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`
+10. `/categories`, `/parts/[slug]` — blocks, aliases, related sections, disclaimer microcopy
 11. STT (`el-GR`) on home + search
 12. Cloudinary uploads + category placeholders (100% coverage)
 13. SEO — meta tags, `sitemap.xml`, Open Graph; staging `noindex`
@@ -509,7 +511,7 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 | Principle     | Rule                                                                                                                                                 |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Trust         | Monetization never changes part copy, search ranking, or alias mapping for payment.                                                                  |
-| Transparency  | When any revenue exists, state it plainly on `/σχετικά` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek).                      |
+| Transparency  | When any revenue exists, state it plainly on `/about` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek).                      |
 | Accessibility | Donate controls and ad containers meet [§9](#9-accessibility-wcag-21-aa); no auto-playing audio/video ads; respect `prefers-reduced-motion`.         |
 | Privacy       | Third-party ad or payment scripts need a cookie/consent story if they set non-essential cookies (EU/Greece). Prefer providers with minimal tracking. |
 | Greek UX      | User-facing labels in Greek (e.g. «Στήριξε το Exartima», not English-only vendor defaults).                                                          |
@@ -518,7 +520,7 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 
 | Stage                     | When                                                                                  | What to ship                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early)                                         | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/σχετικά`.                                                                 |
+| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early)                                         | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/about`.                                                                 |
 | **B — Display ads**       | Only after baseline traffic (e.g. sustained organic sessions — target TBD in PostHog) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill).                                                                                |
 | **C — Sponsorship**       | Optional, much later                                                                  | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part body blocks.                                                                                        |
 | **D — Affiliate / leads** | Deprioritized                                                                         | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
@@ -663,7 +665,7 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 
 **Μπουζί (μπουζί ανάφλεξης)**
 
-_Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή._ [Αποποίηση ευθύνης](/αποποίηση-ευθύνης)
+_Εκπαιδευτικό περιεχόμενο — όχι επαγγελματική συμβουλή._ [Αποποίηση ευθύνης](/disclaimer)
 
 **Τι είναι**  
 Το μπουζί είναι ένα μικρό εξάρτημα στον κινητήρα που «ανάβει» το μείγμα αέρα–καυσίμου μέσα στον κύλινδρο.
@@ -684,7 +686,7 @@ _Εκπαιδευτικό περιεχόμενο — όχι επαγγελματ
 
 > **Προσοχή:** Προσαρμόστε και συμβουλευτείτε νομικό σύμβουλο πριν τη δημοσίευση.
 
-**Πολιτική απορρήτου** (`/πολιτική-απορρήτου`) should cover:
+**Πολιτική απορρήτου** (`/privacy`) should cover:
 
 1. **Τι συλλέγουμε** — PostHog Cloud EU (explicit events only, μετά από consent; no session replay); normalized όροι αναζήτησης για βελτίωση περιεχομένου. **Sentry** για τεχνικά σφάλματα (όχι analytics, χωρίς consent gate).
 2. **Τι δεν συλλέγουμε** — λογαριασμούς, φωνητικό (STT stays in browser per Appendix D).

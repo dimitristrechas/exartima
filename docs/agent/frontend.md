@@ -9,13 +9,13 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 | Route | Purpose |
 |-------|---------|
 | `/` | Hero search, popular-term chips, recent parts, categories |
-| `/αναζήτηση` | Search results |
-| `/κατηγορίες` | Category index |
-| `/κατηγορίες/[slug]` | Parts in category |
-| `/εξαρτήματα/[slug]` | Part detail |
-| `/σχετικά` | About |
-| `/αποποίηση-ευθύνης` | Disclaimer (footer everywhere) |
-| `/πολιτική-απορρήτου` | Privacy + consent controls (footer everywhere) |
+| `/search` | Search results |
+| `/categories` | Category index |
+| `/categories/[slug]` | Parts in category |
+| `/parts/[slug]` | Part detail |
+| `/about` | About |
+| `/disclaimer` | Disclaimer (footer everywhere) |
+| `/privacy` | Privacy + consent controls (footer everywhere) |
 
 **Domains:** `exartima.app` (prod) · `staging.exartima.app` (noindex).
 
@@ -41,7 +41,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 - Four block sections with fixed `h2` order (Τι είναι / Τι κάνει / Πού βρίσκεται / Πότε…).
 - Section **«Έτσι το λένε στο συνεργείο»** listing `aliases_el`.
 - **«Μην το μπερδέψεις με»** for collision `relatedParts`; **«Σχετικά εξαρτήματα»** for other links.
-- Disclaimer microcopy + link to `/αποποίηση-ευθύνης` only.
+- Disclaimer microcopy + link to `/disclaimer` only.
 - Breadcrumbs: `Αρχική > Category > Part`.
 - Image or category placeholder required.
 

@@ -50,7 +50,7 @@ PRD: [../PRD.md](../PRD.md) §9, Appendix E.
 - Icon-only mic without `aria-label`.
 - Color-only status indicators.
 - Auto-submit voice without user confirmation (use fill + confirm).
-- Missing footer links to `/αποποίηση-ευθύνης`, `/πολιτική-απορρήτου`, `/σχετικά`.
+- Missing footer links to `/disclaimer`, `/privacy`, `/about`.
 - PostHog loading before consent (must be opt-in).
 
 ## Out of scope v1
