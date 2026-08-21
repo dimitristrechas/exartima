@@ -56,7 +56,8 @@ export default function PrivacyPage() {
 
       <h2>Διατήρηση δεδομένων</h2>
       <p>
-        Τα αναλυτικά δεδομένα διατηρούνται στον λογαριασμό μας στο PostHog Cloud (ΕΕ). Δες την{' '}
+        Τα αναλυτικά δεδομένα διατηρούνται για περίπου 12 μήνες στον λογαριασμό μας στο PostHog
+        Cloud (ΕΕ). Δες την{' '}
         <a href="https://posthog.com/privacy" rel="noopener noreferrer" target="_blank">
           πολιτική απορρήτου του PostHog
         </a>{' '}

@@ -54,7 +54,8 @@ export function PostHogGate() {
     };
   }, [status]);
 
-  // If the user switches to "rejected" later, stop analytics.
+  // If the user switches to "rejected" later, stop analytics without sending
+  // a rejection event — a reject choice means no further data to PostHog.
   useEffect(() => {
     if (status !== 'rejected' || !clientRef.current) {
       return;
@@ -63,11 +64,10 @@ export function PostHogGate() {
     clientRef.current = null;
     initAttempted.current = false;
     try {
-      client.capture('consent_rejected');
+      client.shutdown();
     } catch {
-      // capture is best-effort before shutdown
+      // shutdown is best-effort
     }
-    client.shutdown();
   }, [status]);
 
   return null;

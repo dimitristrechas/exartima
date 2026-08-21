@@ -1,7 +1,15 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { ConsentBanner } from './ConsentBanner';
 import { PostHogGate } from './PostHogGate';
@@ -31,6 +39,15 @@ export function useConsent(): ConsentContextValue {
 export function ConsentProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<ConsentStatus>('undecided');
   const [bannerOpen, setBannerOpen] = useState(false);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  const returnFocusToTrigger = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (trigger && 'focus' in trigger && typeof trigger.focus === 'function') {
+      trigger.focus();
+    }
+    triggerRef.current = null;
+  }, []);
 
   // Read stored choice after mount to avoid SSR hydration mismatch.
   useEffect(() => {
@@ -55,7 +72,8 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     }
     setStatus('accepted');
     setBannerOpen(false);
-  }, []);
+    returnFocusToTrigger();
+  }, [returnFocusToTrigger]);
 
   const reject = useCallback(() => {
     try {
@@ -65,9 +83,13 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     }
     setStatus('rejected');
     setBannerOpen(false);
-  }, []);
+    returnFocusToTrigger();
+  }, [returnFocusToTrigger]);
 
   const openSettings = useCallback(() => {
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      triggerRef.current = document.activeElement;
+    }
     setBannerOpen(true);
   }, []);
 
