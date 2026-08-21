@@ -9,7 +9,7 @@ Read the full playbook: `docs/agent/payload-schema.md`
 
 ## Domain enum
 
-`car` | `motorcycle` | `scooter` | `tool` | `construction` | `chorafi`
+`car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
 v1 content uses **`car` only**.
 

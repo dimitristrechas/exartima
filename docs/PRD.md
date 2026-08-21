@@ -199,9 +199,9 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 | `scooter`      | Σκούτερ              | 3     |
 | `tool`         | Εργαλεία (συνεργείο) | 4     |
 | `construction` | Οικοδομή             | 5     |
-| `chorafi`      | Χωράφι (φάρμα)       | 6     |
+| `farmland`      | Χωράφι (φάρμα)       | 6     |
 
-`chorafi` = **farm** (αγροτικά), not abstract “field”.
+`farmland` = **farm** (αγροτικά), not abstract “field”.
 
 ### Disambiguation examples (document in content)
 
@@ -406,7 +406,7 @@ NEXT_PUBLIC_SENTRY_DSN=
 | **3**       | Moto/scooter + domain filter                                                                                   | Planned         |
 | **4**       | Tools (`tool`)                                                                                                 | Planned         |
 | **5**       | Construction                                                                                                   | Planned         |
-| **6**       | Farm (`chorafi`)                                                                                               | Planned         |
+| **6**       | Farm (`farmland`)                                                                                               | Planned         |
 | **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future          |
 | **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future          |
 
@@ -575,7 +575,7 @@ type Domain =
   | "scooter"
   | "tool"
   | "construction"
-  | "chorafi";
+  | "farmland";
 
 // parts: slug, name_el, summary_el, body (blocks: whatIs, whatItDoes, where, whenYouHear),
 //   domains[], categories (hasMany), aliases_el (array), keywords_el, image, image_alt_el,

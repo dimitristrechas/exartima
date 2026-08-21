@@ -66,7 +66,7 @@ type Domain =
   | 'scooter'
   | 'tool'
   | 'construction'
-  | 'chorafi'; // farm
+  | 'farmland'; // farm
 ```
 
 ## Hooks & validation

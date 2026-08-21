@@ -198,6 +198,6 @@ Playbooks in `docs/agent/` are harness-neutral and shared by all four.
 
 ## Domain enum (content)
 
-`car` | `motorcycle` | `scooter` | `tool` | `construction` | `chorafi` (farm)
+`car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland` (farm)
 
 v1 publishes **`car` only**.
