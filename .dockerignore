@@ -1,0 +1,29 @@
+node_modules
+.next
+.git
+.github
+.env*
+!.env.example
+
+# media uploads (runtime volume, not image content)
+media
+
+# tests & docs are not needed in the image
+tests
+docs
+coverage
+
+# agent/tooling dirs
+.cursor
+.claude
+.opencode
+agents
+skills
+.vscode
+.idea
+
+# misc
+*.tsbuildinfo
+.DS_Store
+*.md
+!README.md
