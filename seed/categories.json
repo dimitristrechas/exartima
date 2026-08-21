@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "frena",
+    "name_el": "Φρένα",
+    "description_el": "Σύστημα πέδησης: ό,τι σε κρατάει σταματημένο στο φανάρι και στο συνεργείο.",
+    "sort_order": 10,
+    "domains": ["car"]
+  },
+  {
+    "slug": "anaptixi",
+    "name_el": "Ανάφλεξη",
+    "description_el": "Μπουζί, πολλαπλασιαστής, μπαταρία — ό,τι βοηθάει τη μηχανή να «πιάσει».",
+    "sort_order": 20,
+    "domains": ["car"]
+  },
+  {
+    "slug": "symplektis",
+    "name_el": "Συμπλέκτης",
+    "description_el": "Ό,τι συνδέει και αποσυνδέει τον κινητήρα από το κιβώτιο.",
+    "sort_order": 30,
+    "domains": ["car"]
+  },
+  {
+    "slug": "yalokatharistires",
+    "name_el": "Υαλοκαθαριστήρες",
+    "description_el": "Σύστημα καθαρισμού παρμπρίζ και τα μικρά του εξαρτήματα.",
+    "sort_order": 40,
+    "domains": ["car"]
+  }
+]

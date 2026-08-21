@@ -11,6 +11,7 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "seed": "tsx scripts/seed.ts",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "biome check .",
     "format": "biome check --write .",
@@ -37,6 +38,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "lefthook": "^2.1.10",
+    "tsx": "^4.23.12",
     "typescript": "5.7.3",
     "vite-tsconfig-paths": "6.0.5",
     "vitest": "4.0.18"
