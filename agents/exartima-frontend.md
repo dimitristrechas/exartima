@@ -24,7 +24,7 @@ You are the **public frontend** engineer for Exartima.
 
 ## Rules
 
-- Canonical part URL: `/εξαρτήματα/[slug]`.
+- Canonical part URL: `/parts/[slug]`. All routes English/ASCII; UI copy Greek.
 - Do not build `/οροι-συνεργειου`.
 - STT is supplemental — typing always works.
 - Match PRD UI copy in Appendix C.

@@ -12,7 +12,7 @@ alwaysApply: false
 - Skip link to `#main` as first focusable
 - Search: accessible name + `aria-live="polite"` for results
 - STT mic: `aria-label`, keyboard operable, supplemental to typing
-- Footer link to `/αποποίηση-ευθύνης` on every page
+- Footer link to `/disclaimer` on every page
 - Part page: «Έτσι το λένε στο συνεργείο» for aliases
 - Descriptive link text (part names on cards)
 

@@ -88,7 +88,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 6 — Public layout + static legal pages
 
-**Build:** Root layout `lang="el"`, skip link → `#main`, landmarks, footer (Αποποίηση · Πολιτική · Σχετικά · Ρυθμίσεις απορρήτου), native CSS tokens, routes: `/αποποίηση-ευθύνης`, `/πολιτική-απορρήτου`, `/σχετικά`.
+**Build:** Root layout `lang="el"`, skip link → `#main`, landmarks, footer (Αποποίηση · Πολιτική · Σχετικά · Ρυθμίσεις απορρήτου), native CSS tokens, routes: `/disclaimer`, `/privacy`, `/about`.
 
 **Verify:**
 
@@ -119,7 +119,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 8 — Homepage (decoder entry)
 
-**Build:** Hero search → `/αναζήτηση?q=`, 6–10 chips from `priority-aliases.md` (`chip: true`), 8–12 recent published parts, category links secondary.
+**Build:** Hero search → `/search?q=`, 6–10 chips from `priority-aliases.md` (`chip: true`), 8–12 recent published parts, category links secondary.
 
 **Verify:**
 
@@ -127,13 +127,13 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 - Submit «μπουζί» → navigates to search with `q` encoded
 - Chip click → same
 - «Προσφάτως προστέθηκαν» lists seeded parts by `publishedAt` DESC
-- Category links reach `/κατηγορίες/...`
+- Category links reach `/categories/...`
 
 ---
 
 ## Step 9 — Search (decoder core)
 
-**Build:** `/αναζήτηση`, Postgres SQL module, Greek diacritic normalization, tiered ranking, groups «Άμεση αντιστοίχιση όρου» / «Σχετικά εξαρτήματα», disambiguation rows, empty state + chips, `aria-live="polite"`.
+**Build:** `/search`, Postgres SQL module, Greek diacritic normalization, tiered ranking, groups «Άμεση αντιστοίχιση όρου» / «Σχετικά εξαρτήματα», disambiguation rows, empty state + chips, `aria-live="polite"`.
 
 **Verify:**
 
@@ -147,14 +147,14 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 10 — Category + part pages
 
-**Build:** `/κατηγορίες`, `/κατηγορίες/[slug]`, `/εξαρτήματα/[slug]` — blocks in fixed `h2` order, «Έτσι το λένε στο συνεργείο», «Μην το μπερδέψεις με» / «Σχετικά εξαρτήματα», breadcrumbs, disclaimer microcopy → `/αποποίηση-ευθύνης`.
+**Build:** `/categories`, `/categories/[slug]`, `/parts/[slug]` — blocks in fixed `h2` order, «Έτσι το λένε στο συνεργείο», «Μην το μπερδέψεις με» / «Σχετικά εξαρτήματα», breadcrumbs, disclaimer microcopy → `/disclaimer`.
 
 **Verify:**
 
-- `/εξαρτήματα/mpouzi` (or pilot slug): four sections, aliases, one `h1`
+- `/parts/mpouzi` (or pilot slug): four sections, aliases, one `h1`
 - Collision parts show «Μην το μπερδέψεις με» with reciprocal links
 - Category page lists only parts in that category
-- Canonical URL is `/εξαρτήματα/:slug` (not nested under category)
+- Canonical URL is `/parts/:slug` (not nested under category)
 
 ---
 

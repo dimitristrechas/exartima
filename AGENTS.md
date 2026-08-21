@@ -119,7 +119,7 @@ Full DoD and launch gate: PRD §13.
 - **Decoder-first** — optimize for slang/alias lookup, not even category coverage.
 - **No** `/οροι-συνεργειου` (no separate garage glossary section).
 - Aliases on part pages + search only.
-- Canonical part URL: `/εξαρτήματα/:slug` (not nested under category).
+- Canonical part URL: `/parts/:slug` (not nested under category). All routes are English/ASCII — UI copy stays Greek.
 - Friend-tone Greek (εσύ); see PRD §8.
 - WCAG **2.1 AA** on public site — not AAA, not deferred.
 - **PostHog only after consent**; no analytics on staging.

@@ -109,13 +109,13 @@ Manual fallback: trigger Dokploy redeploy to re-pull current tag; run `pnpm seed
 
 - Load SDK **only after** consent (`localStorage` preference).
 - Explicit events only — no session replay, no autocapture (PRD §10.5).
-- Normalized search queries in events; disclosed on `/πολιτική-απορρήτου`.
+- Normalized search queries in events; disclosed on `/privacy`.
 
 ## Sentry (both environments)
 
 - Client + server error reporting via Sentry free tier.
 - **Not** gated by consent banner (operational monitoring, not analytics).
-- Brief disclosure on `/πολιτική-απορρήτου` (separate from PostHog).
+- Brief disclosure on `/privacy` (separate from PostHog).
 
 ## Security
 
