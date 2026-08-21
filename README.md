@@ -18,7 +18,7 @@
 | **3**       | Moto/scooter + domain filter                                                              | Planned         |
 | **4**       | Tools (`tool`)                                                                            | Planned         |
 | **5**       | Construction                                                                              | Planned         |
-| **6**       | Farm (`chorafi`)                                                                          | Planned         |
+| **6**       | Farm (`farmland`)                                                                         | Planned         |
 | **7+**      | Optional: make/model, diagrams, cloud STT                                                 | Future          |
 | **8**       | Monetization pilot (support link first; ads later)                                        | Future          |
 

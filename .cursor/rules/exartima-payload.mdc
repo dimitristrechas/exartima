@@ -10,7 +10,7 @@ Collections: `categories`, `parts` (MVP); `content_reports` (Phase 2).
 
 ## Domain enum
 
-`car` | `motorcycle` | `scooter` | `tool` | `construction` | `chorafi`
+`car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
 v1 publishes **car** only.
 
