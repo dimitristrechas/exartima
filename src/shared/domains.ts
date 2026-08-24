@@ -8,3 +8,11 @@ export const DOMAIN_OPTIONS: { label: string; value: Domain }[] = [
   { label: 'Οικοδομή', value: 'construction' },
   { label: 'Χωράφι (φάρμα)', value: 'farmland' },
 ];
+
+export function getDomainLabel(value: Domain): string {
+  return DOMAIN_OPTIONS.find((option) => option.value === value)?.label ?? value;
+}
+
+export function shouldShowDomainLabels(domains: Domain[]): boolean {
+  return domains.length > 1 || !domains.includes('car');
+}

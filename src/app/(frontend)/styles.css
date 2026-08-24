@@ -201,6 +201,12 @@ main {
   margin: var(--space-5) 0 var(--space-2);
 }
 
+.prose h3 {
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
 .prose p {
   margin: 0 0 var(--space-3);
   max-width: 70ch;
