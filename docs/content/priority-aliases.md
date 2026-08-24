@@ -19,7 +19,7 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 | δίσκος | diskos-frenou, diskos-symplekti | yes | disambiguation |
 | φίλτρο | filtro-aeros, filtro-ladiou, filtro-kabinas | no | disambiguation — add slugs as parts ship |
 | ψαλίδι | psalidi-yalokatharistira | yes | |
-| αμορτισέρ | amortiser | no | |
-| μπαταρία | mpataria | no | |
+| αμορτισέρ | amortiser | yes | |
+| μπαταρία | mpataria | yes | |
 
 *Expand toward ~50 parts; fix slug typos to match `seed/` (ASCII transliteration).*
