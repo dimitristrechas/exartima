@@ -120,6 +120,11 @@
   line-height: 1.5;
 }
 
+.categoryDomains {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .empty {
   color: var(--color-text-muted);
 }

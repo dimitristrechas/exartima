@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getPayload } from 'payload';
 import { SearchForm } from '@/components/search/SearchForm';
 import { HOME_CHIP_TERMS } from '@/shared/chips';
+import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
 
 import styles from './Home.module.css';
 
@@ -23,6 +24,9 @@ async function getHomeData() {
     }),
     payload.find({
       collection: 'categories',
+      where: {
+        domains: { contains: 'car' },
+      },
       sort: 'sort_order',
       limit: 100,
     }),
@@ -93,6 +97,11 @@ export default async function HomePage() {
               <li key={category.id} className={styles.categoryItem}>
                 <Link href={`/categories/${category.slug}`} className={styles.categoryLink}>
                   <span className={styles.categoryName}>{category.name_el}</span>
+                  {shouldShowDomainLabels(category.domains) && (
+                    <span className={styles.categoryDomains}>
+                      {category.domains.map(getDomainLabel).join(' · ')}
+                    </span>
+                  )}
                   {typeof category.description_el === 'string' && (
                     <span className={styles.categoryDescription}>{category.description_el}</span>
                   )}
