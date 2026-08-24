@@ -288,6 +288,7 @@ export interface Part {
    * Υποχρεωτικό αν ανεβάσεις εικόνα
    */
   image_alt_el?: string | null;
+  search_text_el?: string | null;
   /**
    * Υποχρεωτικό όταν ένα ψευδώνυμο υπάρχει και σε άλλο εξάρτημα
    */
@@ -478,6 +479,7 @@ export interface PartsSelect<T extends boolean = true> {
   keywords_el?: T;
   image?: T;
   image_alt_el?: T;
+  search_text_el?: T;
   relatedParts?: T;
   publishedAt?: T;
   updatedAt?: T;

@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { DOMAIN_OPTIONS } from '../shared/domains';
+import type { LexicalDoc } from '../shared/lexicalText';
+import { lexicalText } from '../shared/lexicalText';
 
 const bodyBlockSlugs = ['whatIs', 'whatItDoes', 'where', 'whenYouHear'] as const;
 
@@ -46,6 +48,45 @@ function currentValue<T>(
     return data[key] as T;
   }
   return originalDoc?.[key] as T | undefined;
+}
+
+function buildSearchText(data: Record<string, unknown>): string {
+  const fragments: string[] = [];
+
+  if (typeof data.name_el === 'string') {
+    fragments.push(data.name_el);
+  }
+
+  if (Array.isArray(data.aliases_el)) {
+    for (const alias of data.aliases_el) {
+      if (typeof alias === 'string') {
+        fragments.push(alias);
+      }
+    }
+  }
+
+  if (Array.isArray(data.keywords_el)) {
+    for (const keyword of data.keywords_el) {
+      if (typeof keyword === 'string') {
+        fragments.push(keyword);
+      }
+    }
+  }
+
+  if (typeof data.summary_el === 'string') {
+    fragments.push(data.summary_el);
+  }
+
+  const body = data.body as Array<{ blockType?: string; content?: LexicalDoc }> | undefined;
+  if (Array.isArray(body)) {
+    for (const block of body) {
+      if (block.content) {
+        fragments.push(lexicalText(block.content));
+      }
+    }
+  }
+
+  return fragments.join(' ').replace(/\s+/g, ' ').trim();
 }
 
 export const Parts: CollectionConfig = {
@@ -149,6 +190,14 @@ export const Parts: CollectionConfig = {
       },
     },
     {
+      name: 'search_text_el',
+      type: 'textarea',
+      label: 'Κείμενο αναζήτησης (υπολογίζεται αυτόματα)',
+      admin: {
+        hidden: true,
+      },
+    },
+    {
       name: 'relatedParts',
       type: 'relationship',
       relationTo: 'parts',
@@ -200,6 +249,8 @@ export const Parts: CollectionConfig = {
         if (image && !imageAlt) {
           throw new Error('Το πεδίο ALT εικόνας είναι υποχρεωτικό όταν ανεβάζεις εικόνα.');
         }
+
+        dataRecord.search_text_el = buildSearchText(dataRecord);
 
         if (isPublishEvent && !data.publishedAt) {
           data.publishedAt = new Date().toISOString();
