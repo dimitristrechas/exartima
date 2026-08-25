@@ -42,6 +42,7 @@ docs/PRD.md                      Product requirements
 docs/agent/                      Portable playbooks (all harnesses)
 docs/content/priority-aliases.md Slang-first alias list + chip flags
 seed/                            Git-canonical part/category seed (hybrid model)
+scripts/                         Seed / utility scripts
 AGENTS.md                        Onboarding (Codex auto-loads; Claude via CLAUDE.md symlink)
 CLAUDE.md                        Symlink → AGENTS.md (Claude Code)
 agents/                          Canonical subagents (edit here)
@@ -49,9 +50,19 @@ skills/                          Canonical skills (edit here)
 .cursor/                         Cursor rules + symlinks to agents/ and skills/
 .claude/                         Claude Code symlinks to agents/ and skills/
 .opencode/                       OpenCode symlinks to agents/ and skills/
-app/                             Next.js public routes (TBD)
-src/payload/                     Payload config & collections (TBD)
-styles/ or app/globals.css       Design tokens (TBD)
+src/app/(frontend)/              Next.js public routes (SSR)
+src/app/(payload)/               Payload admin + API routes
+src/app/api/                     Public API routes (/api/health, /api/search-suggestions)
+src/collections/                 Payload collections (categories, media, parts, users)
+src/components/                  Shared React components (consent, lexical, media, search)
+src/payload.config.ts            Payload + Next config entry
+src/payload-types.ts             Generated Payload types
+src/search/                      Postgres search + ranking + suggestions
+src/shared/                      Pure helpers (chips, domains, Greek normalization, icons, etc.)
+src/storage/                     Cloudinary adapter for Payload plugin
+src/types/                       Additional global type declarations
+tests/                           Vitest tests
+src/app/(frontend)/styles.css    Global design tokens
 ```
 
 ## Git workflow (GitHub Flow)

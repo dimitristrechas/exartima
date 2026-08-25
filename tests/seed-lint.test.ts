@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
+import { CATEGORY_ICON_SLUGS } from '@/shared/categoryIcons';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const seedDir = path.resolve(__dirname, '..', 'seed');
@@ -33,7 +34,11 @@ const parts: PartSeed[] = JSON.parse(fs.readFileSync(path.join(seedDir, 'parts.j
 
 const BODY_BLOCK_KEYS = ['whatIs', 'whatItDoes', 'where', 'whenYouHear'] as const;
 
-function validateSeed(seedParts: PartSeed[], seedCategories: CategorySeed[]): string[] {
+function validateSeed(
+  seedParts: PartSeed[],
+  seedCategories: CategorySeed[],
+  iconSlugs: Set<string> = new Set(CATEGORY_ICON_SLUGS),
+): string[] {
   const errors: string[] = [];
   const categorySlugs = new Set(seedCategories.map((c) => c.slug));
   const seenSlugs = new Set<string>();
@@ -59,6 +64,13 @@ function validateSeed(seedParts: PartSeed[], seedCategories: CategorySeed[]): st
       if (!categorySlugs.has(slug)) {
         errors.push(`${part.slug}: references unknown category "${slug}"`);
       }
+    }
+
+    const primaryCategory = part.categorySlugs[0];
+    if (primaryCategory && !iconSlugs.has(primaryCategory)) {
+      errors.push(
+        `${part.slug}: primary category "${primaryCategory}" has no placeholder icon mapping`,
+      );
     }
   }
 
@@ -118,5 +130,17 @@ describe('seed lint', () => {
     const errors = validateSeed(broken, categories);
     expect(errors.length).toBeGreaterThan(0);
     expect(errors.some((e) => e.includes('diskos-frenou') && e.includes('δίσκος'))).toBe(true);
+  });
+
+  test('every part primary category has a placeholder icon mapping', () => {
+    const errors = validateSeed(parts, categories);
+    const iconErrors = errors.filter((e) => e.includes('placeholder icon mapping'));
+    expect(iconErrors).toEqual([]);
+  });
+
+  test('removing all category icon mappings fails validation', () => {
+    const errors = validateSeed(parts, categories, new Set());
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors.some((e) => e.includes('placeholder icon mapping'))).toBe(true);
   });
 });

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
-import type { Category, Media, Part } from '@/payload-types';
+import { PartImage } from '@/components/media/PartImage';
+import type { Category, Part } from '@/payload-types';
 import { orderBodyBlocks } from '@/shared/partBlocks';
 import { resolveRelatedTitle } from '@/shared/relatedParts';
 
@@ -42,10 +43,6 @@ async function getPart(slug: string): Promise<{ part: Part; allCategories: Categ
   }
 
   return { part, allCategories: categoriesResult.docs as Category[] };
-}
-
-function isPopulatedMedia(image: number | Media | null | undefined): image is Media {
-  return typeof image === 'object' && image !== null && typeof image.url === 'string';
 }
 
 function isPopulatedPart(related: number | Part): related is Part {
@@ -126,32 +123,13 @@ export default async function PartPage({ params }: PartPageProps) {
       </header>
 
       <div className={styles.media}>
-        {isPopulatedMedia(part.image) ? (
-          // biome-ignore lint/performance/noImgElement: local media; optimized image delivery in step 12
-          <img
-            className={styles.image}
-            src={part.image.url ?? ''}
-            alt={part.image_alt_el ?? ''}
-            width={part.image.width ?? undefined}
-            height={part.image.height ?? undefined}
-          />
-        ) : (
-          <div className={styles.placeholder} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="48"
-              height="48"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <title>Placeholder εικόνας εξαρτήματος</title>
-              <rect x="3" y="6" width="18" height="12" rx="2" />
-              <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none" />
-              <path d="M3 16l5-5 4 4 6-6 3 3" />
-            </svg>
-          </div>
-        )}
+        <PartImage
+          image={part.image}
+          imageAlt={part.image_alt_el}
+          categorySlug={primaryCategorySlug}
+          imageClassName={styles.image}
+          placeholderClassName={styles.placeholder}
+        />
       </div>
 
       {orderedBlocks.length > 0 && (

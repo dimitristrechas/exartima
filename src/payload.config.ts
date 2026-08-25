@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { postgresAdapter } from '@payloadcms/db-postgres';
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
@@ -8,9 +9,16 @@ import { Categories } from './collections/Categories';
 import { Media } from './collections/Media';
 import { Parts } from './collections/Parts';
 import { Users } from './collections/Users';
+import { cloudinaryAdapter } from './storage/cloudinaryAdapter';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+
+const cloudinaryEnabled = Boolean(
+  process.env.CLOUDINARY_CLOUD_NAME &&
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET,
+);
 
 export default buildConfig({
   admin: {
@@ -31,5 +39,22 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    cloudStoragePlugin({
+      enabled: cloudinaryEnabled,
+      collections: {
+        media: {
+          adapter: cloudinaryEnabled
+            ? cloudinaryAdapter({
+                cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+                apiKey: process.env.CLOUDINARY_API_KEY || '',
+                apiSecret: process.env.CLOUDINARY_API_SECRET || '',
+                folder: 'exartima',
+              })
+            : null,
+          disablePayloadAccessControl: true,
+        },
+      },
+    }),
+  ],
 });
