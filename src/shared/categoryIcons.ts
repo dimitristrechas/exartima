@@ -4,6 +4,14 @@ export const CATEGORY_ICON_SLUGS = [
   'symplektis',
   'yalokatharistires',
   'anarsi',
+  'kinitiras',
+  'ilektrika',
+  'exatmisi',
+  'metadosi',
+  'klimatismos',
+  'esoteriko',
+  'karossi',
+  'timoni',
 ] as const;
 
 export type CategoryIconSlug = (typeof CATEGORY_ICON_SLUGS)[number];

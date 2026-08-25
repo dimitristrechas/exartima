@@ -5,4 +5,6 @@ export const HOME_CHIP_TERMS = [
   'ψαλίδι',
   'μπαταρία',
   'αμορτισέρ',
+  'φίλτρο',
+  'μίζα',
 ] as const;
