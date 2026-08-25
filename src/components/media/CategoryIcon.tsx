@@ -96,6 +96,8 @@ export function CategoryIcon({ categorySlug, className }: CategoryIconProps) {
         return <YalokatharistiresIcon className={className} />;
       case 'anarsi':
         return <AnarsiIcon className={className} />;
+      default:
+        return <NeutralIcon className={className} />;
     }
   }
 

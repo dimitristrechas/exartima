@@ -143,4 +143,41 @@ describe('seed lint', () => {
     expect(errors.length).toBeGreaterThan(0);
     expect(errors.some((e) => e.includes('placeholder icon mapping'))).toBe(true);
   });
+
+  test('seed has approximately 50 parts', () => {
+    expect(parts.length).toBeGreaterThanOrEqual(45);
+    expect(parts.length).toBeLessThanOrEqual(55);
+  });
+
+  test('every priority alias resolves to at least one seeded part', () => {
+    const content = fs.readFileSync(
+      path.join(path.dirname(seedDir), 'docs', 'content', 'priority-aliases.md'),
+      'utf8',
+    );
+    const seededSlugs = new Set(parts.map((p) => p.slug));
+
+    for (const line of content.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith('|') || /^\s*\|[-|\s]*\|\s*$/.test(trimmed)) {
+        continue;
+      }
+
+      const cells = trimmed
+        .split('|')
+        .map((cell) => cell.trim())
+        .filter((cell) => cell.length > 0);
+
+      if (cells.length < 3 || cells[0] === 'term') {
+        continue;
+      }
+
+      const slugs = cells[1]
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+
+      const hasSeededSlug = slugs.some((slug) => seededSlugs.has(slug));
+      expect(hasSeededSlug).toBe(true);
+    }
+  });
 });

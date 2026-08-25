@@ -9,7 +9,7 @@
   {
     "slug": "anaptixi",
     "name_el": "Ανάφλεξη",
-    "description_el": "Μπουζί, πολλαπλασιαστής, μπαταρία — ό,τι βοηθάει τη μηχανή να «πιάσει».",
+    "description_el": "Μπουζί, πολλαπλασιαστής, μπουζοκαλώδια — ό,τι βοηθάει τη μηχανή να «πιάσει».",
     "sort_order": 20,
     "domains": ["car"]
   },
@@ -32,6 +32,62 @@
     "name_el": "Ανάρτηση",
     "description_el": "Ό,τι κρατάει το αυτοκίνητο στο δρόμο και απορροφά τους κραδασμούς.",
     "sort_order": 50,
+    "domains": ["car"]
+  },
+  {
+    "slug": "kinitiras",
+    "name_el": "Κινητήρας",
+    "description_el": "Μηχανή, ψύξη, ιμάντες και φίλτρα — η καρδιά του αυτοκινήτου.",
+    "sort_order": 60,
+    "domains": ["car"]
+  },
+  {
+    "slug": "ilektrika",
+    "name_el": "Ηλεκτρικά",
+    "description_el": "Μπαταρία, μίζα, δυναμό, φώτα και ασφάλειες.",
+    "sort_order": 70,
+    "domains": ["car"]
+  },
+  {
+    "slug": "exatmisi",
+    "name_el": "Εξάτμιση",
+    "description_el": "Καταλύτης, σιλενσιέρ και οι σωλήνες που οδηγούν τα καυσαέρια έξω.",
+    "sort_order": 80,
+    "domains": ["car"]
+  },
+  {
+    "slug": "metadosi",
+    "name_el": "Μετάδοση",
+    "description_el": "Κιβώτιο, συμπλέκτης και ό,τι μεταφέρει την κίνηση στους τροχούς.",
+    "sort_order": 90,
+    "domains": ["car"]
+  },
+  {
+    "slug": "klimatismos",
+    "name_el": "Κλιματισμός",
+    "description_el": "Φίλτρο καμπίνας, συμπιεστής και βεντιλατέρ για δροσερή καμπίνα.",
+    "sort_order": 100,
+    "domains": ["car"]
+  },
+  {
+    "slug": "esoteriko",
+    "name_el": "Εσωτερικό",
+    "description_el": "Διακόπτες, κλειδαριές και ό,τι χρησιμοποιείς μέσα στην καμπίνα.",
+    "sort_order": 110,
+    "domains": ["car"]
+  },
+  {
+    "slug": "karossi",
+    "name_el": "Αμάξωμα",
+    "description_el": "Προφυλακτήρες, καθρέπτες και τα εξωτερικά μέρη του αυτοκινήτου.",
+    "sort_order": 120,
+    "domains": ["car"]
+  },
+  {
+    "slug": "timoni",
+    "name_el": "Τιμόνι",
+    "description_el": "Άξονας τιμονιού και τα εξαρτήματα που κατευθύνουν τους τροχούς.",
+    "sort_order": 130,
     "domains": ["car"]
   }
 ]
