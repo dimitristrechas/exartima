@@ -1,13 +1,20 @@
 import config from '@payload-config';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getPayload } from 'payload';
 import { SearchForm } from '@/components/search/SearchForm';
 import { HOME_CHIP_TERMS } from '@/shared/chips';
 import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 
 import styles from './Home.module.css';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
+};
 
 async function getHomeData() {
   const payload = await getPayload({ config });

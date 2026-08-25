@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { ConsentSettingsButton } from '@/components/consent/ConsentSettingsButton';
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
   title: 'Πολιτική απορρήτου',
   description:
     'Τι συλλέγουμε, τι δεν συλλέγουμε και πώς ελέγχεις τις ρυθμίσεις απορρήτου στο Exartima.',
+  alternates: { canonical: '/privacy' },
+  openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
 };
 
 export default function PrivacyPage() {

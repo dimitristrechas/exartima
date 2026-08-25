@@ -6,6 +6,7 @@ import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
 import { PartImage } from '@/components/media/PartImage';
 import type { Category, Part } from '@/payload-types';
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 import { orderBodyBlocks } from '@/shared/partBlocks';
 import { resolveRelatedTitle } from '@/shared/relatedParts';
 
@@ -66,12 +67,28 @@ function categoryNamesForPart(part: Part, namesById: Map<number | string, string
   return part.categories.map((category) => categoryName(category, namesById)).filter(Boolean);
 }
 
+function getPartImageUrl(part: Part): string | undefined {
+  if (typeof part.image === 'object' && part.image !== null && typeof part.image.url === 'string') {
+    return part.image.url;
+  }
+  return undefined;
+}
+
 export async function generateMetadata({ params }: PartPageProps): Promise<Metadata> {
   const { slug } = await params;
   const { part } = await getPart(slug);
+  const imageUrl = getPartImageUrl(part);
+
   return {
     title: part.name_el,
     description: part.summary_el,
+    alternates: { canonical: `/parts/${part.slug}` },
+    openGraph: {
+      title: part.name_el,
+      description: part.summary_el,
+      type: 'article',
+      images: [{ url: imageUrl ?? DEFAULT_OG_IMAGE_PATH }],
+    },
   };
 }
 

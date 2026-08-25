@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
+
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Σχετικά',
   description:
     'Τι είναι το Exartima: ένας ελληνικός εκπαιδευτικός οδηγός για ανταλλακτικά αυτοκινήτου.',
+  alternates: { canonical: '/about' },
+  openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
 };
 
 export default function AboutPage() {

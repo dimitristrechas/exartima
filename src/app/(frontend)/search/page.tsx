@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SearchForm } from '@/components/search/SearchForm';
 import { searchParts } from '@/search/search';
@@ -10,6 +11,15 @@ export const dynamic = 'force-dynamic';
 type SearchPageProps = {
   searchParams: Promise<{ q?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: SearchPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const query = typeof params.q === 'string' ? params.q.trim() : '';
+  return {
+    title: query ? `Αναζήτηση: ${query}` : 'Αναζήτηση',
+    robots: { index: false, follow: false },
+  };
+}
 
 function resultCountText(total: number): string {
   if (total === 0) {
