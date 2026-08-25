@@ -18,6 +18,11 @@
       "matchPackagePatterns": ["^@payloadcms/"]
     },
     {
+      "matchPackageNames": ["graphql"],
+      "allowedVersions": "<17",
+      "description": "Payload 3 pins peer graphql ^16.8.1; v17 breaks Turbopack dev (graphql-js#4828). Revisit when Payload supports 17."
+    },
+    {
       "groupName": "react",
       "matchPackageNames": ["react", "react-dom"]
     },
