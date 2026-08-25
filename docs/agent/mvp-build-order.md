@@ -2,6 +2,8 @@
 
 Sequential implementation plan for Phase 1. **Do not start step N+1 until step N verification passes.**
 
+**Browser verification:** every browser-based `Verify` item below runs through the **agent-browser** CLI against `http://localhost:3000` per [ui-check.md](ui-check.md). Do not mark a UI step complete by code inspection alone.
+
 Full DoD and launch gate: [PRD §13](../PRD.md#13-for-ai-implementers-cursor--codex--claude-code--opencode). Summary also in [AGENTS.md](../../AGENTS.md#mvp-implementation-order).
 
 ## Why 16 steps (not 14)
@@ -92,6 +94,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md) on `/`, `/disclaimer`, `/privacy`, `/about`
 - Every route renders Greek copy, one `h1`, footer links work from `/` and legal pages
 - Tab: skip link is first focusable → lands on `main`
 - No Tailwind/CSS-in-JS on public pages
@@ -107,6 +110,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): clean-profile check for consent banner and zero PostHog requests
 - Fresh browser: no PostHog network requests until «Αποδοχή»
 - «Συνέχεια χωρίς ανάλυση» → still no PostHog
 - Reload → choice persisted
@@ -123,6 +127,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md) on `/` and `/search?q=...`
 - Search box visually dominant on mobile 320px
 - Submit «μπουζί» → navigates to search with `q` encoded
 - Chip click → same
@@ -137,7 +142,8 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
-- `?q=μπουζι` (no accent) finds `μπουζί` alias
+- **agent-browser pass** per [ui-check.md](ui-check.md) on `/search?q=...`
+- `?q=μπουζι` (no accent) finds `μπουζί`
 - `?q=δίσκος` shows **two** alias rows with disambiguator (`summary_el` or category)
 - Unknown query → empty copy + chips
 - Result count updates in `aria-live` region
@@ -151,6 +157,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md) on `/categories`, `/categories/[slug]`, `/parts/[slug]`
 - `/parts/mpouzi` (or pilot slug): four sections, aliases, one `h1`
 - Collision parts show «Μην το μπερδέψεις με» with reciprocal links
 - Category page lists only parts in that category
@@ -164,6 +171,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): mic control visible/keyboard-operable on home and search; voice input itself stays manual
 - Chrome/el-GR: mic fills field, does not auto-search
 - Unsupported browser: mic control absent (not broken button)
 - Mic has `aria-label`; operable via keyboard
@@ -177,6 +185,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): image renders with `image_alt_el`; placeholder shows when no image
 - Upload image in admin → renders on part page with `image_alt_el`
 - Part without image → category placeholder (no broken `<img>`)
 - Seed lint or publish hook rejects published part with neither image nor placeholder
@@ -189,6 +198,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): OG tags present in page source; `noindex` on staging host
 - Part page OG tags present (title, description, image or placeholder)
 - `/sitemap.xml` lists published parts + categories
 - With `staging.exartima.app` host (or env flag): `noindex` in HTML or header
@@ -201,6 +211,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): spot-check 10 random aliases from priority list → correct part(s) in search
 - `pnpm seed && pnpm test` (seed lint) green
 - Spot-check 10 random aliases from priority list → correct part(s) in search
 - `published` count ≈ 50 in admin or via script
@@ -230,6 +241,7 @@ See [deploy-hetzner.md](deploy-hetzner.md) for Dokploy/Traefik/Cloudflare detail
 
 **Verify:**
 
+- **agent-browser pass** per [ui-check.md](ui-check.md): keyboard walkthrough home → search → part → legal pages → consent
 - Keyboard-only walkthrough: home → search → part → legal pages → consent
 - axe or equivalent: no critical violations on home, search, part, legal
 - Contrast check on text + chips + focus rings

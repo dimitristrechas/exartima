@@ -32,7 +32,7 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 | Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                        |
 | Public UI language | Greek (`lang="el"`)                                                           |
 | Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS       |
-| Tests              | **Vitest** (search, seed lint); no Playwright E2E for MVP                     |
+| Tests              | **Vitest** (search, seed lint); no Playwright E2E suite for MVP; **agent-browser** for local UI checks |
 | Admin              | `/admin` on **staging only**                                                  |
 
 ## Repository map (update when code exists)
@@ -160,6 +160,7 @@ Playbooks in `docs/agent/` are harness-neutral and shared by all four.
 | Suggest terms for approval (N) | `exartima-suggest-terms/` | [suggest-terms.md](docs/agent/suggest-terms.md) |
 | Change schema         | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
 | Review a11y           | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
+| Verify UI locally     | `exartima-ui-check/`       | [ui-check.md](docs/agent/ui-check.md)               |
 | Deploy VPS            | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
 
 ## Cursor-only

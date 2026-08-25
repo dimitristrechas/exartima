@@ -84,3 +84,12 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 - Canonical URL per part slug.
 - `sitemap.xml` for published routes; Open Graph (image or placeholder).
 - Staging: `noindex`.
+
+## Verify in browser
+
+All UI changes must be checked with the **agent-browser** CLI against `http://localhost:3000`. Use the `exartima-ui-check` skill and follow [docs/agent/ui-check.md](ui-check.md).
+
+- Verify changed routes render and interact correctly.
+- Confirm mobile viewport (320px) usability.
+- Confirm no PostHog/analytics requests on local/staging.
+- Link a11y findings to [a11y-aa.md](a11y-aa.md).

@@ -48,7 +48,7 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 - `exartima.app` / `staging.exartima.app` · GHCR images (`:staging` / `:prod`) · no VPS build
 - Cloudinary · **PostHog Cloud EU** (prod, after consent) · **Sentry** · **Uptime Kuma**
 - Native CSS · WCAG 2.1 AA · Greek UI · Web Speech search (el-GR)
-- Git: GitHub Flow · Conventional Commits · Lefthook · Biome · **Vitest** · GitHub Actions → GHCR → Dokploy
+- Git: GitHub Flow · Conventional Commits · Lefthook · Biome · **Vitest** · **agent-browser** (local UI checks) · GitHub Actions → GHCR → Dokploy
 
 ## License
 

@@ -289,7 +289,7 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 | CSS             | Native CSS + CSS Modules; no Tailwind/CSS-in-JS                                                                    |
 | Admin           | `/admin` on **staging only**; blocked on production                                                                |
 | Deploy          | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments)) |
-| Tests           | **Vitest** unit/integration (search, seed lint); no browser E2E for MVP                                            |
+| Tests           | **Vitest** unit/integration (search, seed lint); no browser E2E suite for MVP; **agent-browser** for local UI checks |
 | Git workflow    | **GitHub Flow** (see [§10.1](#101-git--branching))                                                                 |
 | Commits         | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits))                                           |
 | Git hooks       | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook))                                        |
@@ -445,6 +445,8 @@ Shared content: `agents/`, `skills/`, and `docs/agent/` (canonical). Harness dir
 | `agents/`                 | `.cursor/agents/` symlinks | —                       | `.claude/agents/` symlinks | `.opencode/agents/` symlinks |
 | `skills/`                 | `.cursor/skills/` symlinks | N/A                     | `.claude/skills/` symlinks | `.opencode/skills/` symlinks |
 | `.cursor/rules/`          | Rules                      | Essentials in AGENTS.md | Essentials in AGENTS.md    | Essentials in AGENTS.md      |
+
+All browser-based verification in the MVP build order runs through the **agent-browser** CLI against `http://localhost:3000`. See the `exartima-ui-check` skill and [agent/ui-check.md](agent/ui-check.md).
 
 ### MVP build order
 

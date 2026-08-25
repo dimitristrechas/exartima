@@ -15,5 +15,6 @@ alwaysApply: false
 - Footer link to `/disclaimer` on every page
 - Part page: «Έτσι το λένε στο συνεργείο» for aliases
 - Descriptive link text (part names on cards)
+- Verify every UI change with **agent-browser** locally (see [docs/agent/ui-check.md](../../docs/agent/ui-check.md))
 
 See [docs/agent/frontend.md](../../docs/agent/frontend.md) and [docs/agent/a11y-aa.md](../../docs/agent/a11y-aa.md).
