@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Athens",
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "chore(deps): ",
+  "prHourlyLimit": 10,
+  "prConcurrentLimit": 10,
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "extends": ["schedule:weekly"]
+  },
+  "packageRules": [
+    {
+      "groupName": "payload",
+      "matchPackageNames": ["payload"],
+      "matchPackagePatterns": ["^@payloadcms/"]
+    },
+    {
+      "groupName": "react",
+      "matchPackageNames": ["react", "react-dom"]
+    },
+    {
+      "groupName": "all minor and patch dependencies",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchPackagePatterns": ["*"],
+      "excludePackageNames": ["payload", "react", "react-dom"],
+      "excludePackagePatterns": ["^@payloadcms/"]
+    }
+  ]
+}
