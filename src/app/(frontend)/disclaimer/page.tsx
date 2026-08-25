@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
+
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Αποποίηση ευθύνης',
   description:
     'Η αποποίηση ευθύνης του Exartima: εκπαιδευτικό περιεχόμενο, όχι επαγγελματική συμβουλή.',
+  alternates: { canonical: '/disclaimer' },
+  openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
 };
 
 export default function DisclaimerPage() {

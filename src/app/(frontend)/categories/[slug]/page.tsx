@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import type { Category, Part } from '@/payload-types';
 import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 
 import styles from './CategoryPage.module.css';
 
@@ -44,12 +45,21 @@ async function getCategory(slug: string): Promise<{ category: Category; parts: P
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const { category } = await getCategory(slug);
+  const description =
+    typeof category.description_el === 'string'
+      ? category.description_el
+      : `Εξαρτήματα στην κατηγορία ${category.name_el}.`;
+
   return {
     title: category.name_el,
-    description:
-      typeof category.description_el === 'string'
-        ? category.description_el
-        : `Εξαρτήματα στην κατηγορία ${category.name_el}.`,
+    description,
+    alternates: { canonical: `/categories/${category.slug}` },
+    openGraph: {
+      title: category.name_el,
+      description,
+      type: 'website',
+      images: [{ url: DEFAULT_OG_IMAGE_PATH }],
+    },
   };
 }
 

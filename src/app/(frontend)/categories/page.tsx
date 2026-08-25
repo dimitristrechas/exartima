@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getPayload } from 'payload';
 import type { Category } from '@/payload-types';
 import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
+import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 
 import styles from './CategoriesPage.module.css';
 
@@ -12,6 +13,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Κατηγορίες',
   description: 'Περιήγηση σε κατηγορίες ανταλλακτικών αυτοκινήτου.',
+  alternates: { canonical: '/categories' },
+  openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
 };
 
 async function getCategories(): Promise<Category[]> {
