@@ -12,9 +12,10 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN corepack enable pnpm && pnpm build
+# Build the app, then drop devDependencies so the runner only ships prod packages.
+RUN corepack enable pnpm && pnpm build && pnpm prune --prod
 
-# ---- runner: minimal production image ----
+# ---- runner: production image ----
 FROM node:24-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production \
@@ -24,8 +25,22 @@ ENV NODE_ENV=production \
 
 RUN groupadd -r nextjs && useradd -r -g nextjs nextjs
 
+# tsx is required by the staging post-deploy hook that runs scripts/seed.ts.
+RUN npm install -g tsx
+
+# Standalone output for the app.
 COPY --from=builder --chown=nextjs:nextjs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nextjs /app/.next/static ./.next/static
+
+# Full prod node_modules so the seed script can resolve payload, dotenv, etc.
+# This overwrites the small standalone node_modules copy.
+COPY --from=builder --chown=nextjs:nextjs /app/node_modules ./node_modules
+
+# Source files required by the seed script (uses Payload Local API).
+COPY --from=builder --chown=nextjs:nextjs /app/package.json ./package.json
+COPY --from=builder --chown=nextjs:nextjs /app/scripts ./scripts
+COPY --from=builder --chown=nextjs:nextjs /app/seed ./seed
+COPY --from=builder --chown=nextjs:nextjs /app/src ./src
 
 USER nextjs
 EXPOSE 3000
