@@ -21,6 +21,7 @@ const STORAGE_KEY = 'exartima-consent';
 type ConsentContextValue = {
   status: ConsentStatus;
   bannerOpen: boolean;
+  bannerOpenedByUser: boolean;
   accept: () => void;
   reject: () => void;
   openSettings: () => void;
@@ -39,6 +40,7 @@ export function useConsent(): ConsentContextValue {
 export function ConsentProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<ConsentStatus>('undecided');
   const [bannerOpen, setBannerOpen] = useState(false);
+  const [bannerOpenedByUser, setBannerOpenedByUser] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const returnFocusToTrigger = useCallback(() => {
@@ -72,6 +74,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     }
     setStatus('accepted');
     setBannerOpen(false);
+    setBannerOpenedByUser(false);
     returnFocusToTrigger();
   }, [returnFocusToTrigger]);
 
@@ -83,6 +86,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     }
     setStatus('rejected');
     setBannerOpen(false);
+    setBannerOpenedByUser(false);
     returnFocusToTrigger();
   }, [returnFocusToTrigger]);
 
@@ -90,12 +94,13 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
       triggerRef.current = document.activeElement;
     }
+    setBannerOpenedByUser(true);
     setBannerOpen(true);
   }, []);
 
   const value = useMemo(
-    () => ({ status, bannerOpen, accept, reject, openSettings }),
-    [status, bannerOpen, accept, reject, openSettings],
+    () => ({ status, bannerOpen, bannerOpenedByUser, accept, reject, openSettings }),
+    [status, bannerOpen, bannerOpenedByUser, accept, reject, openSettings],
   );
 
   return (

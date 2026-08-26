@@ -35,7 +35,7 @@ PRD: [../PRD.md](../PRD.md) §9, Appendix E.
 - [ ] `<header>`, `<nav>`, `<main id="main">`, `<footer>`.
 - [ ] Part page: `<article>` or clear structure.
 - [ ] Search results: `aria-live="polite"` announces count.
-- [ ] Breadcrumbs: `<nav aria-label="Διαδρομή">`.
+- [ ] Breadcrumbs: `<nav aria-label="Περιήγηση">`.
 - [ ] Mic: `aria-label` «Πες τον όρο»; not the only input method.
 
 ### Automated & manual

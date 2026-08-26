@@ -1,0 +1,13 @@
+# pnpm 11 settings (replaces the removed `pnpm` key in package.json).
+# Dependency updates are vetted by Renovate (osvVulnerabilityAlerts); the pnpm 11
+# default 24h minimumReleaseAge gate would otherwise block main CI on freshly
+# published deps already merged by Renovate. Kept at 0 to match pre-v11 behavior.
+minimumReleaseAge: 0
+
+allowBuilds:
+  '@sentry/cli': true
+  core-js: true
+  esbuild: true
+  lefthook: true
+  sharp: true
+  unrs-resolver: true

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!src/payload-types.ts", "!src/app/(payload)"]
+    "includes": ["**", "!src/payload-types.ts", "!src/app/(payload)", "!src/migrations"]
   },
   "formatter": {
     "enabled": true,

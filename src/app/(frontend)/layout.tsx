@@ -50,7 +50,9 @@ export default function RootLayout(props: { children: ReactNode }) {
               </Link>
             </div>
           </header>
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
           <footer className="site-footer">
             <div className="site-footer__inner">
               <nav aria-label="Υποσέλιδο">

@@ -24,6 +24,7 @@
     "@payloadcms/plugin-cloud-storage": "3.88.0",
     "@payloadcms/richtext-lexical": "3.88.0",
     "@payloadcms/ui": "3.88.0",
+    "@sentry/nextjs": "^10.71.0",
     "cloudinary": "^2.10.1",
     "cross-env": "^10.0.0",
     "dotenv": "17.4.2",
@@ -44,18 +45,11 @@
     "tsx": "^4.23.12",
     "typescript": "7.0.2",
     "vite-tsconfig-paths": "6.1.1",
-    "vitest": "4.1.0"
+    "vitest": "4.1.11"
   },
   "engines": {
     "node": ">=24",
-    "pnpm": ">=10.34.4"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "sharp",
-      "esbuild",
-      "unrs-resolver"
-    ]
+    "pnpm": ">=11"
   },
   "packageManager": "pnpm@11.24.0"
 }
