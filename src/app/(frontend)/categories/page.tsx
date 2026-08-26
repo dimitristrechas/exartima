@@ -35,7 +35,7 @@ export default async function CategoriesPage() {
 
   return (
     <div className={styles.page}>
-      <nav aria-label="Διαδρομή" className={styles.breadcrumbs}>
+      <nav aria-label="Περιήγηση" className={styles.breadcrumbs}>
         <ol>
           <li>
             <Link href="/">Αρχική</Link>

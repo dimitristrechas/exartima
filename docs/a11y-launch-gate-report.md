@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-26 · **Step:** [MVP step 16](agent/mvp-build-order.md#step-16--accessibility-launch-gate) · **Branch:** `feat/a11y-launch-gate`
 
-**Result: PASS — no launch blockers.** One fix applied during the pass (breadcrumb `aria-label` → Greek «Διαδρομή»).
+**Result: PASS — no launch blockers.** One fix applied during the pass (breadcrumb `aria-label` → Greek «Περιήγηση»).
 
 Method: axe-core 4.13.0 (`wcag2a,wcag2aa,wcag21a,wcag21aa`) + agent-browser keyboard walkthrough against `localhost:3005` (dev, seeded ~50 parts), per [a11y-aa.md](agent/a11y-aa.md) / [PRD Appendix E](../PRD.md#appendix-e-accessibility-launch-checklist).
 
@@ -49,7 +49,7 @@ Method: axe-core 4.13.0 (`wcag2a,wcag2aa,wcag21a,wcag21aa`) + agent-browser keyb
 - [x] `<header>`, `<nav aria-label="Υποσέλιδο">`, `<main id="main">`, `<footer>`
 - [x] Part page: `<section aria-labelledby>` blocks in fixed `h2` order
 - [x] Results count in `aria-live="polite"` («Βρέθηκαν 4 αποτελέσματα»); suggestions count likewise
-- [x] Breadcrumbs `<nav aria-label="Διαδρομή">` (fixed from English "Breadcrumb" during this pass)
+- [x] Breadcrumbs `<nav aria-label="Περιήγηση">` (fixed from English "Breadcrumb" during this pass)
 - [x] Mic: `aria-label` «Φωνητική αναζήτηση» + `aria-pressed`; on home and search; fills input only, never auto-submits
 
 ### Automated & manual
@@ -66,7 +66,7 @@ Method: axe-core 4.13.0 (`wcag2a,wcag2aa,wcag21a,wcag21aa`) + agent-browser keyb
 
 ## Fixes applied
 
-- `aria-label="Breadcrumb"` → `aria-label="Διαδρομή"` in `parts/[slug]`, `categories/[slug]`, `categories` pages (Greek UI copy per playbook)
+- `aria-label="Breadcrumb"` → `aria-label="Περιήγηση"` in `parts/[slug]`, `categories/[slug]`, `categories` pages (Greek UI copy per playbook)
 
 ## Sign-off
 
