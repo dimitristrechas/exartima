@@ -248,6 +248,8 @@ See [deploy-hetzner.md](deploy-hetzner.md) for Dokploy/Traefik/Cloudflare detail
 - 44px touch targets on search, chips, mic, consent buttons
 - Document pass/fail checklist — **launch blocked if any fail**
 
+**Status:** ✅ **PASS (2026-08-26)** — report: [../a11y-launch-gate-report.md](../a11y-launch-gate-report.md). MVP build order complete; production launch pending.
+
 ---
 
 ## Mapping from old 14-step list

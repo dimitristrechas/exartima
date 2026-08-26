@@ -6,14 +6,14 @@
 
 ## Product phase
 
-**Current: Phase 1 (MVP)** — implement in **16 sequential steps** (local monolith → features → deploy → a11y gate). Phase 0 (PRD + agent toolkit) is **complete**. Build order: [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md).
+**Current: Phase 1 (MVP)** — all **16 build steps complete**; [WCAG 2.1 AA launch gate **passed** 2026-08-26](docs/a11y-launch-gate-report.md). Production launch pending. Build order: [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md).
 
 **North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
-| Phase       | Scope                                                                                     | Status          |
-| ----------- | ----------------------------------------------------------------------------------------- | --------------- |
-| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                               | **Complete**    |
-| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **In progress** |
+| Phase       | Scope                                                                                     | Status                                        |
+| ----------- | ----------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                               | **Complete**                                  |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **Build complete — launch gate passed**       |
 | **2**       | Content flags, `/ο/` redirects, more parts (~80)                                          | Planned         |
 | **3**       | Moto/scooter + domain filter                                                              | Planned         |
 | **4**       | Tools (`tool`)                                                                            | Planned         |
