@@ -5,15 +5,16 @@ import styles from './ConsentBanner.module.css';
 import { useConsent } from './ConsentProvider';
 
 export function ConsentBanner() {
-  const { bannerOpen, accept, reject } = useConsent();
+  const { bannerOpen, bannerOpenedByUser, accept, reject } = useConsent();
   const bannerRef = useRef<HTMLElement>(null);
 
-  // Move focus to the banner when it (re)opens so keyboard users find it.
+  // Move focus to the banner only when the user reopened it from the footer.
+  // On initial page load the banner must not steal focus from the skip link.
   useEffect(() => {
-    if (bannerOpen) {
+    if (bannerOpen && bannerOpenedByUser) {
       bannerRef.current?.focus();
     }
-  }, [bannerOpen]);
+  }, [bannerOpen, bannerOpenedByUser]);
 
   if (!bannerOpen) {
     return null;
