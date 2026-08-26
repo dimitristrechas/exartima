@@ -1,7 +1,7 @@
 # Exartima — Product Requirements Document
 
 **Version:** 0.4 (Phase 1)  
-**Status:** MVP in progress — Phase 0 (PRD + agent toolkit) complete  
+**Status:** MVP build complete, WCAG 2.1 AA launch gate passed 2026-08-26 — production launch pending
 **Canonical agent entry:** [AGENTS.md](../AGENTS.md)
 
 ---
@@ -403,7 +403,7 @@ NEXT_PUBLIC_SENTRY_DSN=
 | Phase       | Scope                                                                                                          | Status          |
 | ----------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
 | **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**    |
-| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **In progress** |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **Build complete — launch gate passed; launch pending** |
 | **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Planned         |
 | **3**       | Moto/scooter + domain filter                                                                                   | Planned         |
 | **4**       | Tools (`tool`)                                                                                                 | Planned         |
