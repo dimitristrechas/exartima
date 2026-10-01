@@ -24,7 +24,7 @@
     "@payloadcms/plugin-cloud-storage": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
     "@payloadcms/ui": "3.90.2",
-    "@sentry/nextjs": "^10.71.0",
+    "@sentry/nextjs": "^11.0.0",
     "cloudinary": "^2.10.1",
     "cross-env": "^10.0.0",
     "dotenv": "18.0.4",
