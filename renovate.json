@@ -7,6 +7,7 @@
   "prHourlyLimit": 10,
   "prConcurrentLimit": 10,
   "osvVulnerabilityAlerts": true,
+  "platformAutomerge": false,
   "lockFileMaintenance": {
     "enabled": true,
     "extends": ["schedule:weekly"]
@@ -30,7 +31,9 @@
       "groupName": "all minor and patch dependencies",
       "matchUpdateTypes": ["minor", "patch"],
       "excludePackageNames": ["payload", "react", "react-dom"],
-      "excludePackagePatterns": ["^@payloadcms/"]
+      "excludePackagePatterns": ["^@payloadcms/"],
+      "description": "Group minor and patch updates, then automerge once CI is green. Payload and React stay manual.",
+      "automerge": true
     }
   ]
 }
