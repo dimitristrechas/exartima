@@ -8,15 +8,15 @@ Method: axe-core 4.13.0 (`wcag2a,wcag2aa,wcag21a,wcag21aa`) + agent-browser keyb
 
 ## Automated (axe-core) — 0 violations on all routes
 
-| Route                                        | Violations |
-| -------------------------------------------- | ---------- |
-| `/`                                          | 0          |
-| `/search?q=μπουζί`                           | 0          |
-| `/search?q=δίσκος` (disambiguation)          | 0          |
-| `/search?q=zzzzunknown` (empty state)        | 0          |
-| `/parts/mpouzi`, `/parts/sasman`             | 0          |
-| `/categories`, `/categories/frena`           | 0          |
-| `/disclaimer`, `/privacy`, `/about`          | 0          |
+| Route                                 | Violations |
+| ------------------------------------- | ---------- |
+| `/`                                   | 0          |
+| `/search?q=μπουζί`                    | 0          |
+| `/search?q=δίσκος` (disambiguation)   | 0          |
+| `/search?q=zzzzunknown` (empty state) | 0          |
+| `/parts/mpouzi`, `/parts/sasman`      | 0          |
+| `/categories`, `/categories/frena`    | 0          |
+| `/disclaimer`, `/privacy`, `/about`   | 0          |
 
 ## Checklist results (a11y-aa.md / Appendix E)
 

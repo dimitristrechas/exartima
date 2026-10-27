@@ -31,13 +31,24 @@
       "description": "Payload 3 pins peer graphql ^16.8.1; v17 breaks Turbopack dev (graphql-js#4828). Revisit when Payload supports 17."
     },
     {
+      "description": "Biome minor/patch releases often change formatter output (and biome.json schema), which breaks `pnpm lint`. Keep Biome in its own PR, never automerge it, and auto-run migrate + reformat in the branch so CI stays green.",
+      "matchPackageNames": ["@biomejs/biome"],
+      "groupName": "biome",
+      "automerge": false,
+      "postUpgradeTasks": {
+        "commands": ["pnpm exec biome migrate --write", "pnpm exec biome check --write ."],
+        "fileFilters": ["**/**"],
+        "executionMode": "branch"
+      }
+    },
+    {
       "groupName": "react",
       "matchPackageNames": ["react", "react-dom"]
     },
     {
       "groupName": "all minor and patch dependencies",
       "matchUpdateTypes": ["minor", "patch"],
-      "excludePackageNames": ["payload", "react", "react-dom"],
+      "excludePackageNames": ["payload", "react", "react-dom", "@biomejs/biome"],
       "excludePackagePatterns": ["^@payloadcms/"],
       "description": "Group minor and patch updates, then automerge once CI is green. Payload and React stay manual.",
       "automerge": true

@@ -1,4 +1,5 @@
 ---
+
 name: exartima-deploy-hetzner
 description: Deploy Exartima to Hetzner VPS with Dokploy, Traefik, GHCR images, Postgres, env vars, and PostHog consent. Use when setting up production, staging, or server configuration.
 ---

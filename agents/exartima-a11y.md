@@ -1,4 +1,5 @@
 ---
+
 name: exartima-a11y
 description: WCAG 2.1 AA accessibility specialist for Exartima public UI. Use proactively after UI changes or before launch to audit keyboard, focus, semantics, contrast, and screen reader behavior.
 ---

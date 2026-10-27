@@ -35,11 +35,11 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-a
 
 ## Aliases & disambiguation
 
-| Term | Risk | Action |
-|------|------|--------|
-| δίσκος | Brake vs clutch | Two parts + reciprocal `relatedParts`; search shows both with disambiguators |
-| φίλτρο | Air/oil/fuel/cabin | Separate entries |
-| σωλήνας | Context-dependent | Split by domain when meanings differ |
+| Term    | Risk               | Action                                                                       |
+| ------- | ------------------ | ---------------------------------------------------------------------------- |
+| δίσκος  | Brake vs clutch    | Two parts + reciprocal `relatedParts`; search shows both with disambiguators |
+| φίλτρο  | Air/oil/fuel/cabin | Separate entries                                                             |
+| σωλήνας | Context-dependent  | Split by domain when meanings differ                                         |
 
 On part pages:
 

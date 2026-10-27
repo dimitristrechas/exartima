@@ -199,7 +199,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 | `scooter`      | Σκούτερ              | 3     |
 | `tool`         | Εργαλεία (συνεργείο) | 4     |
 | `construction` | Οικοδομή             | 5     |
-| `farmland`      | Χωράφι (φάρμα)       | 6     |
+| `farmland`     | Χωράφι (φάρμα)       | 6     |
 
 `farmland` = **farm** (αγροτικά), not abstract “field”.
 
@@ -272,28 +272,28 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 
 ## 10. Infrastructure, tooling & styling
 
-| Area            | Decision                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| App             | Next.js App Router + Payload 3 (embedded monolith)                                                                 |
-| Runtime         | **Node 24 LTS**; TypeScript **`strict: true`**                                                                     |
-| Rendering       | **SSR** on every request (no ISR/SSG cache for MVP)                                                                |
-| Data reads      | **Payload Local API** for pages; **Postgres SQL** for search only                                                  |
-| Search          | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search))                                      |
-| DB              | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`)                                 |
-| Hosting         | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications                                                  |
-| Edge            | **Cloudflare** proxy (Full strict TLS); cache static assets only                                                   |
-| Domains         | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)                                                  |
-| Images          | Cloudinary (+ Payload plugin)                                                                                      |
-| Analytics       | **PostHog Cloud EU** on production only; explicit events; no Umami                                                 |
-| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames                                          |
-| CSS             | Native CSS + CSS Modules; no Tailwind/CSS-in-JS                                                                    |
-| Admin           | `/admin` on **staging only**; blocked on production                                                                |
-| Deploy          | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments)) |
+| Area            | Decision                                                                                                             |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| App             | Next.js App Router + Payload 3 (embedded monolith)                                                                   |
+| Runtime         | **Node 24 LTS**; TypeScript **`strict: true`**                                                                       |
+| Rendering       | **SSR** on every request (no ISR/SSG cache for MVP)                                                                  |
+| Data reads      | **Payload Local API** for pages; **Postgres SQL** for search only                                                    |
+| Search          | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search))                                        |
+| DB              | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`)                                   |
+| Hosting         | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications                                                    |
+| Edge            | **Cloudflare** proxy (Full strict TLS); cache static assets only                                                     |
+| Domains         | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)                                                    |
+| Images          | Cloudinary (+ Payload plugin)                                                                                        |
+| Analytics       | **PostHog Cloud EU** on production only; explicit events; no Umami                                                   |
+| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames                                            |
+| CSS             | Native CSS + CSS Modules; no Tailwind/CSS-in-JS                                                                      |
+| Admin           | `/admin` on **staging only**; blocked on production                                                                  |
+| Deploy          | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments))   |
 | Tests           | **Vitest** unit/integration (search, seed lint); no browser E2E suite for MVP; **agent-browser** for local UI checks |
-| Git workflow    | **GitHub Flow** (see [§10.1](#101-git--branching))                                                                 |
-| Commits         | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits))                                           |
-| Git hooks       | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook))                                        |
-| Lint & format   | **Biome** (see [§10.4](#104-lint--format))                                                                         |
+| Git workflow    | **GitHub Flow** (see [§10.1](#101-git--branching))                                                                   |
+| Commits         | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits))                                             |
+| Git hooks       | **Lefthook** — pre-commit + pre-push (see [§10.3](#103-git-hooks-lefthook))                                          |
+| Lint & format   | **Biome** (see [§10.4](#104-lint--format))                                                                           |
 
 ### 10.1 Git & branching
 
@@ -400,17 +400,17 @@ NEXT_PUBLIC_SENTRY_DSN=
 
 ## 11. Roadmap
 
-| Phase       | Scope                                                                                                          | Status          |
-| ----------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
-| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**    |
+| Phase       | Scope                                                                                                          | Status                                                  |
+| ----------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**                                            |
 | **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **Build complete — launch gate passed; launch pending** |
-| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Planned         |
-| **3**       | Moto/scooter + domain filter                                                                                   | Planned         |
-| **4**       | Tools (`tool`)                                                                                                 | Planned         |
-| **5**       | Construction                                                                                                   | Planned         |
-| **6**       | Farm (`farmland`)                                                                                               | Planned         |
-| **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future          |
-| **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future          |
+| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Planned                                                 |
+| **3**       | Moto/scooter + domain filter                                                                                   | Planned                                                 |
+| **4**       | Tools (`tool`)                                                                                                 | Planned                                                 |
+| **5**       | Construction                                                                                                   | Planned                                                 |
+| **6**       | Farm (`farmland`)                                                                                              | Planned                                                 |
+| **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future                                                  |
+| **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future                                                  |
 
 Human-facing summary: [README.md](../README.md#product-phase).
 
@@ -513,7 +513,7 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 | Principle     | Rule                                                                                                                                                 |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Trust         | Monetization never changes part copy, search ranking, or alias mapping for payment.                                                                  |
-| Transparency  | When any revenue exists, state it plainly on `/about` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek).                      |
+| Transparency  | When any revenue exists, state it plainly on `/about` and in an addendum to [Appendix D](#appendix-d-legal-disclaimer-greek).                        |
 | Accessibility | Donate controls and ad containers meet [§9](#9-accessibility-wcag-21-aa); no auto-playing audio/video ads; respect `prefers-reduced-motion`.         |
 | Privacy       | Third-party ad or payment scripts need a cookie/consent story if they set non-essential cookies (EU/Greece). Prefer providers with minimal tracking. |
 | Greek UX      | User-facing labels in Greek (e.g. «Στήριξε το Exartima», not English-only vendor defaults).                                                          |
@@ -522,7 +522,7 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 
 | Stage                     | When                                                                                  | What to ship                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early)                                         | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/about`.                                                                 |
+| **A — Voluntary support** | Phase 8 (or late Phase 2 if costs bite early)                                         | Single low-friction link: Buy Me a Coffee, Ko-fi, GitHub Sponsors, or PayPal «δωρεά». Footer + optional line on `/about`.                                                                   |
 | **B — Display ads**       | Only after baseline traffic (e.g. sustained organic sessions — target TBD in PostHog) | Small, static-friendly placements; evaluate **Carbon** (tech audience) or **Google AdSense** (broader fill).                                                                                |
 | **C — Sponsorship**       | Optional, much later                                                                  | Fixed «υποστηρίζεται από …» on a **named** page or newsletter — never blended into part body blocks.                                                                                        |
 | **D — Affiliate / leads** | Deprioritized                                                                         | Part-price or supplier links conflict with v1 positioning ([§4](#4-goals-non-goals--success-metrics)); if ever considered, separate route, clear «διαφήμιση» labeling, no impact on search. |
@@ -573,13 +573,7 @@ See [docs/agent/payload-schema.md](agent/payload-schema.md) for collection defin
 
 ```typescript
 // Illustrative — implement in payload.config.ts
-type Domain =
-  | "car"
-  | "motorcycle"
-  | "scooter"
-  | "tool"
-  | "construction"
-  | "farmland";
+type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'farmland';
 
 // parts: slug, name_el, summary_el, body (blocks: whatIs, whatItDoes, where, whenYouHear),
 //   domains[], categories (hasMany), aliases_el (array), keywords_el, image, image_alt_el,

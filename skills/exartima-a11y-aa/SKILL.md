@@ -1,4 +1,5 @@
 ---
+
 name: exartima-a11y-aa
 description: Run WCAG 2.1 AA accessibility review on Exartima public UI. Use proactively after building or changing pages, search, STT, or before MVP launch.
 ---

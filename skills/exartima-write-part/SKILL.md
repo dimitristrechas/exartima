@@ -1,4 +1,5 @@
 ---
+
 name: exartima-write-part
 description: Write or edit Exartima car parts and categories in Payload with friend-tone Greek, aliases, and publishedAt. Use when adding parts, shop slang, or category content.
 ---

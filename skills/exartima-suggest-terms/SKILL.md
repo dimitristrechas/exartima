@@ -1,4 +1,5 @@
 ---
+
 name: exartima-suggest-terms
 description: Propose N Greek garage terms/aliases for admin approval using web research and the accepted evidence tiers (A/A2/B). Use when the user asks to suggest, propose, or find a number of terms for review, e.g. "suggest 30 terms".
 ---

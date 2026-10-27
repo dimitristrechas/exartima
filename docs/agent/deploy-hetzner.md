@@ -44,28 +44,28 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
 
 3. **Dokploy applications**
 
-   | App | Hostname | Image | Branch |
-   | --- | --- | --- | --- |
+   | App                | Hostname               | Image                                      | Branch    |
+   | ------------------ | ---------------------- | ------------------------------------------ | --------- |
    | `exartima-staging` | `staging.exartima.app` | `ghcr.io/dimitristrechas/exartima:staging` | `staging` |
-   | `exartima-prod` | `exartima.app` | `ghcr.io/dimitristrechas/exartima:prod` | `main` |
+   | `exartima-prod`    | `exartima.app`         | `ghcr.io/dimitristrechas/exartima:prod`    | `main`    |
 
    For each app, set the environment variables below. Staging leaves PostHog keys empty.
 
 4. **Environment variables per app**
 
-   | Var | Staging | Prod | Notes |
-   | --- | --- | --- | --- |
-   | `DATABASE_URI` | `postgres://exartima_staging_user:…@service:5432/exartima_staging` | `postgres://exartima_prod_user:…@service:5432/exartima_prod` | per-env user |
-   | `PAYLOAD_SECRET` | long random | long random | `openssl rand -hex 32` |
-   | `NEXT_PUBLIC_SITE_URL` | `https://staging.exartima.app` | `https://exartima.app` | canonical URL |
-   | `NEXT_PUBLIC_POSTHOG_KEY` | empty | production key | consent-gated |
-   | `NEXT_PUBLIC_POSTHOG_HOST` | empty | `https://eu.i.posthog.com` | consent-gated |
-   | `CLOUDINARY_CLOUD_NAME` | same | same | Cloudinary account |
-   | `CLOUDINARY_API_KEY` | same | same | |
-   | `CLOUDINARY_API_SECRET` | same | same | |
-   | `SENTRY_DSN` | optional | optional | server/edge errors |
-   | `NEXT_PUBLIC_SENTRY_DSN` | optional | optional | client errors |
-   | `ADMIN_DISABLED` | empty | empty | prod blocks `/admin` by hostname; set to force block |
+   | Var                        | Staging                                                            | Prod                                                         | Notes                                                |
+   | -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------- |
+   | `DATABASE_URI`             | `postgres://exartima_staging_user:…@service:5432/exartima_staging` | `postgres://exartima_prod_user:…@service:5432/exartima_prod` | per-env user                                         |
+   | `PAYLOAD_SECRET`           | long random                                                        | long random                                                  | `openssl rand -hex 32`                               |
+   | `NEXT_PUBLIC_SITE_URL`     | `https://staging.exartima.app`                                     | `https://exartima.app`                                       | canonical URL                                        |
+   | `NEXT_PUBLIC_POSTHOG_KEY`  | empty                                                              | production key                                               | consent-gated                                        |
+   | `NEXT_PUBLIC_POSTHOG_HOST` | empty                                                              | `https://eu.i.posthog.com`                                   | consent-gated                                        |
+   | `CLOUDINARY_CLOUD_NAME`    | same                                                               | same                                                         | Cloudinary account                                   |
+   | `CLOUDINARY_API_KEY`       | same                                                               | same                                                         |                                                      |
+   | `CLOUDINARY_API_SECRET`    | same                                                               | same                                                         |                                                      |
+   | `SENTRY_DSN`               | optional                                                           | optional                                                     | server/edge errors                                   |
+   | `NEXT_PUBLIC_SENTRY_DSN`   | optional                                                           | optional                                                     | client errors                                        |
+   | `ADMIN_DISABLED`           | empty                                                              | empty                                                        | prod blocks `/admin` by hostname; set to force block |
 
 5. **GitHub secrets**
    - `DOKPLOY_STAGING_WEBHOOK_URL`: copy the webhook URL from Dokploy → `exartima-staging` → Webhooks.
@@ -73,6 +73,7 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
 
 6. **Staging auto-seed hook**
    - In Dokploy → `exartima-staging` → Advanced → Post-deployment command, add:
+
      ```
      tsx scripts/seed.ts
      ```
@@ -85,6 +86,7 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
 
 8. **First staging deploy**
    - From `main`, create and push a `staging` branch:
+
      ```bash
      git checkout -b staging
      git push -u origin staging
@@ -102,6 +104,7 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
     - Trigger a test Sentry error and confirm it appears in the Sentry dashboard.
     - Confirm PostHog loads only after clicking «Αποδοχή» in the consent banner.
     - Seed production manually when promoting content:
+
       ```bash
       # via Dokploy one-off terminal / job in the prod container
       tsx scripts/seed.ts
@@ -109,10 +112,10 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
 
 ## Dokploy applications
 
-| Dokploy app | Hostname | Image tag | Branch | `/admin` |
-|-------------|----------|-----------|--------|----------|
-| `exartima-staging` | `staging.exartima.app` | `ghcr.io/<owner>/exartima:staging` | `staging` | **Enabled** — CMS drafts |
-| `exartima-prod` | `exartima.app` | `ghcr.io/<owner>/exartima:prod` | `main` | **Blocked** — public routes only |
+| Dokploy app        | Hostname               | Image tag                          | Branch    | `/admin`                         |
+| ------------------ | ---------------------- | ---------------------------------- | --------- | -------------------------------- |
+| `exartima-staging` | `staging.exartima.app` | `ghcr.io/<owner>/exartima:staging` | `staging` | **Enabled** — CMS drafts         |
+| `exartima-prod`    | `exartima.app`         | `ghcr.io/<owner>/exartima:prod`    | `main`    | **Blocked** — public routes only |
 
 `/admin` is blocked on production by `src/proxy.ts` when the host is `exartima.app` / `www.exartima.app`. You can also force the block anywhere by setting `ADMIN_DISABLED=1`.
 
@@ -143,19 +146,19 @@ Dokploy runs the pre-built image only — no `docker build` on Hetzner.
 
 ## Deploy flow (GitHub Actions → GHCR → Dokploy)
 
-| Step | Where | What |
-|------|-------|------|
-| 1 | GitHub Actions | `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest) |
-| 2 | GitHub Actions | `docker build` + push to `ghcr.io/.../exartima:<tag>` |
-| 3 | GitHub Actions | Call Dokploy deploy webhook for target app |
-| 4 | Dokploy | Pull tagged image, restart container |
-| 5 | Staging only | Post-deploy hook runs `tsx scripts/seed.ts` (auto) |
-| 6 | Prod | Seed **manual** when promoting content (see below) |
+| Step | Where          | What                                                  |
+| ---- | -------------- | ----------------------------------------------------- |
+| 1    | GitHub Actions | `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest)   |
+| 2    | GitHub Actions | `docker build` + push to `ghcr.io/.../exartima:<tag>` |
+| 3    | GitHub Actions | Call Dokploy deploy webhook for target app            |
+| 4    | Dokploy        | Pull tagged image, restart container                  |
+| 5    | Staging only   | Post-deploy hook runs `tsx scripts/seed.ts` (auto)    |
+| 6    | Prod           | Seed **manual** when promoting content (see below)    |
 
-| Branch | Dokploy app | Host | DB | Seed |
-|--------|-------------|------|-----|------|
-| `staging` | `exartima-staging` | `staging.exartima.app` | `exartima_staging` | **Auto** on deploy |
-| `main` | `exartima-prod` | `exartima.app` | `exartima_prod` | **Manual** on promote |
+| Branch    | Dokploy app        | Host                   | DB                 | Seed                  |
+| --------- | ------------------ | ---------------------- | ------------------ | --------------------- |
+| `staging` | `exartima-staging` | `staging.exartima.app` | `exartima_staging` | **Auto** on deploy    |
+| `main`    | `exartima-prod`    | `exartima.app`         | `exartima_prod`    | **Manual** on promote |
 
 PR CI (feature branches): lint + typecheck + test; optionally Docker build without push.
 
