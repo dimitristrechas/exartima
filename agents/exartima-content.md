@@ -1,4 +1,5 @@
 ---
+
 name: exartima-content
 description: Payload CMS content specialist for Exartima. Use proactively when creating or editing parts, categories, Greek copy, aliases, domains, Cloudinary images, or seeding car-parts content.
 ---

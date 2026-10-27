@@ -29,10 +29,10 @@ Config: `lefthook.yml` (committed). Install once per clone:
 lefthook install
 ```
 
-| Hook | Typical commands |
-|------|------------------|
-| pre-commit | Biome on staged files |
-| pre-push | `pnpm lint`, `pnpm typecheck`, `pnpm test` |
+| Hook       | Typical commands                           |
+| ---------- | ------------------------------------------ |
+| pre-commit | Biome on staged files                      |
+| pre-push   | `pnpm lint`, `pnpm typecheck`, `pnpm test` |
 
 Do not skip hooks unless the user explicitly requests `--no-verify`.
 

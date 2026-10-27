@@ -16,24 +16,24 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 ## Stack (fixed)
 
-| Layer              | Choice                                                                        |
-| ------------------ | ----------------------------------------------------------------------------- |
-| App                | Next.js App Router + Payload CMS 3 (embedded)                                 |
-| Runtime            | **Node 24 LTS** · TypeScript **`strict: true`**                               |
-| Rendering          | **SSR** on every request                                                      |
-| Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                |
-| Database           | **Postgres** — one service, two DBs (staging / prod)                          |
-| Hosting            | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict) |
-| Domains            | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)             |
-| Images             | **Cloudinary**                                                                |
-| Analytics          | **PostHog Cloud EU** on production only, after consent (no Umami)             |
-| Observability      | **Sentry** (errors) · **Uptime Kuma** (`/api/health`)                         |
-| Public CSS         | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS)                          |
-| Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                        |
-| Public UI language | Greek (`lang="el"`)                                                           |
-| Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS       |
+| Layer              | Choice                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| App                | Next.js App Router + Payload CMS 3 (embedded)                                                          |
+| Runtime            | **Node 24 LTS** · TypeScript **`strict: true`**                                                        |
+| Rendering          | **SSR** on every request                                                                               |
+| Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                                         |
+| Database           | **Postgres** — one service, two DBs (staging / prod)                                                   |
+| Hosting            | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)                          |
+| Domains            | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)                                      |
+| Images             | **Cloudinary**                                                                                         |
+| Analytics          | **PostHog Cloud EU** on production only, after consent (no Umami)                                      |
+| Observability      | **Sentry** (errors) · **Uptime Kuma** (`/api/health`)                                                  |
+| Public CSS         | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS)                                                   |
+| Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                                                 |
+| Public UI language | Greek (`lang="el"`)                                                                                    |
+| Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS                                |
 | Tests              | **Vitest** (search, seed lint); no Playwright E2E suite for MVP; **agent-browser** for local UI checks |
-| Admin              | `/admin` on **staging only**                                                  |
+| Admin              | `/admin` on **staging only**                                                                           |
 
 ## Repository map (update when code exists)
 
@@ -163,16 +163,16 @@ Playbooks in `docs/agent/` are harness-neutral and shared by all four.
 
 ## Workflow index
 
-| Task                  | Skill (`skills/`)          | Playbook                                            |
-| --------------------- | -------------------------- | --------------------------------------------------- |
-| MVP build sequence    | —                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
-| Git / commits / hooks | —                          | [git-workflow.md](docs/agent/git-workflow.md)       |
-| Write/edit part       | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
-| Suggest terms for approval (N) | `exartima-suggest-terms/` | [suggest-terms.md](docs/agent/suggest-terms.md) |
-| Change schema         | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
-| Review a11y           | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
-| Verify UI locally     | `exartima-ui-check/`       | [ui-check.md](docs/agent/ui-check.md)               |
-| Deploy VPS            | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
+| Task                           | Skill (`skills/`)          | Playbook                                            |
+| ------------------------------ | -------------------------- | --------------------------------------------------- |
+| MVP build sequence             | —                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
+| Git / commits / hooks          | —                          | [git-workflow.md](docs/agent/git-workflow.md)       |
+| Write/edit part                | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
+| Suggest terms for approval (N) | `exartima-suggest-terms/`  | [suggest-terms.md](docs/agent/suggest-terms.md)     |
+| Change schema                  | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
+| Review a11y                    | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
+| Verify UI locally              | `exartima-ui-check/`       | [ui-check.md](docs/agent/ui-check.md)               |
+| Deploy VPS                     | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
 
 ## Cursor-only
 

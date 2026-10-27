@@ -1,4 +1,5 @@
 ---
+
 name: exartima-frontend
 description: Next.js public frontend specialist for Exartima. Use proactively for Greek routes, homepage hero search, STT, search results, part/category pages, and native CSS Modules.
 ---

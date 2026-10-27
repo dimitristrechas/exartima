@@ -25,12 +25,12 @@ PRD: [../PRD.md](../PRD.md) §12 (evidence tiers), §5.2 (search), §6 (content 
    - Driver-culture slang that is not a part/alias (e.g. κόντρα, λέζας) is out of scope.
 4. **Score confidence** (evidence-derived, never model self-report):
 
-   | Band | Rule |
-   |------|------|
-   | high | term in ≥2 Tier A/A2 sources |
-   | medium-high | 1 Tier A/A2 + ≥2 independent Tier B usages |
-   | medium | 1 Tier A/A2, or ≥3 independent Tier B usages |
-   | low | Tier B only / single mention — flag "needs domain knowledge" |
+   | Band        | Rule                                                         |
+   | ----------- | ------------------------------------------------------------ |
+   | high        | term in ≥2 Tier A/A2 sources                                 |
+   | medium-high | 1 Tier A/A2 + ≥2 independent Tier B usages                   |
+   | medium      | 1 Tier A/A2, or ≥3 independent Tier B usages                 |
+   | low         | Tier B only / single mention — flag "needs domain knowledge" |
 
 5. **Write proposal file** `docs/content/proposals/YYYY-MM-DD-N-terms.md` with the table below, and **present it in chat** for the admin. Stop there.
 
@@ -39,9 +39,9 @@ PRD: [../PRD.md](../PRD.md) §12 (evidence tiers), §5.2 (search), §6 (content 
 ```markdown
 # Term proposals — YYYY-MM-DD (N requested)
 
-| term | proposed part / mapping | confidence | evidence (tier, source, URL) | status |
-|------|-------------------------|------------|------------------------------|--------|
-| τακάκια | brake pads (`takakia-frenon`) | high | A2 skroutz taxonomy …; A motori.gr … | pending |
+| term    | proposed part / mapping       | confidence | evidence (tier, source, URL)         | status  |
+| ------- | ----------------------------- | ---------- | ------------------------------------ | ------- |
+| τακάκια | brake pads (`takakia-frenon`) | high       | A2 skroutz taxonomy …; A motori.gr … | pending |
 ```
 
 - One evidence row per source; **every term must cite ≥1 real URL** — no uncited terms, ever.

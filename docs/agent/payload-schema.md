@@ -8,65 +8,59 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix A.
 
 ### `categories`
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `slug` | text, unique | e.g. `frena` |
-| `name_el` | text | Greek label |
-| `description_el` | textarea | Optional short |
-| `sort_order` | number | List order |
-| `domains` | select hasMany | Domain enum |
+| Field            | Type           | Notes          |
+| ---------------- | -------------- | -------------- |
+| `slug`           | text, unique   | e.g. `frena`   |
+| `name_el`        | text           | Greek label    |
+| `description_el` | textarea       | Optional short |
+| `sort_order`     | number         | List order     |
+| `domains`        | select hasMany | Domain enum    |
 
 ### `parts`
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `slug` | text, unique | URL segment |
-| `name_el` | text | Required |
-| `summary_el` | textarea, max 160 | Required; search disambiguator |
-| `body` | **blocks** (group) | All required on publish — see below |
-| `domains` | select hasMany | Default `car` |
-| `categories` | relationship hasMany | Required |
-| `aliases_el` | array of text | Required; index for search |
-| `keywords_el` | array of text | Optional |
-| `image` | upload → Cloudinary | Optional |
-| `image_alt_el` | text | Required if image |
+| Field          | Type                 | Notes                                         |
+| -------------- | -------------------- | --------------------------------------------- |
+| `slug`         | text, unique         | URL segment                                   |
+| `name_el`      | text                 | Required                                      |
+| `summary_el`   | textarea, max 160    | Required; search disambiguator                |
+| `body`         | **blocks** (group)   | All required on publish — see below           |
+| `domains`      | select hasMany       | Default `car`                                 |
+| `categories`   | relationship hasMany | Required                                      |
+| `aliases_el`   | array of text        | Required; index for search                    |
+| `keywords_el`  | array of text        | Optional                                      |
+| `image`        | upload → Cloudinary  | Optional                                      |
+| `image_alt_el` | text                 | Required if image                             |
 | `relatedParts` | relationship hasMany | **Required** when alias overlaps another part |
-| `status` | select | `draft`, `published` |
-| `publishedAt` | date | Set on publish hook |
+| `status`       | select               | `draft`, `published`                          |
+| `publishedAt`  | date                 | Set on publish hook                           |
 
 #### Part body blocks (`body`)
 
-| Block field | Public `h2` | Required on publish |
-|-------------|-------------|---------------------|
-| `whatIs` | Τι είναι | yes |
-| `whatItDoes` | Τι κάνει | yes |
-| `where` | Πού βρίσκεται | yes |
-| `whenYouHear` | Πότε το ακούς στο συνεργείο | yes |
+| Block field   | Public `h2`                 | Required on publish |
+| ------------- | --------------------------- | ------------------- |
+| `whatIs`      | Τι είναι                    | yes                 |
+| `whatItDoes`  | Τι κάνει                    | yes                 |
+| `where`       | Πού βρίσκεται               | yes                 |
+| `whenYouHear` | Πότε το ακούς στο συνεργείο | yes                 |
 
 Each block: rich text; friend tone (εσύ). Public template renders fixed heading order for a11y.
 
 ### `content_reports` (Phase 2)
 
-| Field | Type |
-|-------|------|
-| `part` | relationship |
-| `issue_types` | select hasMany: name, description, image, category_domain |
-| `message` | textarea |
-| `page_url` | text |
-| `status` | select: new, reviewed, fixed, dismissed |
-| `admin_notes` | textarea |
-| `reporter_ip_hash` | text |
+| Field              | Type                                                      |
+| ------------------ | --------------------------------------------------------- |
+| `part`             | relationship                                              |
+| `issue_types`      | select hasMany: name, description, image, category_domain |
+| `message`          | textarea                                                  |
+| `page_url`         | text                                                      |
+| `status`           | select: new, reviewed, fixed, dismissed                   |
+| `admin_notes`      | textarea                                                  |
+| `reporter_ip_hash` | text                                                      |
 
 ## Domain enum
 
 ```typescript
-type Domain =
-  | 'car'
-  | 'motorcycle'
-  | 'scooter'
-  | 'tool'
-  | 'construction'
-  | 'farmland'; // farm
+type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'farmland'; // farm
 ```
 
 ## Hooks & validation

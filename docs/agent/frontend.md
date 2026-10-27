@@ -6,16 +6,16 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 ## Routes (v1)
 
-| Route | Purpose |
-|-------|---------|
-| `/` | Hero search, popular-term chips, recent parts, categories |
-| `/search` | Search results |
-| `/categories` | Category index |
-| `/categories/[slug]` | Parts in category |
-| `/parts/[slug]` | Part detail |
-| `/about` | About |
-| `/disclaimer` | Disclaimer (footer everywhere) |
-| `/privacy` | Privacy + consent controls (footer everywhere) |
+| Route                | Purpose                                                   |
+| -------------------- | --------------------------------------------------------- |
+| `/`                  | Hero search, popular-term chips, recent parts, categories |
+| `/search`            | Search results                                            |
+| `/categories`        | Category index                                            |
+| `/categories/[slug]` | Parts in category                                         |
+| `/parts/[slug]`      | Part detail                                               |
+| `/about`             | About                                                     |
+| `/disclaimer`        | Disclaimer (footer everywhere)                            |
+| `/privacy`           | Privacy + consent controls (footer everywhere)            |
 
 **Domains:** `exartima.app` (prod) · `staging.exartima.app` (noindex).
 

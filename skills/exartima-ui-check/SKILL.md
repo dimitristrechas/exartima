@@ -1,4 +1,5 @@
 ---
+
 name: exartima-ui-check
 description: Verify Exartima public UI through the browser with agent-browser. Use proactively after every UI change and before claiming any public page works.
 ---

@@ -1,4 +1,5 @@
 ---
+
 name: exartima-infra
 description: Hetzner VPS deployment specialist for Exartima. Use proactively for Dokploy, Traefik, GHCR, Cloudflare, environment variables, PostHog consent, Sentry, and production/staging deploy — not public feature UI.
 ---

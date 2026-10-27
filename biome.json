@@ -1,12 +1,18 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!src/payload-types.ts", "!src/app/(payload)", "!src/migrations"]
+    "includes": [
+      "**",
+      "!src/payload-types.ts",
+      "!src/app/(payload)",
+      "!src/migrations",
+      "!pnpm-lock.yaml"
+    ]
   },
   "formatter": {
     "enabled": true,

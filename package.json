@@ -27,9 +27,9 @@
     "@sentry/nextjs": "^11.0.0",
     "cloudinary": "^2.10.1",
     "cross-env": "^10.0.0",
-    "dotenv": "18.0.8",
+    "dotenv": "18.0.9",
     "graphql": "^16.8.1",
-    "next": "16.4.2",
+    "next": "16.4.3",
     "payload": "3.92.0",
     "posthog-js": "^1.418.10",
     "react": "19.3.1",
@@ -37,7 +37,7 @@
     "sharp": "0.35.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.14",
+    "@biomejs/biome": "2.6.3",
     "@types/node": "^24.10.10",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
@@ -51,5 +51,5 @@
     "node": ">=24",
     "pnpm": ">=11"
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.15.0"
 }
