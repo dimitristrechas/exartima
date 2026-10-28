@@ -25,7 +25,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 1 — Local monolith (Next.js + Payload + Postgres)
 
-**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `docker-compose` for local DB, `.env.example`, Node 24 LTS, TypeScript `strict`, SSR default.
+**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `docker-compose` for local DB, `.env.example`, Node 26 LTS, TypeScript `strict`, SSR default.
 
 **Verify:**
 
@@ -77,7 +77,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 5 — Docker image + health endpoint
 
-**Build:** Multi-stage Dockerfile (`output: 'standalone'`, Node 24), `.dockerignore`, `GET /api/health` → 200 only if Postgres reachable.
+**Build:** Multi-stage Dockerfile (`output: 'standalone'`, Node 26), `.dockerignore`, `GET /api/health` → 200 only if Postgres reachable.
 
 **Verify:**
 

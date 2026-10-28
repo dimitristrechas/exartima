@@ -275,7 +275,7 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 | Area            | Decision                                                                                                             |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
 | App             | Next.js App Router + Payload 3 (embedded monolith)                                                                   |
-| Runtime         | **Node 24 LTS**; TypeScript **`strict: true`**                                                                       |
+| Runtime         | **Node 26 LTS**; TypeScript **`strict: true`**                                                                       |
 | Rendering       | **SSR** on every request (no ISR/SSG cache for MVP)                                                                  |
 | Data reads      | **Payload Local API** for pages; **Postgres SQL** for search only                                                    |
 | Search          | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search))                                        |
@@ -424,7 +424,7 @@ Human-facing summary: [README.md](../README.md#product-phase).
 - Legal text: adapt Appendix D and Appendix H; consider counsel before scale.
 - Monetization vs trust: ads or sponsors near educational copy can feel like upsell; keep editorial firewall ([§14](#14-monetization-post-mvp)).
 - **Content evidence tiers (accepted 2026-08, research-based):** term evidence for aliases/`name_el` is tiered — **A** lexicographic/academic/journalistic (motori.gr glossary, ELETO terminology papers, Glavopoulos glossary, ΤΕΕ/ΕΛΟΤ, translatum); **A2** commercial taxonomies (Skroutz category tree, TecDoc-derived EL catalogs — strongest anchor for canonical `name_el`); **B** live usage (forums: autoin.gr etc., enthusiast blogs, Car.gr/used-parts listing titles, Skroutz search autocomplete as demand signal). Corroboration across tiers > single source; listings are count-with-threshold evidence only (AI-generated titles and copy-paste artifacts exist in the wild); copyrighted text is used for scoring, never republished. **Cypriot dialect variants are excluded entirely** (all phases, not just v1) — target register is mainland ΚΝΕ.
-- **Resolved:** decoder-first north star; slang-first ~50 parts; Postgres; `exartima.app` / `staging.exartima.app`; hybrid git seed; Dokploy + Traefik on single Hetzner VPS; GHCR image deploy (no VPS build); Cloudflare Full strict; SSR; Payload Local API + Postgres SQL search; Node 24 LTS; `/admin` staging-only; auto-seed staging / manual-seed prod; Sentry + Uptime Kuma; PostHog Cloud EU + consent banner; tiered search; GitHub Flow, Conventional Commits, Lefthook, Biome, Vitest (§10.1–10.5).
+- **Resolved:** decoder-first north star; slang-first ~50 parts; Postgres; `exartima.app` / `staging.exartima.app`; hybrid git seed; Dokploy + Traefik on single Hetzner VPS; GHCR image deploy (no VPS build); Cloudflare Full strict; SSR; Payload Local API + Postgres SQL search; Node 26 LTS; `/admin` staging-only; auto-seed staging / manual-seed prod; Sentry + Uptime Kuma; PostHog Cloud EU + consent banner; tiered search; GitHub Flow, Conventional Commits, Lefthook, Biome, Vitest (§10.1–10.5).
 - **Deferred (not launch-blocking):** Greeklish search, `/ο/:alias` redirects, content flags, JSON-LD, ≥80 parts, heavy real photography beyond placeholders. **LLM-assisted term-extraction/suggestion pipeline with admin review** — tiers accepted (see above) but no pipeline, tooling, or scraping is built for now; MVP content remains hand-authored from the accepted source tiers.
 
 ---
@@ -456,7 +456,7 @@ All browser-based verification in the MVP build order runs through the **agent-b
 2. Toolchain — Biome, Lefthook, Vitest
 3. Collections — `categories`, `parts` (body blocks), publish hooks; [Appendix A](#appendix-a-payload-schema-sketch)
 4. Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions + `relatedParts`
-5. Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check)
+5. Dockerfile (`standalone`, Node 26) + `GET /api/health` (Postgres check)
 6. Public layout (`lang="el"`, skip link, footer) + `/disclaimer`, `/privacy`, `/about`
 7. Consent banner (opt-in PostHog); no analytics on staging
 8. Homepage — hero search, popular-term chips, recent parts, categories

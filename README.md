@@ -42,7 +42,7 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 
 ## Planned stack (MVP)
 
-- Next.js App Router + Payload CMS 3 · **Postgres** · **Node 24 LTS** · TypeScript strict
+- Next.js App Router + Payload CMS 3 · **Postgres** · **Node 26 LTS** · TypeScript strict
 - **SSR** · Payload Local API (pages) + Postgres SQL (search)
 - **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)
 - `exartima.app` / `staging.exartima.app` · GHCR images (`:staging` / `:prod`) · no VPS build

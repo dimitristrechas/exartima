@@ -19,7 +19,7 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 | Layer              | Choice                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
 | App                | Next.js App Router + Payload CMS 3 (embedded)                                                          |
-| Runtime            | **Node 24 LTS** · TypeScript **`strict: true`**                                                        |
+| Runtime            | **Node 26 LTS** · TypeScript **`strict: true`**                                                        |
 | Rendering          | **SSR** on every request                                                                               |
 | Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                                         |
 | Database           | **Postgres** — one service, two DBs (staging / prod)                                                   |
@@ -108,7 +108,7 @@ Do **not** invent secrets. Use `.env.example` when added.
 | **2**  | Toolchain: Biome, Lefthook, Vitest smoke test                                                                      |
 | **3**  | Collections `categories`, `parts` (body blocks), publish hooks — [payload-schema.md](docs/agent/payload-schema.md) |
 | **4**  | Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions                                                |
-| **5**  | Dockerfile (`standalone`, Node 24) + `GET /api/health` (Postgres check)                                            |
+| **5**  | Dockerfile (`standalone`, Node 26) + `GET /api/health` (Postgres check)                                            |
 | **6**  | Public layout (`lang="el"`, skip link, footer) + legal pages                                                       |
 | **7**  | Consent banner + PostHog gate (prod + opt-in only)                                                                 |
 | **8**  | Homepage: hero search, chips, recent parts, categories                                                             |
