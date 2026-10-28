@@ -136,7 +136,7 @@ Staging: omit or leave empty PostHog keys so analytics never loads.
 
 ## Docker image (built in CI, not on VPS)
 
-- **Node 24 LTS**; Next.js `output: 'standalone'`.
+- **Node 26 LTS**; Next.js `output: 'standalone'`.
 - Multi-stage Dockerfile; `.dockerignore` excludes `.env` and secrets.
 - `tsx` is installed globally in the runner stage so the staging post-deploy hook can run `scripts/seed.ts`.
 - **Public GHCR** package — no registry login on Dokploy; no secrets in build args or layers.

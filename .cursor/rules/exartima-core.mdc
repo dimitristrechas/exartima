@@ -11,7 +11,7 @@ Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before la
 
 - Next.js + Payload CMS 3 on Hetzner VPS (**Dokploy** + Traefik, **Cloudflare** Full strict)
 - Postgres · Cloudinary · PostHog Cloud EU (prod, after consent) · Sentry · Uptime Kuma
-- SSR · Payload Local API (pages) · Postgres SQL (search only) · Node 24 LTS · TypeScript strict
+- SSR · Payload Local API (pages) · Postgres SQL (search only) · Node 26 LTS · TypeScript strict
 - Native CSS on public site (no Tailwind/CSS-in-JS)
 - WCAG 2.1 **Level AA** on public UI
 - `/admin` on staging only
