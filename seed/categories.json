@@ -30,7 +30,7 @@
   {
     "slug": "anarsi",
     "name_el": "Ανάρτηση",
-    "description_el": "Ό,τι κρατάει το αυτοκίνητο στο δρόμο και απορροφά τους κραδασμούς.",
+    "description_el": "Ό,τι κρατάει το αυτοκίνητο στον δρόμο και απορροφά τους κραδασμούς.",
     "sort_order": 50,
     "domains": ["car"]
   },
@@ -89,5 +89,96 @@
     "description_el": "Άξονας τιμονιού και τα εξαρτήματα που κατευθύνουν τους τροχούς.",
     "sort_order": 130,
     "domains": ["car"]
+  },
+  {
+    "slug": "moto-kinitiras",
+    "name_el": "Κινητήρας και καύσιμο μηχανής",
+    "description_el": "Καρμπυρατέρ και ψεκασμός, εξάτμιση, ντεπόζιτο και μπαταρία: όσα βάζουν μπροστά και κρατούν ζωντανή τη μηχανή.",
+    "sort_order": 140,
+    "domains": ["motorcycle", "scooter"]
+  },
+  {
+    "slug": "moto-metadosi",
+    "name_el": "Μετάδοση μηχανής και σκούτερ",
+    "description_el": "Αλυσίδα, γρανάζια, ιμάντας και βαριατόρ, μανέτες και ντίζες: όσα περνούν την κίνηση στον τροχό.",
+    "sort_order": 150,
+    "domains": ["motorcycle", "scooter"]
+  },
+  {
+    "slug": "moto-anartisi-frena",
+    "name_el": "Ανάρτηση, φρένα και λάστιχα",
+    "description_el": "Πιρούνι, αμορτισέρ, τακάκια και λάστιχα: όσα σε κρατούν στον δρόμο.",
+    "sort_order": 160,
+    "domains": ["motorcycle", "scooter"]
+  },
+  {
+    "slug": "moto-perifereiaka",
+    "name_el": "Σώμα και αξεσουάρ μηχανής",
+    "description_el": "Σέλα, ζελατίνα, καθρέπτες και μπαγκαζιέρα: όσα ακουμπάς και φορτώνεις κάθε μέρα.",
+    "sort_order": 170,
+    "domains": ["motorcycle", "scooter"]
+  },
+  {
+    "slug": "ergaleia-cheiros",
+    "name_el": "Εργαλεία χειρός",
+    "description_el": "Κλειδιά, κατσαβίδια, πένσες και σφυριά για κάθε δουλειά πάνω στο αυτοκίνητο.",
+    "sort_order": 180,
+    "domains": ["tool"]
+  },
+  {
+    "slug": "anypsosi-trochou",
+    "name_el": "Ανύψωση και τροχός",
+    "description_el": "Γρύλοι, καβαλέτα και κλειδιά τροχού για να σηκώσεις το αυτοκίνητο με ασφάλεια.",
+    "sort_order": 190,
+    "domains": ["tool"]
+  },
+  {
+    "slug": "metrisi-revma-fos",
+    "name_el": "Μέτρηση, ρεύμα και φως",
+    "description_el": "Όργανα μέτρησης, φορτιστές και φακοί για έλεγχο, ρεύμα και δουλειά στα σκοτεινά.",
+    "sort_order": 200,
+    "domains": ["tool"]
+  },
+  {
+    "slug": "domika-ylika",
+    "name_el": "Δομικά υλικά",
+    "description_el": "Τσιμέντο, μπετόν, τούβλα, ασβέστης και σοβάς — ό,τι χτίζει και δένει.",
+    "sort_order": 210,
+    "domains": ["construction"]
+  },
+  {
+    "slug": "sidero-kaloupia",
+    "name_el": "Σίδερο και καλούπια",
+    "description_el": "Μπετόβεργες, πλέγματα, καλούπια και σκαλωσιές — ο σκελετός του έργου.",
+    "sort_order": 220,
+    "domains": ["construction"]
+  },
+  {
+    "slug": "ergaleia-oikodomis",
+    "name_el": "Εργαλεία οικοδομής",
+    "description_el": "Μυστρί, αλφάδι, φτυάρι και τα βαριά εργαλεία που ακούς στο εργοτάξιο.",
+    "sort_order": 230,
+    "domains": ["construction"]
+  },
+  {
+    "slug": "ergaleia-chorafiou",
+    "name_el": "Εργαλεία χωραφιού",
+    "description_el": "Εργαλεία χειρός για σκάψιμο, κόψιμο και μάζεμα στο χωράφι.",
+    "sort_order": 240,
+    "domains": ["farmland"]
+  },
+  {
+    "slug": "michanimata-chorafiou",
+    "name_el": "Μηχανήματα χωραφιού",
+    "description_el": "Μηχανές που σε βοηθούν στο όργωμα, το κόψιμο και τη δουλειά.",
+    "sort_order": 250,
+    "domains": ["farmland"]
+  },
+  {
+    "slug": "kalliergeia-sygkomidi",
+    "name_el": "Καλλιέργεια και συγκομιδή",
+    "description_el": "Όσα ρίχνεις, φυτεύεις και στρώνεις για να βγάλεις σοδειά.",
+    "sort_order": 260,
+    "domains": ["farmland"]
   }
 ]

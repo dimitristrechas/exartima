@@ -4,7 +4,13 @@ import Link from 'next/link';
 import { getPayload } from 'payload';
 import { SearchForm } from '@/components/search/SearchForm';
 import { HOME_CHIP_TERMS } from '@/shared/chips';
-import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
+import {
+  DOMAIN_OPTIONS,
+  type Domain,
+  getDomainLabel,
+  isDomain,
+  shouldShowDomainLabels,
+} from '@/shared/domains';
 import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 
 import styles from './Home.module.css';
@@ -24,35 +30,60 @@ async function getHomeData() {
       collection: 'parts',
       where: {
         _status: { equals: 'published' },
-        domains: { contains: 'car' },
       },
       sort: '-publishedAt',
-      limit: 12,
+      depth: 0,
+      limit: 1000,
     }),
     payload.find({
       collection: 'categories',
-      where: {
-        domains: { contains: 'car' },
-      },
       sort: 'sort_order',
       limit: 100,
     }),
   ]);
 
+  const allParts = partsResult.docs;
+  const recentParts = [...allParts]
+    .sort(
+      (a, b) =>
+        new Date(typeof b.publishedAt === 'string' ? b.publishedAt : 0).getTime() -
+        new Date(typeof a.publishedAt === 'string' ? a.publishedAt : 0).getTime(),
+    )
+    .slice(0, 12);
+
+  const carCategories = categoriesResult.docs.filter(
+    (category) => Array.isArray(category.domains) && category.domains.includes('car'),
+  );
+
+  const countsByDomain = new Map<Domain, number>();
+  for (const part of allParts) {
+    if (!Array.isArray(part.domains)) continue;
+    for (const domain of part.domains) {
+      if (isDomain(domain)) {
+        countsByDomain.set(domain, (countsByDomain.get(domain) ?? 0) + 1);
+      }
+    }
+  }
+  const domains = DOMAIN_OPTIONS.filter((option) => (countsByDomain.get(option.value) ?? 0) > 0);
+
   return {
-    recentParts: partsResult.docs,
-    categories: categoriesResult.docs,
+    recentParts,
+    categories: carCategories,
+    domains: domains.map((option) => ({
+      ...option,
+      count: countsByDomain.get(option.value) ?? 0,
+    })),
   };
 }
 
 export default async function HomePage() {
-  const { recentParts, categories } = await getHomeData();
+  const { recentParts, categories, domains } = await getHomeData();
 
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <h1 id="hero-title" className={styles.title}>
-          Μάθε τα ανταλλακτικά του αυτοκινήτου σου — και κατάλαβε τι σου λέει το συνεργείο.
+          Μάθε τα εξαρτήματα και τους όρους — από το συνεργείο ως το χωράφι.
         </h1>
         <SearchForm variant="hero" />
       </section>
@@ -72,6 +103,24 @@ export default async function HomePage() {
         </ul>
       </section>
 
+      <section className={styles.section} aria-labelledby="domains-title">
+        <h2 id="domains-title" className={styles.sectionTitle}>
+          Διάλεξε τομέα
+        </h2>
+        <ul className={styles.categoryList}>
+          {domains.map((domain) => (
+            <li key={domain.value} className={styles.categoryItem}>
+              <Link href={`/categories?domain=${domain.value}`} className={styles.categoryLink}>
+                <span className={styles.categoryName}>{domain.label}</span>
+                <span className={styles.categoryDomains}>
+                  {domain.count} {domain.count === 1 ? 'εξάρτημα' : 'εξαρτήματα'}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={styles.section} aria-labelledby="recent-title">
         <h2 id="recent-title" className={styles.sectionTitle}>
           Προσφάτως προστέθηκαν
@@ -85,6 +134,12 @@ export default async function HomePage() {
                   {typeof part.summary_el === 'string' && (
                     <span className={styles.cardSummary}>{part.summary_el}</span>
                   )}
+                  {Array.isArray(part.domains) &&
+                    shouldShowDomainLabels(part.domains.filter(isDomain)) && (
+                      <span className={styles.categoryDomains}>
+                        {part.domains.filter(isDomain).map(getDomainLabel).join(' · ')}
+                      </span>
+                    )}
                 </Link>
               </li>
             ))}

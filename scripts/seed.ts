@@ -25,6 +25,7 @@ type PartSeed = {
   aliases_el: string[];
   keywords_el?: string[];
   relatedPartSlugs: string[];
+  status?: 'draft' | 'published';
   body: Record<string, string>;
 };
 
@@ -102,6 +103,7 @@ async function seed() {
         pagination: false,
       });
 
+      const isDraft = seedPart.status === 'draft';
       const partData: Record<string, unknown> = {
         slug: seedPart.slug,
         name_el: seedPart.name_el,
@@ -113,7 +115,7 @@ async function seed() {
         aliases_el: seedPart.aliases_el,
         keywords_el: seedPart.keywords_el ?? [],
         body: buildBody(seedPart.body),
-        _status: 'published',
+        _status: isDraft ? 'draft' : 'published',
       };
 
       let doc: { id: number | string };
@@ -142,8 +144,10 @@ async function seed() {
 
       const relatedData: Record<string, unknown> = {
         relatedParts: relatedIds,
-        _status: 'published',
       };
+      if (seedPart.status !== 'draft') {
+        relatedData._status = 'published';
+      }
       await payload.update({ collection: 'parts', id, data: relatedData });
     }
 

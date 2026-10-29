@@ -21,6 +21,19 @@ function isAdminRoute(pathname: string): boolean {
   return pathname === '/admin' || pathname.startsWith('/admin/');
 }
 
+function aliasRedirectPath(pathname: string): string | undefined {
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return undefined;
+  }
+  if (decoded === '/ο' || decoded.startsWith('/ο/')) {
+    return `/api/alias-redirect${decoded.slice('/ο'.length)}`;
+  }
+  return undefined;
+}
+
 export function proxy(request: NextRequest) {
   const host = request.headers.get('host') ?? '';
   const noindex = isStagingHost(host) || isNoIndexEnvironment();
@@ -29,6 +42,13 @@ export function proxy(request: NextRequest) {
 
   if (blockAdmin) {
     return new NextResponse('Not Found', { status: 404 });
+  }
+
+  const aliasPath = aliasRedirectPath(request.nextUrl.pathname);
+  if (aliasPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = aliasPath;
+    return NextResponse.rewrite(url);
   }
 
   const requestHeaders = new Headers(request.headers);

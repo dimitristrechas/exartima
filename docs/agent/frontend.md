@@ -6,16 +6,17 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 ## Routes (v1)
 
-| Route                | Purpose                                                   |
-| -------------------- | --------------------------------------------------------- |
-| `/`                  | Hero search, popular-term chips, recent parts, categories |
-| `/search`            | Search results                                            |
-| `/categories`        | Category index                                            |
-| `/categories/[slug]` | Parts in category                                         |
-| `/parts/[slug]`      | Part detail                                               |
-| `/about`             | About                                                     |
-| `/disclaimer`        | Disclaimer (footer everywhere)                            |
-| `/privacy`           | Privacy + consent controls (footer everywhere)            |
+| Route                | Purpose                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                  | Hero search, popular-term chips, recent parts, categories                                                                                                                                                                                              |
+| `/search`            | Search results                                                                                                                                                                                                                                         |
+| `/categories`        | Category index (grouped by domain; `?domain=` filters)                                                                                                                                                                                                 |
+| `/categories/[slug]` | Parts in category                                                                                                                                                                                                                                      |
+| `/parts/[slug]`      | Part detail                                                                                                                                                                                                                                            |
+| `/about`             | About                                                                                                                                                                                                                                                  |
+| `/disclaimer`        | Disclaimer (footer everywhere)                                                                                                                                                                                                                         |
+| `/privacy`           | Privacy + consent controls (footer everywhere)                                                                                                                                                                                                         |
+| `/ο/:alias`          | Phase 2: 301 → part (unique alias) or `/search` (ambiguous). Via `proxy.ts` rewrite to `/api/alias-redirect/[alias]` — **do not** use a literal `ο/` route folder: Next does not register routes under non-ASCII directory names (verified 2026-10-28) |
 
 **Domains:** `exartima.app` (prod) · `staging.exartima.app` (noindex).
 

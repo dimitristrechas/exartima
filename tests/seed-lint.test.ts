@@ -24,6 +24,7 @@ type PartSeed = {
   aliases_el: string[];
   keywords_el?: string[];
   relatedPartSlugs: string[];
+  status?: 'draft' | 'published';
   body: Record<string, string>;
 };
 
@@ -48,6 +49,10 @@ function validateSeed(
       errors.push(`Duplicate part slug: ${part.slug}`);
     }
     seenSlugs.add(part.slug);
+
+    if (part.status !== undefined && part.status !== 'draft' && part.status !== 'published') {
+      errors.push(`${part.slug}: invalid status "${part.status}"`);
+    }
 
     if (part.summary_el.length > 160) {
       errors.push(`${part.slug}: summary_el exceeds 160 characters`);
@@ -144,9 +149,17 @@ describe('seed lint', () => {
     expect(errors.some((e) => e.includes('placeholder icon mapping'))).toBe(true);
   });
 
-  test('seed has approximately 50 parts', () => {
-    expect(parts.length).toBeGreaterThanOrEqual(45);
-    expect(parts.length).toBeLessThanOrEqual(55);
+  test('seed has all phases published: ~160 parts, ~80+ car', () => {
+    const published = parts.filter((p) => (p.status ?? 'published') === 'published');
+    expect(published.length).toBeGreaterThanOrEqual(155);
+    expect(published.length).toBeLessThanOrEqual(170);
+    const carCount = parts.filter((p) => p.domains.includes('car')).length;
+    expect(carCount).toBeGreaterThanOrEqual(80);
+    expect(carCount).toBeLessThanOrEqual(90);
+    for (const domain of ['motorcycle', 'tool', 'construction', 'farmland'] as const) {
+      const count = parts.filter((p) => p.domains.includes(domain)).length;
+      expect(count).toBeGreaterThanOrEqual(15);
+    }
   });
 
   test('every priority alias resolves to at least one seeded part', () => {

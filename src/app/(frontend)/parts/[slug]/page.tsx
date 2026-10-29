@@ -5,7 +5,9 @@ import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
 import { PartImage } from '@/components/media/PartImage';
+import { ReportForm } from '@/components/report/ReportForm';
 import type { Category, Part } from '@/payload-types';
+import { getDomainLabel, isDomain, shouldShowDomainLabels } from '@/shared/domains';
 import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 import { orderBodyBlocks } from '@/shared/partBlocks';
 import { resolveRelatedTitle } from '@/shared/relatedParts';
@@ -137,6 +139,11 @@ export default async function PartPage({ params }: PartPageProps) {
         {categoryNames.length > 0 && (
           <p className={styles.meta}>Κατηγορία: {categoryNames.join(', ')}</p>
         )}
+        {Array.isArray(part.domains) && shouldShowDomainLabels(part.domains.filter(isDomain)) && (
+          <p className={styles.meta}>
+            Τομέας: {part.domains.filter(isDomain).map(getDomainLabel).join(' · ')}
+          </p>
+        )}
       </header>
 
       <div className={styles.media}>
@@ -206,6 +213,8 @@ export default async function PartPage({ params }: PartPageProps) {
           </ul>
         </section>
       )}
+
+      <ReportForm partSlug={part.slug} />
 
       <p className={styles.disclaimer}>
         Εκπαιδευτικό περιεχόμενο — δεν αντικαθιστά επίσκεψη σε συνεργείο.{' '}

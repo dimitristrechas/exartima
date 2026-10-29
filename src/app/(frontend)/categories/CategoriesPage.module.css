@@ -68,6 +68,43 @@
   color: var(--color-text-muted);
 }
 
+.domainNav {
+  margin-bottom: var(--space-4);
+}
+
+.domainTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.domainLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.domainLink[aria-current="page"] {
+  background: var(--color-link);
+  border-color: var(--color-link);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.groupTitle {
+  font-size: var(--text-xl);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
 .empty {
   color: var(--color-text-muted);
 }

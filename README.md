@@ -10,17 +10,17 @@
 
 **North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
-| Phase       | Scope                                                                                     | Status                                  |
-| ----------- | ----------------------------------------------------------------------------------------- | --------------------------------------- |
-| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                               | **Complete**                            |
-| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **Build complete — launch gate passed** |
-| **2**       | Content flags, `/ο/` redirects, more parts (~80)                                          | Planned                                 |
-| **3**       | Moto/scooter + domain filter                                                              | Planned                                 |
-| **4**       | Tools (`tool`)                                                                            | Planned                                 |
-| **5**       | Construction                                                                              | Planned                                 |
-| **6**       | Farm (`farmland`)                                                                         | Planned                                 |
-| **7+**      | Optional: make/model, diagrams, cloud STT                                                 | Future                                  |
-| **8**       | Monetization pilot (support link first; ads later)                                        | Future                                  |
+| Phase       | Scope                                                                                     | Status                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                               | **Complete**                                                                          |
+| **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, WCAG 2.1 AA launch | **Build complete — launch gate passed**                                               |
+| **2**       | Content flags, `/ο/` redirects, more parts (~80)                                          | **Built + verified locally (uncommitted)** — 86 car parts, flags + `/ο/` live on dev  |
+| **3**       | Moto/scooter + domain filter                                                              | **Built + verified locally (uncommitted)** — content published, filter UI live on dev |
+| **4**       | Tools (`tool`)                                                                            | **Built + verified locally (uncommitted)** — content published, filter UI live on dev |
+| **5**       | Construction                                                                              | **Built + verified locally (uncommitted)** — content published, filter UI live on dev |
+| **6**       | Farm (`farmland`)                                                                         | **Built + verified locally (uncommitted)** — content published, filter UI live on dev |
+| **7+**      | Optional: make/model, diagrams, cloud STT                                                 | Future                                                                                |
+| **8**       | Monetization pilot (support link first; ads later)                                        | Future                                                                                |
 
 Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section when the project advances a phase.**
 

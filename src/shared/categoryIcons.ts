@@ -12,6 +12,19 @@ export const CATEGORY_ICON_SLUGS = [
   'esoteriko',
   'karossi',
   'timoni',
+  'moto-kinitiras',
+  'moto-metadosi',
+  'moto-anartisi-frena',
+  'moto-perifereiaka',
+  'ergaleia-cheiros',
+  'anypsosi-trochou',
+  'metrisi-revma-fos',
+  'domika-ylika',
+  'sidero-kaloupia',
+  'ergaleia-oikodomis',
+  'ergaleia-chorafiou',
+  'michanimata-chorafiou',
+  'kalliergeia-sygkomidi',
 ] as const;
 
 export type CategoryIconSlug = (typeof CATEGORY_ICON_SLUGS)[number];

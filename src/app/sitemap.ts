@@ -14,16 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       collection: 'parts',
       where: {
         _status: { equals: 'published' },
-        domains: { contains: 'car' },
       },
       sort: '-publishedAt',
-      limit: 1000,
+      limit: 2000,
     }),
     payload.find({
       collection: 'categories',
-      where: {
-        domains: { contains: 'car' },
-      },
       sort: 'sort_order',
       limit: 1000,
     }),

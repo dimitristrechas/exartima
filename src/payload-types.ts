@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     categories: Category;
     parts: Part;
+    content_reports: ContentReport;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     parts: PartsSelect<false> | PartsSelect<true>;
+    content_reports: ContentReportsSelect<false> | ContentReportsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -134,6 +136,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -299,6 +302,30 @@ export interface Part {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Ανώνυμες αναφορές «Βρήκες λάθος;» από τις σελίδες εξαρτημάτων. Triage από τον διαχειριστή.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content_reports".
+ */
+export interface ContentReport {
+  id: number;
+  part: number | Part;
+  issue_types: ('name' | 'description' | 'image' | 'category_domain')[];
+  /**
+   * Προαιρετικό σχόλιο του αναγνώστη (έως 2000 χαρακτήρες).
+   */
+  message?: string | null;
+  page_url?: string | null;
+  status: 'new' | 'reviewed' | 'fixed' | 'dismissed';
+  admin_notes?: string | null;
+  /**
+   * Μόνο για περιορισμό κατάχρησης. Δεν αποθηκεύεται η ίδια η IP.
+   */
+  reporter_ip_hash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -337,6 +364,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'parts';
         value: number | Part;
+      } | null)
+    | ({
+        relationTo: 'content_reports';
+        value: number | ContentReport;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -392,6 +423,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -485,6 +517,21 @@ export interface PartsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content_reports_select".
+ */
+export interface ContentReportsSelect<T extends boolean = true> {
+  part?: T;
+  issue_types?: T;
+  message?: T;
+  page_url?: T;
+  status?: T;
+  admin_notes?: T;
+  reporter_ip_hash?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -404,11 +404,11 @@ NEXT_PUBLIC_SENTRY_DSN=
 | ----------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**                                            |
 | **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **Build complete — launch gate passed; launch pending** |
-| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Planned                                                 |
-| **3**       | Moto/scooter + domain filter                                                                                   | Planned                                                 |
-| **4**       | Tools (`tool`)                                                                                                 | Planned                                                 |
-| **5**       | Construction                                                                                                   | Planned                                                 |
-| **6**       | Farm (`farmland`)                                                                                              | Planned                                                 |
+| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Built + verified locally (uncommitted)                  |
+| **3**       | Moto/scooter + domain filter                                                                                   | Built + verified locally (uncommitted)                  |
+| **4**       | Tools (`tool`)                                                                                                 | Built + verified locally (uncommitted)                  |
+| **5**       | Construction                                                                                                   | Built + verified locally (uncommitted)                  |
+| **6**       | Farm (`farmland`)                                                                                              | Built + verified locally (uncommitted)                  |
 | **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future                                                  |
 | **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future                                                  |
 
@@ -498,7 +498,7 @@ All rows in the Definition of done table above, plus Appendix E pass. Not requir
 
 - Part slug: lowercase Greek transliteration or descriptive, e.g. `mpouzi`, `takakia-frenon`.
 - Category slug: e.g. `frena`, `kinitiras`.
-- Routes: Greek path segments as in §7.
+- Routes: English/ASCII only (not Greek or Greeklish) per §7.
 
 ---
 

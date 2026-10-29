@@ -66,3 +66,119 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 | βεντιλατέρ κλιματισμού      | ventilater-klimatismou                                       | no   |                |
 
 _Target ~50 parts; fix slug typos to match `seed/` (ASCII transliteration)._
+| μπεκ | mpek | no |
+| τουρμπίνα | tourbina | no |
+| φλάτζα κεφαλής | flantza-kefalis | no |
+| τρόμπα βενζίνης | trompa-venzinis | no |
+| τρόμπα | trompa-venzinis | no |
+| ντεπόζιτο | depozito | no |
+| εγκέφαλος | egkefalos | no |
+| μπουζοκαλώδια | mpouzokalodia | no |
+| αισθητήρας λάμδα | aisthitiras-lamda | no |
+| βαλβίδα EGR | valvida-egr | no |
+| κολάρο | kolaro | no |
+| κρεμαγιέρα | kremagiera | no |
+| αντλία τιμονιού | antlia-timoniou | no |
+| ζάντα | zanta | no |
+| λάστιχο | lastixo | no |
+| μπαλάκι | balaki | no |
+| σινεμπλόκ | sineblok | no |
+| βάση αμορτισέρ | vasi-amortiser | no |
+| ταμπούρο | tampoura | no |
+| σιαγόνες | siagones | no |
+| σερβόφρενο | servofreno | no |
+| βολάν | volan | no |
+| παρμπρίζ | parbriz | no |
+| φτερό | ftero | no |
+| μαρσπιέ | marspie | no |
+| καπό | kapo | no |
+| κόρνα | korna | no |
+| μάκτρο | maktra | no |
+| αισθητήρας στροφάλου | aisthitiras-strofalou | no |
+| μοτέρ καλοριφέρ | moter-kalorifer | no |
+| DPF | filtro-somatidion | no |
+| φίλτρο σωματιδίων | filtro-somatidion | no |
+| αλυσίδα μηχανής | moto-alysida | no |
+| γρανάζι μηχανής | moto-granazia | no |
+| ιμάντας σκούτερ | scooter-imantas-cvt | no |
+| βαριατόρ | scooter-variator | no |
+| πιρούνι | moto-pirouni | no |
+| εξάτμιση μηχανής | moto-exatmisi-teliko | no |
+| μπαταρία μηχανής | moto-mpataria | no |
+| λάστιχο μηχανής | moto-lastixo | no |
+| τακάκια μηχανής | moto-takakia | no |
+| αμορτισέρ μηχανής | moto-amortiser | no |
+| καρμπυρατέρ μηχανής | moto-karburater | no |
+| σέλα | moto-sela | no |
+| μανέτες | moto-manetes | no |
+| ντίζα γκαζιού | moto-ntiza-gkaziou | no |
+| ντεπόζιτο μηχανής | moto-ntepozito | no |
+| ζελατίνα | moto-zelatina | no |
+| καθρέπτης μηχανής | moto-kathreftis | no |
+| μπαγκαζιέρα | moto-bagaziera | no |
+| σταντ | moto-stand | no |
+| ντίζα συμπλέκτη | moto-ntiza-symplekti | no |
+| γαλλικό | galliko-kleidi | no |
+| καστάνια | karydakia-kastania | no |
+| γερμανοπολύγωνο | germanopolygono-kleidi | no |
+| άλεν | kleidia-allen | no |
+| σταυροκατσάβιδο | katsavidi-stavros | no |
+| ίσιο κατσαβίδι | katsavidi-isio | no |
+| τσιμπίδα | pensa | no |
+| κόφτης | plagiokoftis-koftis | no |
+| ματσόλα | sfyri-matsola | no |
+| γκρινιά | goniakos-trochos | no |
+| γρύλλος | grylos | no |
+| καβαλέτο | kavaleta-tripoda | no |
+| ροπόκλειδο | dynamokleido | no |
+| πολύμετρο | polymetro | no |
+| αερόμετρο | manometro-elastikon | no |
+| μπουλονόκλειδο | mpoulonokleido-stavros | no |
+| φορτιστής | fortistis-batarias | no |
+| λάμπα συνεργείου | fanos-synergeiou | no |
+| μπετονιέρα οικοδομής | betoniera | no |
+| σκαλωσιές | skalosia | no |
+| μπετό | beton | no |
+| τσιμέντα | tsimento | no |
+| σίδερο οικοδομής | betonoverga | no |
+| πλέγμα μπετόν | domiko-plegma | no |
+| ξυλότυπος | kaloupi-xylotypos | no |
+| τσιμεντότουβλο | tsimentolithos | no |
+| τουβλάκι | touvlo | no |
+| ασβέστη | asvestis | no |
+| σουβάς | sovas | no |
+| μυστριά | mystri | no |
+| σπάτουλες | spatoula | no |
+| αλφάδια | alfadi | no |
+| φτυάρι οικοδομής | ftyari | no |
+| χειράμαξα | karotsi-oikodomis | no |
+| βαριά | variopoula | no |
+| κεραμίδια | keramidi | no |
+| σκαπάνη | tsapa | no |
+| φτυάρι χωραφιού | ftyari-chorafiou | no |
+| γκασμάς | kasmas | no |
+| δρέπανος | drepani | no |
+| ψαλίδι κλαδέματος | kladeftiri | no |
+| αλυσίδα αλυσοπρίονου | alysopriono | no |
+| θαμνοκοπτικό | chortokoptiko | no |
+| νήμα χορτοκοπτικού | mesineza | no |
+| ψεκαστικό | psekastiras | no |
+| λίπανση | lipasma | no |
+| φάρμακο φυτών | fytofarmako | no |
+| αλέτρι | arotro | no |
+| σκαπτικό | freza | no |
+| γεωργικός ελκυστήρας | trakter | no |
+| σωλήνας ποτίσματος | lasticho-potismatos | no |
+| μπεκ ποτίσματος | stalaktis | no |
+| γκράνα | tsougrana | no |
+| πιρούνα | dikrani | no |
+| ελαιόδιχτα | elaiopana | no |
+| ραβδιστικό | elaioravdistiko | no |
+| ρεζέρβα | rezerva | no |
+| φλοτέρ | floter | no |
+| παγούρι | pagouri | no |
+| πιτσιλίθρα | pitsilithra | no |
+| μπεκ νερού | pitsilithra | no |
+| καντράν | kantran | no |
+| κοντέρ | kantran | no |
+| φρέον | freon | no | φρέον: scope decision — included as consumable/service entry, decoder-first |

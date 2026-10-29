@@ -1,6 +1,6 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
-
+import { type Domain, isDomain } from '../shared/domains';
 import { ACCENT_FROM, ACCENT_TO, normalizeGreek } from '../shared/normalizeGreek';
 import { classifyTier, type SearchTier, tierRank } from './ranking';
 
@@ -14,6 +14,7 @@ export type SearchResult = {
   aliases: string[];
   keywords: string[];
   categoryNames: string[];
+  domains: Domain[];
   tier: SearchTier;
 };
 
@@ -24,6 +25,7 @@ type PartDoc = {
   summary_el: string;
   aliases_el?: string[];
   keywords_el?: string[];
+  domains?: Domain[];
   categories?: Array<number | string>;
   body?: Array<{
     blockType?: string;
@@ -96,6 +98,7 @@ export async function searchParts(query: string) {
       aliases: part.aliases_el ?? [],
       keywords: part.keywords_el ?? [],
       categoryNames: categoryIds.map((id) => categoryMap.get(id) ?? '').filter(Boolean),
+      domains: Array.isArray(part.domains) ? part.domains.filter(isDomain) : [],
       tier: classifyTier(
         {
           name_el: part.name_el,

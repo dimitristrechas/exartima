@@ -16,3 +16,9 @@ export function getDomainLabel(value: Domain): string {
 export function shouldShowDomainLabels(domains: Domain[]): boolean {
   return domains.length > 1 || !domains.includes('car');
 }
+
+const DOMAIN_VALUES = new Set<string>(DOMAIN_OPTIONS.map((option) => option.value));
+
+export function isDomain(value: unknown): value is Domain {
+  return typeof value === 'string' && DOMAIN_VALUES.has(value);
+}

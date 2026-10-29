@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SearchForm } from '@/components/search/SearchForm';
 import { searchParts } from '@/search/search';
 import { HOME_CHIP_TERMS } from '@/shared/chips';
+import { getDomainLabel, shouldShowDomainLabels } from '@/shared/domains';
 
 import styles from './SearchPage.module.css';
 
@@ -95,6 +96,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 <p className={styles.resultSummary}>{result.summary}</p>
                 {result.categoryNames.length > 0 && (
                   <p className={styles.resultMeta}>Κατηγορία: {result.categoryNames.join(', ')}</p>
+                )}
+                {shouldShowDomainLabels(result.domains) && (
+                  <p className={styles.resultMeta}>
+                    Τομέας: {result.domains.map(getDomainLabel).join(' · ')}
+                  </p>
                 )}
               </li>
             ))}

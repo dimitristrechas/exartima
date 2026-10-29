@@ -4,9 +4,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { proxy } from '@/proxy';
 
 function makeRequest(host: string, pathname: string): NextRequest {
+  const url = new URL(`http://${host}${pathname}`);
+  const nextUrl = {
+    pathname: url.pathname,
+    clone() {
+      return new URL(url.toString());
+    },
+  };
   return {
     headers: new Headers({ host }),
-    nextUrl: { pathname },
+    nextUrl,
+    url: url.toString(),
   } as unknown as NextRequest;
 }
 
@@ -51,5 +59,17 @@ describe('proxy', () => {
   it('keeps public API routes open on production', () => {
     const response = proxy(makeRequest('exartima.app', '/api/health'));
     expect(response.status).toBe(200);
+  });
+
+  it('rewrites the Greek /ο/ alias path to the internal redirect route', () => {
+    const response = proxy(
+      makeRequest('exartima.app', '/%CE%BF/%CE%BC%CF%80%CE%BF%CF%85%CE%B6%CE%AF'),
+    );
+    expect(response.headers.get('x-middleware-rewrite')).toContain('/api/alias-redirect/');
+  });
+
+  it('does not rewrite ordinary routes', () => {
+    const response = proxy(makeRequest('exartima.app', '/parts/mpouzi'));
+    expect(response.headers.get('x-middleware-rewrite')).toBeNull();
   });
 });
