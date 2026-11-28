@@ -20,7 +20,7 @@ Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before la
 
 - Greek public UI only (`lang="el"`); friend tone (εσύ)
 - **Decoder-first** — slang/alias lookup is the MVP north star
-- v1 domain: `car` only
+- Launch domains: all six (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`)
 - No `/οροι-συνεργειου` — aliases on part pages + search
 - Part canonical URL: `/parts/:slug` — routes English/ASCII, UI Greek
 - No commits unless user asks; no secrets in repo

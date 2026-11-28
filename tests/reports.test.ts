@@ -47,11 +47,32 @@ describe('validateReportInput', () => {
     expect(validateReportInput({ partSlug: 'mpouzi', issueTypes: ['price'] }).ok).toBe(false);
   });
 
+  it.each(['../etc', 'Mpouzi', 'mp ouzi', 'x'.repeat(201)])('rejects invalid slug %s', (slug) => {
+    expect(validateReportInput({ partSlug: slug, issueTypes: ['name'] }).ok).toBe(false);
+  });
+
+  it.each(['https://evil.example/x', '//evil.example', '/parts/a b', `/${'x'.repeat(500)}`])(
+    'rejects page URL %s',
+    (pageUrl) => {
+      expect(validateReportInput({ partSlug: 'mpouzi', issueTypes: ['name'], pageUrl }).ok).toBe(
+        false,
+      );
+    },
+  );
+
   it('rejects an overlong message', () => {
     expect(
       validateReportInput({ partSlug: 'mpouzi', issueTypes: ['name'], message: 'x'.repeat(2001) })
         .ok,
     ).toBe(false);
+  });
+});
+
+describe('resolveAliasRedirect malformed input', () => {
+  it('does not throw on a stray percent sign', () => {
+    expect(resolveAliasRedirect([{ slug: 'mpouzi', aliases_el: [] }], '100%')).toEqual({
+      type: 'none',
+    });
   });
 });
 

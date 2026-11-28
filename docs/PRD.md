@@ -1,7 +1,7 @@
 # Exartima — Product Requirements Document
 
 **Version:** 0.4 (Phase 1)  
-**Status:** MVP build complete, WCAG 2.1 AA launch gate passed 2026-08-26 — production launch pending
+**Status:** MVP build complete, WCAG 2.1 AA launch gate passed 2026-08-26 — production launch pending (all six domains)
 **Canonical agent entry:** [AGENTS.md](../AGENTS.md)
 
 ---
@@ -46,7 +46,7 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 - Mobile-first; Greek UI only in v1.
 - Universal/common parts (not make/model-specific in v1).
-- v1 domain: `car` only.
+- Launch domains: all six. All six domains (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`) launch together (decided 2026-11). Original v1 plan was `car` only.
 - Single author (developer); no editorial review in v1.
 - **Slang-first content:** corpus seeded from a priority alias list ([§6](#6-content-model-payload-cms)), not balanced category quotas.
 
@@ -406,11 +406,11 @@ NEXT_PUBLIC_SENTRY_DSN=
 | ----------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**                                            |
 | **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **Build complete — launch gate passed; launch pending** |
-| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Built + verified locally (uncommitted)                  |
-| **3**       | Moto/scooter + domain filter                                                                                   | Built + verified locally (uncommitted)                  |
-| **4**       | Tools (`tool`)                                                                                                 | Built + verified locally (uncommitted)                  |
-| **5**       | Construction                                                                                                   | Built + verified locally (uncommitted)                  |
-| **6**       | Farm (`farmland`)                                                                                              | Built + verified locally (uncommitted)                  |
+| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Built + verified — ships at launch                      |
+| **3**       | Moto/scooter + domain filter                                                                                   | Built + verified — ships at launch                      |
+| **4**       | Tools (`tool`)                                                                                                 | Built + verified — ships at launch                      |
+| **5**       | Construction                                                                                                   | Built + verified — ships at launch                      |
+| **6**       | Farm (`farmland`)                                                                                              | Built + verified — ships at launch                      |
 | **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future                                                  |
 | **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future                                                  |
 

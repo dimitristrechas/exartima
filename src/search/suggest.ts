@@ -1,8 +1,9 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 
-import { ACCENT_FROM, ACCENT_TO, normalizeGreek } from '../shared/normalizeGreek';
-import { classifyTier, tierRank } from './ranking';
+import { normalizeGreek } from '../shared/normalizeGreek';
+import { findMatchingSlugs } from './query';
+import { classifyTier, compareRanked, hasExactAlias } from './ranking';
 
 export type Suggestion = {
   slug: string;
@@ -24,20 +25,7 @@ export async function suggestParts(query: string, limit = 5): Promise<Suggestion
   }
 
   const payload = await getPayload({ config });
-  const likePattern = `%${normQuery}%`;
-
-  const sql = `
-    SELECT slug
-    FROM parts
-    WHERE _status = 'published'
-      AND translate(lower(search_text_el), $2, $3) LIKE $1
-  `;
-
-  const db = payload.db as unknown as {
-    pool: { query: (text: string, values: unknown[]) => Promise<{ rows: { slug: string }[] }> };
-  };
-  const dbResult = await db.pool.query(sql, [likePattern, ACCENT_FROM, ACCENT_TO]);
-  const matchedSlugs = dbResult.rows.map((row) => row.slug);
+  const matchedSlugs = await findMatchingSlugs(payload, normQuery);
 
   if (matchedSlugs.length === 0) {
     return [];
@@ -68,9 +56,10 @@ export async function suggestParts(query: string, limit = 5): Promise<Suggestion
           },
           normQuery,
         ),
+        exactAlias: hasExactAlias(part.aliases_el, normQuery),
       };
     })
-    .sort((a, b) => tierRank[a.tier] - tierRank[b.tier]);
+    .sort(compareRanked);
 
   return ranked.slice(0, limit).map(({ slug, name }) => ({ slug, name }));
 }

@@ -8,11 +8,11 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 ## Project snapshot
 
-**Exartima** is a Greek-first web reference for car parts and garage slang. Users search or browse to learn what a part is and what their mechanic meant. v1 is **cars only** (`domain: car`). Educational only — not repair advice.
+**Exartima** is a Greek-first web reference for car parts and garage slang. Users search or browse to learn what a part is and what their mechanic meant. Launches with **all six domains** (car first; moto, scooter, tool, construction, farm). Educational only — not repair advice.
 
 **MVP north star:** **decoder-first** — slang/alias lookup from the συνεργείο is primary; category browse is secondary.
 
-**Product phase:** **1 (MVP)** in progress — Phase 0 complete (PRD + `docs/agent/` + `.cursor/` toolkit). Current status: [README.md](README.md#product-phase).
+**Product phase:** MVP build complete + phases 2–6 built; production launch pending. Current status: [README.md](README.md#product-phase).
 
 ## Stack (fixed)
 
@@ -213,7 +213,7 @@ Playbooks in `docs/agent/` are harness-neutral and shared by all four.
 
 `car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland` (farm)
 
-v1 publishes **`car` only**.
+All six domains are published at launch.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -5,8 +5,8 @@ FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # Node 25+ images no longer ship Corepack, so install pnpm via npm
-# (pinned to packageManager in package.json).
-RUN npm install -g pnpm@12.15.0 && pnpm install --frozen-lockfile
+# at the exact version pinned in package.json#packageManager.
+RUN npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")" && pnpm install --frozen-lockfile
 
 # ---- builder: build Next.js standalone ----
 FROM node:26-bookworm-slim AS builder
@@ -15,7 +15,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Build the app, then drop devDependencies so the runner only ships prod packages.
-RUN npm install -g pnpm@12.15.0 && pnpm build && pnpm prune --prod
+RUN npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")" && pnpm build && pnpm prune --prod
 
 # ---- runner: production image ----
 FROM node:26-bookworm-slim AS runner

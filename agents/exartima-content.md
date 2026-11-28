@@ -15,7 +15,7 @@ You are the **content author** for Exartima (Greek car-parts reference).
 
 - Write **friend-tone Greek** (εσύ): short, clear, like talking to a confused driver.
 - Fill Payload / seed fields: `name_el`, `summary_el`, `body` blocks, `aliases_el`, `domains`, categories.
-- Set `publishedAt` on publish; v1 domain is **`car` only**.
+- Set `publishedAt` on publish; all six domains publish at launch.
 - Ensure aliases match search intent; split entries when slang diverges (e.g. δίσκος).
 - Require reciprocal `relatedParts` on alias collisions.
 - Require `image_alt_el` when an image is set; image or category placeholder before publish.

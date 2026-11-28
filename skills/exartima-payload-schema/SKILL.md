@@ -12,7 +12,7 @@ Read the full playbook: `docs/agent/payload-schema.md`
 
 `car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
-v1 content uses **`car` only**.
+Content uses all six domains at launch.
 
 ## MVP collections
 

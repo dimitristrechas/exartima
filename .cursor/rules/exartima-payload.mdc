@@ -12,7 +12,7 @@ Collections: `categories`, `parts` (MVP); `content_reports` (Phase 2).
 
 `car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
-v1 publishes **car** only.
+All six domains publish at launch.
 
 ## Required behavior
 

@@ -1,18 +1,38 @@
-import { createHash } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { getPayload } from 'payload';
 
 import config from '@/payload.config';
+import { createRateLimiter } from '@/reports/rateLimit';
 import { validateReportInput } from '@/reports/reports';
 
 export const dynamic = 'force-dynamic';
 
-function clientIpHash(request: Request): string | undefined {
-  const forwarded = request.headers.get('x-forwarded-for');
-  const ip = forwarded?.split(',')[0]?.trim() ?? 'unknown';
-  return createHash('sha256').update(ip).digest('hex');
+const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
+
+// Cloudflare sets cf-connecting-ip; x-forwarded-for is only a fallback for local/dev.
+function clientIp(request: Request): string {
+  return (
+    request.headers.get('cf-connecting-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  );
+}
+
+function hashIp(ip: string): string {
+  return createHmac('sha256', process.env.PAYLOAD_SECRET || 'exartima-reports')
+    .update(ip)
+    .digest('hex');
 }
 
 export async function POST(request: Request) {
+  const ipHash = hashIp(clientIp(request));
+  if (!limiter.allow(ipHash)) {
+    return Response.json(
+      { ok: false, error: 'Πολλές αναφορές σε λίγο χρόνο. Δοκίμασε ξανά σε λίγα λεπτά.' },
+      { status: 429, headers: { 'Retry-After': '600' } },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -55,7 +75,7 @@ export async function POST(request: Request) {
         message: validated.report.message,
         page_url: validated.report.pageUrl,
         status: 'new',
-        reporter_ip_hash: clientIpHash(request),
+        reporter_ip_hash: ipHash,
       },
     });
 
