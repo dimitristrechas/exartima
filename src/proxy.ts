@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-import { isNoIndexEnvironment, isStagingHost } from './shared/siteUrl';
+import { isNoIndexEnvironment } from './shared/siteUrl';
 
 export const config = {
   matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
@@ -17,8 +17,10 @@ function isAdminDisabled(): boolean {
   return process.env.ADMIN_DISABLED === '1' || process.env.ADMIN_DISABLED === 'true';
 }
 
+const ADMIN_PREFIXES = ['/admin', '/api/users', '/api/graphql', '/api/graphql-playground'];
+
 function isAdminRoute(pathname: string): boolean {
-  return pathname === '/admin' || pathname.startsWith('/admin/');
+  return ADMIN_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
 function aliasRedirectPath(pathname: string): string | undefined {
@@ -36,7 +38,7 @@ function aliasRedirectPath(pathname: string): string | undefined {
 
 export function proxy(request: NextRequest) {
   const host = request.headers.get('host') ?? '';
-  const noindex = isStagingHost(host) || isNoIndexEnvironment();
+  const noindex = isNoIndexEnvironment();
   const blockAdmin =
     (isProductionHost(host) || isAdminDisabled()) && isAdminRoute(request.nextUrl.pathname);
 

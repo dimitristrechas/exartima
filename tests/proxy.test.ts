@@ -39,9 +39,25 @@ describe('proxy', () => {
     expect(response.status).toBe(404);
   });
 
-  it('allows /admin on staging host', () => {
-    const response = proxy(makeRequest('staging.exartima.app', '/admin'));
+  it.each([
+    '/api/users/first-register',
+    '/api/users/login',
+    '/api/users',
+    '/api/graphql',
+    '/api/graphql-playground',
+  ])('blocks Payload auth/admin API %s on production host', (pathname) => {
+    const response = proxy(makeRequest('exartima.app', pathname));
+    expect(response.status).toBe(404);
+  });
+
+  it('allows Payload auth API on localhost', () => {
+    const response = proxy(makeRequest('localhost:3005', '/api/users/login'));
     expect(response.status).toBe(200);
+  });
+
+  it('sets noindex header when NEXT_PUBLIC_NOINDEX is true', () => {
+    vi.stubEnv('NEXT_PUBLIC_NOINDEX', 'true');
+    const response = proxy(makeRequest('exartima.app', '/'));
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
   });
 

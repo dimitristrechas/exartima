@@ -61,8 +61,8 @@ Suggested slugs: `kinitiras`, `frena`, `anarsi`, `ilektrika`, `karossi`, `exatmi
 
 1. Add/update part in `seed/` JSON (canonical).
 2. Update `docs/content/priority-aliases.md` for new slang terms (`chip: true` for homepage/search chips).
-3. Push to `staging` branch → deploy → **auto** `pnpm seed` → preview on `staging.exartima.app/admin` and public routes.
-4. Export any staging CMS tweaks back to `seed/`; commit seed + priority list.
+3. Run `pnpm seed` locally (SSH tunnel) → writes to **production**; preview on local `/admin` and public routes. Use `status: draft` to stage parts unpublished.
+4. Export any local-admin CMS tweaks back to `seed/`; commit seed + priority list.
 5. Merge to `main` → prod deploy (image only); run **`pnpm seed` manually** on prod when ready to promote.
 
 ## Seed list

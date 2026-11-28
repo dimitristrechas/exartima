@@ -75,12 +75,13 @@ type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'farm
 
 - Single `users` collection; no public signup.
 - Only developer account in v1.
-- Recommended: draft on **staging** admin; promote via git seed + deploy ([PRD §10.5](../PRD.md#105-deploy--environments)).
+- Recommended: draft in **local** admin (writes to prod DB as draft); promote via git seed ([PRD §10.5](../PRD.md#105-deploy--environments)).
 
 ## Content source (hybrid)
 
 - Canonical for MVP: `seed/` JSON + [priority-aliases.md](../content/priority-aliases.md).
-- **Staging:** `pnpm seed` runs automatically after each Dokploy deploy.
+- **Seed:** manual `pnpm seed` from local (via SSH tunnel) — writes to production.
+- **Schema:** `pnpm payload migrate:create`; prod runs pending migrations on boot. `push` is off — never rely on dev auto-sync.
 - **Production:** `pnpm seed` manually when promoting content; CMS edits export back to git before prod promote.
 
 ## Search (app layer)

@@ -18,7 +18,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 | `/privacy`           | Privacy + consent controls (footer everywhere)                                                                                                                                                                                                         |
 | `/ο/:alias`          | Phase 2: 301 → part (unique alias) or `/search` (ambiguous). Via `proxy.ts` rewrite to `/api/alias-redirect/[alias]` — **do not** use a literal `ο/` route folder: Next does not register routes under non-ASCII directory names (verified 2026-10-28) |
 
-**Domains:** `exartima.app` (prod) · `staging.exartima.app` (noindex).
+**Domain:** `exartima.app` (prod only; no staging).
 
 ## Homepage rules
 
@@ -50,7 +50,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 - Consent banner before PostHog: «Αποδοχή» / «Συνέχεια χωρίς ανάλυση».
 - Footer: Αποποίηση ευθύνης · Πολιτική απορρήτου · Σχετικά · «Ρυθμίσεις απορρήτου».
-- PostHog on **production only**, after opt-in; no script on staging.
+- PostHog on **production only**, after opt-in; no script locally.
 
 ## Speech-to-text
 
@@ -77,14 +77,14 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 ## Health
 
-- `GET /api/health` — 200 if app + Postgres OK; used by Uptime Kuma on staging and prod.
+- `GET /api/health` — 200 if app + Postgres OK; used by Uptime Kuma on prod.
 
 ## SEO (MVP)
 
 - Unique `<title>` and meta description per part (`name_el` + `summary_el`).
 - Canonical URL per part slug.
 - `sitemap.xml` for published routes; Open Graph (image or placeholder).
-- Staging: `noindex`.
+- `NEXT_PUBLIC_NOINDEX=true`: `noindex`.
 
 ## Verify in browser
 
@@ -92,5 +92,5 @@ All UI changes must be checked with the **agent-browser** CLI against `http://lo
 
 - Verify changed routes render and interact correctly.
 - Confirm mobile viewport (320px) usability.
-- Confirm no PostHog/analytics requests on local/staging.
+- Confirm no PostHog/analytics requests locally.
 - Link a11y findings to [a11y-aa.md](a11y-aa.md).

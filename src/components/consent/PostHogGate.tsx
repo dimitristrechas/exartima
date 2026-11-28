@@ -8,7 +8,7 @@ import { useConsent } from './ConsentProvider';
 /**
  * Loads PostHog ONLY when all of the following hold:
  * - the user explicitly accepted analytics (localStorage consent)
- * - NEXT_PUBLIC_POSTHOG_KEY is set (empty on dev/staging → never loads)
+ * - NEXT_PUBLIC_POSTHOG_KEY is set (empty locally → never loads)
  *
  * Explicit events only — no autocapture, no pageview, no session replay.
  */

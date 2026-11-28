@@ -20,4 +20,4 @@ PRD appendices: sample JSON (B), example page (F), starter list (G) in `docs/PRD
 - [ ] `image_alt_el` if image set; else category placeholder
 - [ ] Entry in `docs/content/priority-aliases.md` if new slang term
 - [ ] `publishedAt` on publish
-- [ ] Staging: push `staging` branch → auto-seed; prod: manual `pnpm seed` on promote
+- [ ] Manual `pnpm seed` locally (SSH tunnel) — writes to production

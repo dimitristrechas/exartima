@@ -10,6 +10,7 @@ import { ContentReports } from './collections/ContentReports';
 import { Media } from './collections/Media';
 import { Parts } from './collections/Parts';
 import { Users } from './collections/Users';
+import { migrations } from './migrations';
 import { cloudinaryAdapter } from './storage/cloudinaryAdapter';
 
 const filename = fileURLToPath(import.meta.url);
@@ -38,6 +39,9 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URI || '',
     },
+    // Local dev shares the production database — never auto-push schema.
+    push: false,
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [

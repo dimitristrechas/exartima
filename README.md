@@ -45,7 +45,7 @@ Full roadmap: [docs/PRD.md §11](docs/PRD.md#11-roadmap). **Update this section 
 - Next.js App Router + Payload CMS 3 · **Postgres** · **Node 26 LTS** · TypeScript strict
 - **SSR** · Payload Local API (pages) + Postgres SQL (search)
 - **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)
-- `exartima.app` / `staging.exartima.app` · GHCR images (`:staging` / `:prod`) · no VPS build
+- `exartima.app` only (no staging) · GHCR image `:prod` · no VPS build · local dev shares the prod DB via SSH tunnel
 - Cloudinary · **PostHog Cloud EU** (prod, after consent) · **Sentry** · **Uptime Kuma**
 - Native CSS · WCAG 2.1 AA · Greek UI · Web Speech search (el-GR)
 - Git: GitHub Flow · Conventional Commits · Lefthook · Biome · **Vitest** · **agent-browser** (local UI checks) · GitHub Actions → GHCR → Dokploy
