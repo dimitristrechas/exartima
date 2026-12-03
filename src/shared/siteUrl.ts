@@ -14,14 +14,6 @@ export function getSiteUrl(): string {
   }
 }
 
-export function isStagingHost(host: string | null | undefined): boolean {
-  if (!host) {
-    return false;
-  }
-
-  return host === 'staging.exartima.app' || host.endsWith('.staging.exartima.app');
-}
-
 export function isNoIndexEnvironment(): boolean {
   return process.env.NEXT_PUBLIC_NOINDEX === 'true' || process.env.NOINDEX === 'true';
 }

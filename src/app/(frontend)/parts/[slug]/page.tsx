@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
-import { PartImage } from '@/components/media/PartImage';
+import { hasPartImage, PartImage } from '@/components/media/PartImage';
 import { ReportForm } from '@/components/report/ReportForm';
 import type { Category, Part } from '@/payload-types';
 import { getDomainLabel, isDomain, shouldShowDomainLabels } from '@/shared/domains';
 import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
-import { orderBodyBlocks } from '@/shared/partBlocks';
+import { buildPartSections } from '@/shared/partBlocks';
 import { resolveRelatedTitle } from '@/shared/relatedParts';
 
 import styles from './PartPage.module.css';
@@ -112,7 +112,7 @@ export default async function PartPage({ params }: PartPageProps) {
       ? primaryCategory.slug
       : undefined;
 
-  const orderedBlocks = orderBodyBlocks(part.body ?? []);
+  const sections = buildPartSections(part.body ?? []);
   const populatedRelated = (part.relatedParts ?? []).filter(isPopulatedPart);
   const relatedTitle = resolveRelatedTitle(part.aliases_el, populatedRelated);
   const categoryNames = categoryNamesForPart(part, namesById);
@@ -146,25 +146,24 @@ export default async function PartPage({ params }: PartPageProps) {
         )}
       </header>
 
-      <div className={styles.media}>
-        <PartImage
-          image={part.image}
-          imageAlt={part.image_alt_el}
-          categorySlug={primaryCategorySlug}
-          imageClassName={styles.image}
-          placeholderClassName={styles.placeholder}
-        />
-      </div>
+      {hasPartImage(part.image) && (
+        <div className={styles.media}>
+          <PartImage image={part.image} imageAlt={part.image_alt_el} className={styles.image} />
+        </div>
+      )}
 
-      {orderedBlocks.length > 0 && (
+      {sections.length > 0 && (
         <div className={styles.sections}>
-          {orderedBlocks.map((block) => (
-            <section key={block.slug} aria-labelledby={`block-${block.slug}`}>
-              <h2 id={`block-${block.slug}`} className={styles.sectionTitle}>
-                {block.label}
+          {sections.map((section) => (
+            <section key={section.slug} aria-labelledby={`block-${section.slug}`}>
+              <h2 id={`block-${section.slug}`} className={styles.sectionTitle}>
+                {section.label}
               </h2>
               <div className={styles.prose}>
-                <LexicalContent data={block.content} />
+                {section.contents.map((data, index) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: fixed block order within a section
+                  <LexicalContent key={index} data={data} />
+                ))}
               </div>
             </section>
           ))}
@@ -217,7 +216,7 @@ export default async function PartPage({ params }: PartPageProps) {
       <ReportForm partSlug={part.slug} />
 
       <p className={styles.disclaimer}>
-        Εκπαιδευτικό περιεχόμενο — δεν αντικαθιστά επίσκεψη σε συνεργείο.{' '}
+        Εκπαιδευτικό περιεχόμενο, δεν αντικαθιστά επίσκεψη σε συνεργείο.{' '}
         <Link href="/disclaimer">Αποποίηση ευθύνης</Link>.
       </p>
     </div>

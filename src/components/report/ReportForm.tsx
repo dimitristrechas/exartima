@@ -86,7 +86,7 @@ export function ReportForm({ partSlug }: { partSlug: string }) {
             maxLength={2000}
             rows={3}
           />
-          <p className={styles.privacy}>Ανώνυμα — χωρίς στοιχεία επικοινωνίας.</p>
+          <p className={styles.privacy}>Ανώνυμα, χωρίς στοιχεία επικοινωνίας.</p>
           <div aria-live="polite">
             {status.kind === 'error' && <p className={styles.error}>{status.message}</p>}
           </div>

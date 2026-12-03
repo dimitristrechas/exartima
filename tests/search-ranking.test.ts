@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { classifyTier, tierRank } from '../src/search/ranking';
+import { classifyTier, compareRanked, hasExactAlias, tierRank } from '../src/search/ranking';
 
 describe('search ranking', () => {
   test('alias match beats everything', () => {
@@ -56,5 +56,23 @@ describe('search ranking', () => {
     expect(tierRank.alias).toBeLessThan(tierRank.name);
     expect(tierRank.name).toBeLessThan(tierRank.summary_keyword);
     expect(tierRank.summary_keyword).toBeLessThan(tierRank.body);
+  });
+
+  test('exact alias match ranks above partial alias match', () => {
+    const partial = { tier: 'alias' as const, exactAlias: false, name: 'Α' };
+    const exact = { tier: 'alias' as const, exactAlias: true, name: 'Ω' };
+    expect([partial, exact].sort(compareRanked)).toEqual([exact, partial]);
+  });
+
+  test('tier still beats exactness', () => {
+    const alias = { tier: 'alias' as const, exactAlias: false, name: 'Ω' };
+    const name = { tier: 'name' as const, exactAlias: true, name: 'Α' };
+    expect([name, alias].sort(compareRanked)).toEqual([alias, name]);
+  });
+
+  test('hasExactAlias is diacritic- and case-insensitive', () => {
+    expect(hasExactAlias(['Μπουζί'], 'μπουζι')).toBe(true);
+    expect(hasExactAlias(['μπουζάκι'], 'μπουζι')).toBe(false);
+    expect(hasExactAlias(null, 'μπουζι')).toBe(false);
   });
 });

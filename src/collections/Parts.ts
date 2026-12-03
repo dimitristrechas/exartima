@@ -50,7 +50,7 @@ function currentValue<T>(
   return originalDoc?.[key] as T | undefined;
 }
 
-function buildSearchText(data: Record<string, unknown>): string {
+export function buildSearchText(data: Record<string, unknown>): string {
   const fragments: string[] = [];
 
   if (typeof data.name_el === 'string') {
@@ -250,7 +250,8 @@ export const Parts: CollectionConfig = {
           throw new Error('Το πεδίο ALT εικόνας είναι υποχρεωτικό όταν ανεβάζεις εικόνα.');
         }
 
-        dataRecord.search_text_el = buildSearchText(dataRecord);
+        // Partial updates (e.g. seed's relatedParts pass) only carry changed fields.
+        dataRecord.search_text_el = buildSearchText({ ...originalRecord, ...dataRecord });
 
         if (isPublishEvent && !data.publishedAt) {
           data.publishedAt = new Date().toISOString();

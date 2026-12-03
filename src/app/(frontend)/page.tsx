@@ -83,7 +83,7 @@ export default async function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <h1 id="hero-title" className={styles.title}>
-          Μάθε τα εξαρτήματα και τους όρους — από το συνεργείο ως το χωράφι.
+          Μάθε τι σου είπε ο μάστορας.
         </h1>
         <SearchForm variant="hero" />
       </section>

@@ -8,9 +8,9 @@ import { useConsent } from './ConsentProvider';
 /**
  * Loads PostHog ONLY when all of the following hold:
  * - the user explicitly accepted analytics (localStorage consent)
- * - NEXT_PUBLIC_POSTHOG_KEY is set (empty on dev/staging → never loads)
+ * - NEXT_PUBLIC_POSTHOG_KEY is set (empty locally → never loads)
  *
- * Explicit events only — no autocapture, no pageview, no session replay.
+ * Explicit events only: no autocapture, no pageview, no session replay.
  */
 export function PostHogGate() {
   const { status } = useConsent();
@@ -55,7 +55,7 @@ export function PostHogGate() {
   }, [status]);
 
   // If the user switches to "rejected" later, stop analytics without sending
-  // a rejection event — a reject choice means no further data to PostHog.
+  // a rejection event; a reject choice means no further data to PostHog.
   useEffect(() => {
     if (status !== 'rejected' || !clientRef.current) {
       return;

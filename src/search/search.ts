@@ -1,8 +1,9 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type Domain, isDomain } from '../shared/domains';
-import { ACCENT_FROM, ACCENT_TO, normalizeGreek } from '../shared/normalizeGreek';
-import { classifyTier, type SearchTier, tierRank } from './ranking';
+import { normalizeGreek } from '../shared/normalizeGreek';
+import { findMatchingSlugs } from './query';
+import { classifyTier, compareRanked, hasExactAlias, type SearchTier } from './ranking';
 
 export type { SearchTier };
 
@@ -16,6 +17,7 @@ export type SearchResult = {
   categoryNames: string[];
   domains: Domain[];
   tier: SearchTier;
+  exactAlias: boolean;
 };
 
 type PartDoc = {
@@ -48,20 +50,7 @@ export async function searchParts(query: string) {
   }
 
   const payload = await getPayload({ config });
-  const likePattern = `%${normQuery}%`;
-
-  const sql = `
-    SELECT slug
-    FROM parts
-    WHERE _status = 'published'
-      AND translate(lower(search_text_el), $2, $3) LIKE $1
-  `;
-
-  const db = payload.db as unknown as {
-    pool: { query: (text: string, values: unknown[]) => Promise<{ rows: { slug: string }[] }> };
-  };
-  const dbResult = await db.pool.query(sql, [likePattern, ACCENT_FROM, ACCENT_TO]);
-  const matchedSlugs = dbResult.rows.map((row) => row.slug);
+  const matchedSlugs = await findMatchingSlugs(payload, normQuery);
 
   if (matchedSlugs.length === 0) {
     return { query, direct: [] as SearchResult[], related: [] as SearchResult[] };
@@ -108,13 +97,13 @@ export async function searchParts(query: string) {
         },
         normQuery,
       ),
+      exactAlias: hasExactAlias(part.aliases_el, normQuery),
     };
   });
 
+  results.sort(compareRanked);
   const direct = results.filter((r) => r.tier === 'alias');
-  const related = results
-    .filter((r) => r.tier !== 'alias')
-    .sort((a, b) => tierRank[a.tier] - tierRank[b.tier]);
+  const related = results.filter((r) => r.tier !== 'alias');
 
   return { query, direct, related };
 }

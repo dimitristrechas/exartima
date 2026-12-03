@@ -24,7 +24,7 @@ export function ConsentBanner() {
     <aside ref={bannerRef} aria-label="Ρυθμίσεις απορρήτου" className={styles.banner} tabIndex={-1}>
       <p className={styles.text}>
         Χρησιμοποιούμε προαιρετικά αναλυτικά στοιχεία (PostHog, ΕΕ) για να βελτιώνουμε το
-        περιεχόμενο — φορτώνουν μόνο αν τα αποδεχτείς.{' '}
+        περιεχόμενο. Φορτώνουν μόνο αν τα αποδεχτείς.{' '}
         <a className={styles.link} href="/privacy">
           Δες τι συλλέγουμε
         </a>

@@ -12,7 +12,7 @@ Read the full playbook: `docs/agent/payload-schema.md`
 
 `car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
-v1 content uses **`car` only**.
+Content uses all six domains at launch.
 
 ## MVP collections
 
@@ -26,5 +26,4 @@ Phase 2: `content_reports`
 
 - All body blocks required on publish
 - `relatedParts` reciprocal when aliases overlap
-- 100% image or category placeholder at publish
 - Search SQL + seed lint covered by Vitest

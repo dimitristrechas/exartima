@@ -1,6 +1,12 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
+import { tableExists } from '../shared/tableExists';
+
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  if (await tableExists(db, 'content_reports')) {
+    payload.logger.info('Schema for "content_reports" already exists; marking migration as applied.');
+    return;
+  }
   await db.execute(sql`
    CREATE TYPE "public"."enum_content_reports_issue_types" AS ENUM('name', 'description', 'image', 'category_domain');
   CREATE TYPE "public"."enum_content_reports_status" AS ENUM('new', 'reviewed', 'fixed', 'dismissed');

@@ -16,6 +16,20 @@ export const tierRank: Record<SearchTier, number> = {
   body: 3,
 };
 
+export function hasExactAlias(aliases: string[] | null | undefined, normQuery: string): boolean {
+  return (aliases ?? []).some((a) => normalizeGreek(a) === normQuery);
+}
+
+type Rankable = { tier: SearchTier; exactAlias: boolean; name: string };
+
+export function compareRanked(a: Rankable, b: Rankable): number {
+  return (
+    tierRank[a.tier] - tierRank[b.tier] ||
+    Number(b.exactAlias) - Number(a.exactAlias) ||
+    a.name.localeCompare(b.name, 'el')
+  );
+}
+
 export function classifyTier(row: ClassifiableRow, normQuery: string): SearchTier {
   const aliases = row.aliases_el ?? [];
   if (aliases.some((a) => normalizeGreek(a).includes(normQuery))) {

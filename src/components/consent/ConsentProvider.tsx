@@ -61,7 +61,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
         setBannerOpen(true);
       }
     } catch {
-      // localStorage unavailable — show the banner so the user can still choose
+      // localStorage unavailable: show the banner so the user can still choose
       setBannerOpen(true);
     }
   }, []);
@@ -70,7 +70,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, 'accepted');
     } catch {
-      // ignore — choice simply won't persist
+      // ignore: choice simply won't persist
     }
     setStatus('accepted');
     setBannerOpen(false);
@@ -82,7 +82,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, 'rejected');
     } catch {
-      // ignore — choice simply won't persist
+      // ignore: choice simply won't persist
     }
     setStatus('rejected');
     setBannerOpen(false);

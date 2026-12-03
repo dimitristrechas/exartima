@@ -83,7 +83,7 @@ export const ContentReports: CollectionConfig = {
     {
       name: 'reporter_ip_hash',
       type: 'text',
-      label: 'Hash IP αναφέροντος (sha256)',
+      label: 'Hash IP αναφέροντος (HMAC-SHA256)',
       admin: {
         readOnly: true,
         description: 'Μόνο για περιορισμό κατάχρησης. Δεν αποθηκεύεται η ίδια η IP.',

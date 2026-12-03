@@ -1,30 +1,34 @@
 import { describe, expect, test } from 'vitest';
-import { BODY_BLOCK_LABELS, BODY_BLOCK_ORDER, orderBodyBlocks } from '../src/shared/partBlocks';
+import { buildPartSections } from '../src/shared/partBlocks';
 
-describe('orderBodyBlocks', () => {
-  test('orders blocks in canonical order regardless of input order', () => {
-    const body = [
-      { blockType: 'whenYouHear', content: { root: { type: 'root' } } },
-      { blockType: 'whatIs', content: { root: { type: 'root' } } },
-      { blockType: 'whatItDoes', content: { root: { type: 'root' } } },
-      { blockType: 'where', content: { root: { type: 'root' } } },
-    ];
-    const ordered = orderBodyBlocks(body);
-    expect(ordered.map((b) => b.slug)).toEqual([...BODY_BLOCK_ORDER]);
+const content = (text: string) => ({ root: { type: 'root', text } });
+
+describe('buildPartSections', () => {
+  test('merges whatIs + whatItDoes into one section, in order, regardless of input order', () => {
+    const sections = buildPartSections([
+      { blockType: 'whenYouHear', content: content('hear') },
+      { blockType: 'whatItDoes', content: content('does') },
+      { blockType: 'whatIs', content: content('is') },
+      { blockType: 'where', content: content('where') },
+    ]);
+    expect(sections.map((s) => s.slug)).toEqual(['overview', 'where', 'whenYouHear']);
+    expect(sections[0].label).toBe('Τι είναι και τι κάνει');
+    expect(sections[0].contents).toEqual([content('is'), content('does')]);
   });
 
-  test('skips missing or empty blocks', () => {
-    const body = [
-      { blockType: 'whatIs', content: { root: { type: 'root' } } },
-      { blockType: 'whatItDoes', content: null },
-      { blockType: 'where', content: { root: { type: 'root' } } },
-    ];
-    const ordered = orderBodyBlocks(body);
-    expect(ordered.map((b) => b.slug)).toEqual(['whatIs', 'where']);
+  test('keeps the combined section when only one half exists', () => {
+    const sections = buildPartSections([
+      { blockType: 'whatIs', content: null },
+      { blockType: 'whatItDoes', content: content('does') },
+    ]);
+    expect(sections).toEqual([
+      { slug: 'overview', label: 'Τι είναι και τι κάνει', contents: [content('does')] },
+    ]);
   });
 
-  test('carries correct Greek labels', () => {
-    expect(BODY_BLOCK_LABELS.whatIs).toBe('Τι είναι');
-    expect(BODY_BLOCK_LABELS.whenYouHear).toBe('Πότε το ακούς στο συνεργείο');
+  test('skips sections with no content', () => {
+    const sections = buildPartSections([{ blockType: 'where', content: content('where') }]);
+    expect(sections.map((s) => s.slug)).toEqual(['where']);
+    expect(sections[0].label).toBe('Πού βρίσκεται');
   });
 });

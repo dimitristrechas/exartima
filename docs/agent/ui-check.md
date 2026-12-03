@@ -12,9 +12,9 @@ Do not close a UI task by reading code alone. Run agent-browser against `http://
 
 ## Prerequisites
 
-1. `docker compose up -d` — Postgres healthy
+1. Local Postgres up: `docker compose up -d`
 2. `pnpm install`
-3. `pnpm seed` — published parts/categories exist
+3. `pnpm seed --update` — published parts/categories exist
 4. `pnpm dev` — Next.js on `http://localhost:3000`
 
 ## First time in a session
@@ -34,7 +34,7 @@ For each changed route:
 2. **Snapshot** the accessibility tree — confirm landmarks (`header`, `nav`, `main`, `footer`), one `h1`, Greek copy.
 3. **Resize** to 320px viewport and confirm layout is usable (search dominant, no horizontal overflow).
 4. **Interact:** submit forms, click chips, follow links, reopen consent banner.
-5. **Network guard:** no PostHog / analytics requests on local/staging.
+5. **Network guard:** no PostHog / analytics requests locally.
 6. **Screenshot** only for reporting; do not commit images.
 
 ## Route-specific checks
@@ -83,5 +83,5 @@ Use agent-browser keyboard actions (Tab, Enter, Space) for the keyboard-only wal
 ## Scope
 
 - **Local dev:** `http://localhost:3000` (default).
-- **Staging:** `staging.exartima.app` may be checked manually, but `/admin` on staging is the only admin environment.
+- **Production:** `exartima.app` may be checked manually (read-only); local `/admin` is the only admin environment.
 - **Never** use agent-browser against `exartima.app/admin` or production admin paths.

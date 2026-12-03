@@ -68,20 +68,19 @@ type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'farm
 - **beforeChange (parts):** on `status` → `published` and no `publishedAt`, set `publishedAt = now`.
 - **validate:** `image` present ⇒ `image_alt_el` required; `summary_el` length ≤160.
 - **validate (publish):** all four `body` blocks non-empty.
-- **validate (publish):** every published part has `image` **or** category placeholder (app/plugin layer).
 - **seed lint / beforeChange:** if term in `aliases_el` overlaps another published part, require reciprocal `relatedParts`.
 
 ## Auth
 
 - Single `users` collection; no public signup.
 - Only developer account in v1.
-- Recommended: draft on **staging** admin; promote via git seed + deploy ([PRD §10.5](../PRD.md#105-deploy--environments)).
+- Author in **prod** admin (Cloudflare Access + login); use drafts for review ([PRD §10.5](../PRD.md#105-deploy--environments)).
 
 ## Content source (hybrid)
 
-- Canonical for MVP: `seed/` JSON + [priority-aliases.md](../content/priority-aliases.md).
-- **Staging:** `pnpm seed` runs automatically after each Dokploy deploy.
-- **Production:** `pnpm seed` manually when promoting content; CMS edits export back to git before prod promote.
+- **Prod DB is canonical** for content. `seed/` JSON + [priority-aliases.md](../content/priority-aliases.md) bootstrap new slugs.
+- **Seed:** each new slug in `seed/` is imported **once**, automatically on deploy (`SEED_ON_BOOT=1`, after migrations); `seed_imports` ledger means existing docs are never overwritten and deleted docs stay deleted. `pnpm seed --update` overwrites — local only.
+- **Schema:** dev auto-pushes to the local DB; run `pnpm payload migrate:create <name>` and commit — prod runs pending migrations on boot (`prodMigrations`).
 
 ## Search (app layer)
 

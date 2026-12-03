@@ -23,6 +23,29 @@ function getSpeechRecognitionConstructor(): SpeechRecognitionConstructor | undef
   return globalWindow.SpeechRecognition ?? globalWindow.webkitSpeechRecognition;
 }
 
+function MicIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+      <path
+        d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function StopIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function SearchForm({ defaultValue = '', variant = 'inline' }: SearchFormProps) {
   const router = useRouter();
   const isHero = variant === 'hero';
@@ -253,7 +276,7 @@ export function SearchForm({ defaultValue = '', variant = 'inline' }: SearchForm
                 aria-label={listening ? 'Τέλος φωνητικής αναζήτησης' : 'Φωνητική αναζήτηση'}
                 aria-pressed={listening}
               >
-                {listening ? 'Ακούω…' : 'Φωνή'}
+                {listening ? <StopIcon /> : <MicIcon />}
               </button>
             )}
           </div>
@@ -288,7 +311,7 @@ export function SearchForm({ defaultValue = '', variant = 'inline' }: SearchForm
       </form>
       {transcript && (
         <p className={styles.transcript} aria-live="polite" aria-atomic="true">
-          Άκουσα: «{transcript}» — πάτησε Αναζήτηση για να συνεχίσεις.
+          Άκουσα: «{transcript}». Πάτησε Αναζήτηση για να συνεχίσεις.
         </p>
       )}
     </search>

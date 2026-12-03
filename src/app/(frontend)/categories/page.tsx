@@ -107,7 +107,7 @@ export default async function CategoriesPage({ searchParams }: CategoriesPagePro
       </nav>
 
       <h1 className={styles.title}>
-        {domain ? `Κατηγορίες — ${getDomainLabel(domain)}` : 'Κατηγορίες'}
+        {domain ? `Κατηγορίες: ${getDomainLabel(domain)}` : 'Κατηγορίες'}
       </h1>
 
       <nav aria-label="Τομείς" className={styles.domainNav}>

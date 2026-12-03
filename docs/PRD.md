@@ -1,7 +1,7 @@
 # Exartima — Product Requirements Document
 
 **Version:** 0.4 (Phase 1)  
-**Status:** MVP build complete, WCAG 2.1 AA launch gate passed 2026-08-26 — production launch pending
+**Status:** MVP build complete, WCAG 2.1 AA launch gate passed 2026-08-26 — production launch pending (all six domains)
 **Canonical agent entry:** [AGENTS.md](../AGENTS.md)
 
 ---
@@ -46,7 +46,7 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 - Mobile-first; Greek UI only in v1.
 - Universal/common parts (not make/model-specific in v1).
-- v1 domain: `car` only.
+- Launch domains: all six. All six domains (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`) launch together (decided 2026-11). Original v1 plan was `car` only.
 - Single author (developer); no editorial review in v1.
 - **Slang-first content:** corpus seeded from a priority alias list ([§6](#6-content-model-payload-cms)), not balanced category quotas.
 
@@ -74,12 +74,12 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ### Success metrics
 
-| Metric    | Target                                                                                                                         |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Content   | **~50 parts** at launch (slang-first); priority alias list covered; **100%** with Cloudinary image **or** category placeholder |
-| Discovery | Median time-to-part <30s from home (n=5)                                                                                       |
-| Quality   | 4/5 users can explain part after one page (qualitative)                                                                        |
-| Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))                                        |
+| Metric    | Target                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------- |
+| Content   | **~50 parts** at launch (slang-first); priority alias list covered; Cloudinary image optional |
+| Discovery | Median time-to-part <30s from home (n=5)                                                      |
+| Quality   | 4/5 users can explain part after one page (qualitative)                                       |
+| Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))       |
 
 _Scale toward ~80 parts in Phase 2; even category coverage is not a launch blocker._
 
@@ -123,15 +123,14 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 ### 5.4 Catalog
 
 - Flat categories (v1 `car`): Κινητήρας, Φρένα, Ανάρτηση, Ηλεκτρικά, Καρόσσι, Εξάτμιση, Μετάδοση, Κλιματισμός, Εσωτερικό.
-- Part cards: name, teaser, thumbnail or placeholder.
+- Part cards: name, teaser, thumbnail if set.
 - Canonical URL: `/parts/:partSlug`.
 
 ### 5.5 Media
 
 - Images via **Cloudinary** (optional per part).
 - `image_alt_el` required when image set.
-- **Launch requirement:** every published part has a Cloudinary image **or** category placeholder (icon / neutral SVG). Real photos are not a launch blocker.
-- Placeholder when no image (category icon / neutral SVG).
+- Images are optional and not a launch blocker. A part without an image shows no image area: no fallback icon or placeholder.
 
 ### 5.6 Legal, privacy & trust (launch blockers)
 
@@ -153,17 +152,17 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 - Per-route Greek `<title>` and meta `description` (from `name_el` + `summary_el`).
 - Auto-generated `sitemap.xml` for published parts and categories; `robots.txt` allows crawl on production.
-- **Open Graph** tags (title, description, image — part image or placeholder).
-- **`staging.exartima.app`:** `noindex` on all routes.
+- **Open Graph** tags (title, description, image: part image or default OG image).
+- `NEXT_PUBLIC_NOINDEX=true` forces `noindex` on any non-production deploy target.
 - JSON-LD structured data: deferred post-MVP.
 
 ---
 
 ## 6. Content model (Payload CMS)
 
-**Authoring:** Payload `/admin` on **staging** (`staging.exartima.app`); single developer account. Production `/admin` blocked. Not git-only (Keystatic out).
+**Authoring:** Payload `/admin` on **production** (`exartima.app/admin`), guarded by **Cloudflare Access** + Payload login; single developer account. Local dev has its own DB and admin (sandbox). Not git-only (Keystatic out).
 
-**Source of truth (hybrid):** Git seed files under `seed/` plus `docs/content/priority-aliases.md` are **canonical for MVP**. Import into staging Postgres for preview; promote to production on deploy ([§10.5](#105-deploy--environments)). CMS edits export back to git before prod promote.
+**Source of truth:** the **production database** is canonical for content. Git seed files under `seed/` plus `docs/content/priority-aliases.md` **add new slugs**: each new slug in `seed/` is imported **once**, automatically on deploy (`SEED_ON_BOOT=1`, after migrations); `seed_imports` ledger means existing docs are never overwritten and deleted docs stay deleted ([§10.5](#105-deploy--environments)).
 
 ### Collection: `parts`
 
@@ -231,7 +230,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 **URLs are English/ASCII (not Greek or Greeklish)** — UI text and page content remain Greek (`lang="el"`). ASCII routes avoid Unicode normalization issues and improve shareability.
 
-**Domains:** Production `https://exartima.app` · Staging `https://staging.exartima.app` (noindex).
+**Domain:** Production `https://exartima.app` (no staging environment).
 
 ### User flows
 
@@ -279,16 +278,16 @@ Payload `/admin`: default UI; custom a11y out of scope v1.
 | Rendering       | **SSR** on every request (no ISR/SSG cache for MVP)                                                                  |
 | Data reads      | **Payload Local API** for pages; **Postgres SQL** for search only                                                    |
 | Search          | Diacritic-normalized, tiered ranking in **Postgres SQL** ([§5.2](#52-search))                                        |
-| DB              | **Postgres** — one Dokploy service, two DBs (`exartima_staging` / `exartima_prod`)                                   |
-| Hosting         | **Single Hetzner VPS** · **Dokploy** + Traefik · two applications                                                    |
+| DB              | **Postgres** — one Dokploy service, one DB (`exartima_prod`); local dev uses its own `docker-compose` DB             |
+| Hosting         | **Single Hetzner VPS** · **Dokploy** + Traefik · one application                                                     |
 | Edge            | **Cloudflare** proxy (Full strict TLS); cache static assets only                                                     |
-| Domains         | `exartima.app` (prod) · `staging.exartima.app` (staging, noindex)                                                    |
+| Domains         | `exartima.app` (prod only)                                                                                           |
 | Images          | Cloudinary (+ Payload plugin)                                                                                        |
 | Analytics       | **PostHog Cloud EU** on production only; explicit events; no Umami                                                   |
-| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health` on both hostnames                                            |
+| Errors / uptime | **Sentry** (free tier); **Uptime Kuma** → `/api/health`                                                              |
 | CSS             | Native CSS + CSS Modules; no Tailwind/CSS-in-JS                                                                      |
-| Admin           | `/admin` on **staging only**; blocked on production                                                                  |
-| Deploy          | **GitHub Actions** → public **GHCR** (`:staging` / `:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments))   |
+| Admin           | `/admin` on prod behind **Cloudflare Access** (+ `/api/users`, `/api/graphql`); local admin on local DB              |
+| Deploy          | **GitHub Actions** → public **GHCR** (`:prod`) → Dokploy webhook ([§10.5](#105-deploy--environments))                |
 | Tests           | **Vitest** unit/integration (search, seed lint); no browser E2E suite for MVP; **agent-browser** for local UI checks |
 | Git workflow    | **GitHub Flow** (see [§10.1](#101-git--branching))                                                                   |
 | Commits         | **Conventional Commits** — `feat: …` pattern (see [§10.2](#102-commits))                                             |
@@ -361,14 +360,16 @@ Commit-message validation (Conventional Commits) may run on `commit-msg` via Lef
 
 ### 10.5 Deploy & environments
 
-| Environment    | Branch    | Dokploy app        | Hostname               | GHCR tag   | DB                 | Seed                  | Analytics               |
-| -------------- | --------- | ------------------ | ---------------------- | ---------- | ------------------ | --------------------- | ----------------------- |
-| **Staging**    | `staging` | `exartima-staging` | `staging.exartima.app` | `:staging` | `exartima_staging` | **Auto** on deploy    | None                    |
-| **Production** | `main`    | `exartima-prod`    | `exartima.app`         | `:prod`    | `exartima_prod`    | **Manual** on promote | PostHog (after consent) |
+| Environment    | Branch | Dokploy app     | Hostname         | GHCR tag | DB                     | Seed                 | Analytics               |
+| -------------- | ------ | --------------- | ---------------- | -------- | ---------------------- | -------------------- | ----------------------- |
+| **Production** | `main` | `exartima-prod` | `exartima.app`   | `:prod`  | `exartima_prod`        | —                    | PostHog (after consent) |
+| **Local**      | any    | —               | `localhost:3005` | —        | local `docker-compose` | `pnpm seed --update` | None                    |
 
-**Platform:** single Hetzner VPS; **Dokploy** + Traefik; **Cloudflare** proxy (Full strict). One Postgres service, two databases (separate DB users). `/admin` enabled on staging only.
+No staging environment. Prod and local are **fully separate** databases. Prod content is edited in prod `/admin`; new seed slugs and migrations apply automatically when the new container boots.
 
-**Build & deploy:** GitHub Actions on GitHub runners runs lint, typecheck, Vitest, then `docker build` and push to **public GHCR** — **no build on the VPS**. Action calls Dokploy webhook; Dokploy pulls the branch-tagged image and restarts the container. Staging post-deploy hook runs `pnpm seed`; prod seed is manual when promoting content from git.
+**Platform:** single Hetzner VPS; **Dokploy** + Traefik; **Cloudflare** proxy (Full strict). One prod Postgres database (no external port). `/admin` behind Cloudflare Access. Schema changes ship as committed migrations; prod applies them on boot.
+
+**Build & deploy:** GitHub Actions on GitHub runners runs lint, typecheck, Vitest, then `docker build` and push to **public GHCR** — **no build on the VPS**. Action calls Dokploy webhook; Dokploy pulls `:prod` and restarts the container. On boot the container applies pending migrations, then imports new `seed/` slugs (`SEED_ON_BOOT=1`).
 
 PR CI: lint + typecheck + test (optionally Docker build without push).
 
@@ -378,7 +379,7 @@ PR CI: lint + typecheck + test (optionally Docker build without push).
 
 **Sentry:** client + server errors (free tier); not consent-gated; brief disclosure on `/privacy`.
 
-**Uptime Kuma:** monitor `GET /api/health` on both hostnames (includes Postgres check).
+**Uptime Kuma:** monitor `GET /api/health` on `exartima.app` (includes Postgres check).
 
 Playbook: [docs/agent/deploy-hetzner.md](agent/deploy-hetzner.md).
 
@@ -404,11 +405,11 @@ NEXT_PUBLIC_SENTRY_DSN=
 | ----------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | **0**       | PRD, AGENTS.md, docs/agent, .cursor toolkit                                                                    | **Complete**                                            |
 | **1 (MVP)** | App, ~50 slang-first car parts, search, STT, privacy/consent, PostHog, AA launch                               | **Build complete — launch gate passed; launch pending** |
-| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Built + verified locally (uncommitted)                  |
-| **3**       | Moto/scooter + domain filter                                                                                   | Built + verified locally (uncommitted)                  |
-| **4**       | Tools (`tool`)                                                                                                 | Built + verified locally (uncommitted)                  |
-| **5**       | Construction                                                                                                   | Built + verified locally (uncommitted)                  |
-| **6**       | Farm (`farmland`)                                                                                              | Built + verified locally (uncommitted)                  |
+| **2**       | Content flags, `/ο/` redirects, more parts                                                                     | Built + verified — ships at launch                      |
+| **3**       | Moto/scooter + domain filter                                                                                   | Built + verified — ships at launch                      |
+| **4**       | Tools (`tool`)                                                                                                 | Built + verified — ships at launch                      |
+| **5**       | Construction                                                                                                   | Built + verified — ships at launch                      |
+| **6**       | Farm (`farmland`)                                                                                              | Built + verified — ships at launch                      |
 | **7+**      | Optional: make/model, diagrams, cloud STT                                                                      | Future                                                  |
 | **8**       | Monetization pilot — voluntary support first; ads only if traffic justifies ([§14](#14-monetization-post-mvp)) | Future                                                  |
 
@@ -424,7 +425,7 @@ Human-facing summary: [README.md](../README.md#product-phase).
 - Legal text: adapt Appendix D and Appendix H; consider counsel before scale.
 - Monetization vs trust: ads or sponsors near educational copy can feel like upsell; keep editorial firewall ([§14](#14-monetization-post-mvp)).
 - **Content evidence tiers (accepted 2026-08, research-based):** term evidence for aliases/`name_el` is tiered — **A** lexicographic/academic/journalistic (motori.gr glossary, ELETO terminology papers, Glavopoulos glossary, ΤΕΕ/ΕΛΟΤ, translatum); **A2** commercial taxonomies (Skroutz category tree, TecDoc-derived EL catalogs — strongest anchor for canonical `name_el`); **B** live usage (forums: autoin.gr etc., enthusiast blogs, Car.gr/used-parts listing titles, Skroutz search autocomplete as demand signal). Corroboration across tiers > single source; listings are count-with-threshold evidence only (AI-generated titles and copy-paste artifacts exist in the wild); copyrighted text is used for scoring, never republished. **Cypriot dialect variants are excluded entirely** (all phases, not just v1) — target register is mainland ΚΝΕ.
-- **Resolved:** decoder-first north star; slang-first ~50 parts; Postgres; `exartima.app` / `staging.exartima.app`; hybrid git seed; Dokploy + Traefik on single Hetzner VPS; GHCR image deploy (no VPS build); Cloudflare Full strict; SSR; Payload Local API + Postgres SQL search; Node 26 LTS; `/admin` staging-only; auto-seed staging / manual-seed prod; Sentry + Uptime Kuma; PostHog Cloud EU + consent banner; tiered search; GitHub Flow, Conventional Commits, Lefthook, Biome, Vitest (§10.1–10.5).
+- **Resolved:** decoder-first north star; slang-first ~50 parts; Postgres; `exartima.app` only (staging removed 2026-11); hybrid git seed; Dokploy + Traefik on single Hetzner VPS; GHCR image deploy (no VPS build); Cloudflare Full strict; SSR; Payload Local API + Postgres SQL search; Node 26 LTS; prod `/admin` behind Cloudflare Access; prod DB canonical, separate local DB; seed new slugs on boot; Sentry + Uptime Kuma; PostHog Cloud EU + consent banner; tiered search; GitHub Flow, Conventional Commits, Lefthook, Biome, Vitest (§10.1–10.5).
 - **Deferred (not launch-blocking):** Greeklish search, `/ο/:alias` redirects, content flags, JSON-LD, ≥80 parts, heavy real photography beyond placeholders. **LLM-assisted term-extraction/suggestion pipeline with admin review** — tiers accepted (see above) but no pipeline, tooling, or scraping is built for now; MVP content remains hand-authored from the accepted source tiers.
 
 ---
@@ -458,33 +459,33 @@ All browser-based verification in the MVP build order runs through the **agent-b
 4. Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions + `relatedParts`
 5. Dockerfile (`standalone`, Node 26) + `GET /api/health` (Postgres check)
 6. Public layout (`lang="el"`, skip link, footer) + `/disclaimer`, `/privacy`, `/about`
-7. Consent banner (opt-in PostHog); no analytics on staging
+7. Consent banner (opt-in PostHog); no analytics locally
 8. Homepage — hero search, popular-term chips, recent parts, categories
 9. `/search` — diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`
 10. `/categories`, `/parts/[slug]` — blocks, aliases, related sections, disclaimer microcopy
 11. STT (`el-GR`) on home + search
-12. Cloudinary uploads + category placeholders (100% coverage)
-13. SEO — meta tags, `sitemap.xml`, Open Graph; staging `noindex`
+12. Cloudinary uploads (optional images, no fallback icon)
+13. SEO — meta tags, `sitemap.xml`, Open Graph; `noindex` env flag
 14. Scale seed to **~50** slang-first parts ([priority-aliases.md](../content/priority-aliases.md))
-15. GitHub Actions → GHCR → Dokploy; staging auto-seed; prod `/admin` blocked; `/api/health` monitored ([§10.5](#105-deploy--environments))
+15. GitHub Actions → GHCR → Dokploy; prod `/admin` behind Cloudflare Access; `/api/health` monitored ([§10.5](#105-deploy--environments))
 16. [Appendix E](#appendix-e-accessibility-launch-checklist) / [a11y-aa.md](agent/a11y-aa.md) — **block launch if fail**
 
 **PR guidance:** first mergeable PR = steps 1–2; second = steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
 
 ### Definition of done (MVP features)
 
-| Feature         | Done when                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
-| STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                      |
-| Part page       | h1; four block sections; aliases; related sections; disclaimer microcopy; image or placeholder  |
-| Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                       |
-| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                 |
-| Analytics       | PostHog prod only, after opt-in; normalized query events; no staging script                     |
-| Observability   | Sentry errors; `/api/health` monitored on staging + prod                                        |
-| SEO             | Titles, descriptions, sitemap, OG; staging noindex                                              |
-| Admin           | Single user; publish sets `publishedAt`; hybrid git seed promoted on deploy                     |
-| Content         | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete              |
+| Feature         | Done when                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live`              |
+| STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                                   |
+| Part page       | h1; three sections (whatIs+whatItDoes merged); aliases; related sections; disclaimer microcopy; image if set |
+| Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                                    |
+| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                              |
+| Analytics       | PostHog prod only, after opt-in; normalized query events; no local script                                    |
+| Observability   | Sentry errors; `/api/health` monitored on prod                                                               |
+| SEO             | Titles, descriptions, sitemap, OG; `noindex` env flag                                                        |
+| Admin           | Single user; publish sets `publishedAt`; new `seed/` slugs imported on deploy                                |
+| Content         | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete                           |
 
 ### Launch gate (`exartima.app`)
 

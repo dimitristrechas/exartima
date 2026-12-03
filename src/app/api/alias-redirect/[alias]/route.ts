@@ -12,7 +12,7 @@ type AliasRouteParams = {
 };
 
 /**
- * Phase 2 short alias URL: /ο/:alias → 301 part page.
+ * Phase 2 short alias URL: /ο/:alias → 307 part page (temporary: aliases change with content).
  * Public path is /ο/ (Greek omicron, per PRD §7); proxy.ts rewrites it here
  * because Next does not register routes under non-ASCII directory names.
  * One alias hit → the part; several → /search (disambiguation); none → 404.
@@ -41,12 +41,12 @@ export async function GET(request: Request, { params }: AliasRouteParams) {
 
     const base = new URL(request.url).origin;
     if (resolution.type === 'part') {
-      return NextResponse.redirect(new URL(`/parts/${resolution.slug}`, base), 301);
+      return NextResponse.redirect(new URL(`/parts/${resolution.slug}`, base), 307);
     }
     if (resolution.type === 'search') {
       return NextResponse.redirect(
         new URL(`/search?q=${encodeURIComponent(resolution.query)}`, base),
-        301,
+        307,
       );
     }
   } catch {

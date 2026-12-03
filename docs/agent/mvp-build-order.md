@@ -25,7 +25,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 1 — Local monolith (Next.js + Payload + Postgres)
 
-**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `docker-compose` for local DB, `.env.example`, Node 26 LTS, TypeScript `strict`, SSR default.
+**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `.env.example` + `docker-compose.yml` (local Postgres), Node 26 LTS, TypeScript `strict`, SSR default.
 
 **Verify:**
 
@@ -115,7 +115,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 - «Συνέχεια χωρίς ανάλυση» → still no PostHog
 - Reload → choice persisted
 - «Ρυθμίσεις απορρήτου» reopens banner
-- `pnpm dev` / staging with empty PostHog keys → no analytics script in HTML
+- `pnpm dev` with empty PostHog keys → no analytics script in HTML
 
 **Mini a11y:** consent banner keyboard-complete; logical tab order.
 
@@ -179,29 +179,28 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ---
 
-## Step 12 — Cloudinary + placeholders
+## Step 12 — Cloudinary images
 
-**Build:** Cloudinary plugin, category placeholder SVG/icon, rule: every published part has image **or** placeholder.
+**Build:** Cloudinary plugin. Images are optional; parts without one render no image area (no fallback icon).
 
 **Verify:**
 
-- **agent-browser pass** per [ui-check.md](ui-check.md): image renders with `image_alt_el`; placeholder shows when no image
+- **agent-browser pass** per [ui-check.md](ui-check.md): image renders with `image_alt_el`; nothing renders when no image
 - Upload image in admin → renders on part page with `image_alt_el`
-- Part without image → category placeholder (no broken `<img>`)
-- Seed lint or publish hook rejects published part with neither image nor placeholder
+- Part without image → no image area (no broken `<img>`, no icon)
 
 ---
 
-## Step 13 — SEO + staging noindex
+## Step 13 — SEO + noindex flag
 
-**Build:** Per-route `<title>` + meta description, `sitemap.xml`, Open Graph, `robots.txt`; staging hostname → `noindex` / `X-Robots-Tag`.
+**Build:** Per-route `<title>` + meta description, `sitemap.xml`, Open Graph, `robots.txt`; `NEXT_PUBLIC_NOINDEX=true` → `noindex` / `X-Robots-Tag`.
 
 **Verify:**
 
-- **agent-browser pass** per [ui-check.md](ui-check.md): OG tags present in page source; `noindex` on staging host
-- Part page OG tags present (title, description, image or placeholder)
+- **agent-browser pass** per [ui-check.md](ui-check.md): OG tags present in page source; `noindex` when flag set
+- Part page OG tags present (title, description, part image or default OG image)
 - `/sitemap.xml` lists published parts + categories
-- With `staging.exartima.app` host (or env flag): `noindex` in HTML or header
+- With `NEXT_PUBLIC_NOINDEX=true`: `noindex` in HTML or header
 
 ---
 
@@ -218,15 +217,14 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ---
 
-## Step 15 — CI/CD + staging + production
+## Step 15 — CI/CD + production
 
-**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy apps, `staging` branch auto-seed, prod `/admin` blocked, Sentry wired, Uptime Kuma on `/api/health`.
+**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy prod app, prod `/admin` + `/api/users` + `/api/graphql` behind Cloudflare Access, Sentry wired, Uptime Kuma on `/api/health`.
 
 **Verify:**
 
 - PR → CI green
-- Push `staging` → `staging.exartima.app` updates; post-deploy seed ran (parts visible)
-- `staging.exartima.app/admin` works; `exartima.app/admin` → 404 or blocked
+- Local `/admin` works; `exartima.app/admin` → Cloudflare Access challenge, then Payload login
 - Uptime Kuma green on both hosts
 - Sentry test error appears in dashboard
 - Prod: PostHog only after consent (step 7) on real domain

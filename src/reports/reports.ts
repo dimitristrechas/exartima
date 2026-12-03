@@ -12,6 +12,10 @@ export const ISSUE_TYPE_LABELS: Record<IssueType, string> = {
 };
 
 export const MAX_MESSAGE_LENGTH = 2000;
+export const MAX_SLUG_LENGTH = 200;
+export const MAX_PAGE_URL_LENGTH = 500;
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type ReportInput = {
   partSlug: unknown;
@@ -27,6 +31,15 @@ export type ValidReport = {
   pageUrl?: string;
 };
 
+function isSitePath(value: string): boolean {
+  return (
+    value.length <= MAX_PAGE_URL_LENGTH &&
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    !/[\s\\]/.test(value)
+  );
+}
+
 function isIssueType(value: unknown): value is IssueType {
   return typeof value === 'string' && (ISSUE_TYPES as readonly string[]).includes(value);
 }
@@ -37,6 +50,9 @@ export function validateReportInput(
   const partSlug = typeof input.partSlug === 'string' ? input.partSlug.trim() : '';
   if (!partSlug) {
     return { ok: false, error: 'Λείπει το εξάρτημα της αναφοράς.' };
+  }
+  if (partSlug.length > MAX_SLUG_LENGTH || !SLUG_PATTERN.test(partSlug)) {
+    return { ok: false, error: 'Μη έγκυρο εξάρτημα.' };
   }
 
   if (!Array.isArray(input.issueTypes) || input.issueTypes.length === 0) {
@@ -57,6 +73,9 @@ export function validateReportInput(
 
   const pageUrl =
     typeof input.pageUrl === 'string' && input.pageUrl.trim() ? input.pageUrl.trim() : undefined;
+  if (pageUrl && !isSitePath(pageUrl)) {
+    return { ok: false, error: 'Μη έγκυρο URL σελίδας.' };
+  }
 
   return { ok: true, report: { partSlug, issueTypes: input.issueTypes, message, pageUrl } };
 }
@@ -76,8 +95,16 @@ export type AliasResolution =
  * Diacritic- and case-insensitive, same normalization as search.
  * Multiple alias hits → search page (disambiguation), mirroring search behavior.
  */
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export function resolveAliasRedirect(parts: AliasPart[], alias: string): AliasResolution {
-  const norm = normalizeGreek(decodeURIComponent(alias));
+  const norm = normalizeGreek(safeDecode(alias));
   if (!norm) {
     return { type: 'none' };
   }
