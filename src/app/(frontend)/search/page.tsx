@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       {!hasQuery && (
         <div className={styles.empty}>
           <p className={styles.hint}>
-            Γράψε έναν όρο που άκουσες στο συνεργείο — π.χ. «μπουζί» ή «δίσκος».
+            Γράψε έναν όρο που άκουσες στο συνεργείο, π.χ. «μπουζί» ή «δίσκος».
           </p>
           <h2 className={styles.chipsTitle}>Δημοφιλή όροι συνεργείου</h2>
           {popularChips}
@@ -76,7 +76,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {hasQuery && total === 0 && (
         <div className={styles.empty}>
-          <p>Δεν το βρήκαμε — δοκίμασε άλλη λέξη.</p>
+          <p>Δεν το βρήκαμε. Δοκίμασε άλλη λέξη.</p>
           <h2 className={styles.chipsTitle}>Δημοφιλή όροι συνεργείου</h2>
           {popularChips}
         </div>
