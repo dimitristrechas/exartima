@@ -6,8 +6,8 @@ import styles from './NotFound.module.css';
 export default function NotFound() {
   return (
     <div className={styles.page}>
-      <h1>Δεν βρήκαμε αυτή τη σελίδα.</h1>
-      <p>Μήπως ήθελες να ψάξεις κάτι;</p>
+      <h1 className={styles.title}>Δεν βρήκαμε αυτή τη σελίδα.</h1>
+      <p className={styles.lead}>Μήπως ήθελες να ψάξεις κάτι;</p>
       <SearchForm variant="inline" />
       <p className={styles.homeLink}>
         <Link href="/">Επιστροφή στην αρχική</Link>

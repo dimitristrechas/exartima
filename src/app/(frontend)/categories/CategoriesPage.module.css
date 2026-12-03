@@ -25,7 +25,7 @@
 .title {
   font-size: clamp(1.75rem, 5vw, 2.25rem);
   line-height: 1.25;
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--gap-block);
 }
 
 .list {
@@ -33,7 +33,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--gap-list);
 }
 
 .item {
@@ -46,7 +46,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3);
+  padding: var(--pad-card);
   text-decoration: none;
   color: var(--color-text);
   min-height: var(--touch-target);
@@ -69,13 +69,13 @@
 }
 
 .domainNav {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--gap-block);
 }
 
 .domainTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-inline);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -85,7 +85,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding: var(--space-1) var(--space-3);
+  padding: var(--pad-control);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -94,15 +94,15 @@
 }
 
 .domainLink[aria-current="page"] {
-  background: var(--color-link);
-  border-color: var(--color-link);
-  color: #ffffff;
+  background: var(--color-button-bg);
+  border-color: var(--color-button-bg);
+  color: var(--color-button-text);
   font-weight: 600;
 }
 
 .groupTitle {
   font-size: var(--text-xl);
-  margin: var(--space-4) 0 var(--space-2);
+  margin: var(--gap-section) 0 var(--gap-heading);
 }
 
 .empty {
