@@ -6,8 +6,9 @@ import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
 import { hasPartImage, PartImage } from '@/components/media/PartImage';
 import { ReportForm } from '@/components/report/ReportForm';
+import { ShareButton } from '@/components/share/ShareButton';
 import type { Category, Part } from '@/payload-types';
-import { getDomainLabel, isDomain, shouldShowDomainLabels } from '@/shared/domains';
+import { getDomainLabel, isDomain } from '@/shared/domains';
 import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 import { buildPartSections } from '@/shared/partBlocks';
 import { resolveRelatedTitle } from '@/shared/relatedParts';
@@ -112,10 +113,13 @@ export default async function PartPage({ params }: PartPageProps) {
       ? primaryCategory.slug
       : undefined;
 
-  const sections = buildPartSections(part.body ?? []);
+  const sections = buildPartSections(part.body ?? []).sort(
+    (a, b) => Number(b.slug === 'whenYouHear') - Number(a.slug === 'whenYouHear'),
+  );
   const populatedRelated = (part.relatedParts ?? []).filter(isPopulatedPart);
   const relatedTitle = resolveRelatedTitle(part.aliases_el, populatedRelated);
   const categoryNames = categoryNamesForPart(part, namesById);
+  const partDomains = Array.isArray(part.domains) ? part.domains.filter(isDomain) : [];
 
   return (
     <div className={styles.page}>
@@ -134,15 +138,37 @@ export default async function PartPage({ params }: PartPageProps) {
       </nav>
 
       <header className={styles.header}>
-        <h1 className={styles.title}>{part.name_el}</h1>
-        <p className={styles.summary}>{part.summary_el}</p>
-        {categoryNames.length > 0 && (
-          <p className={styles.meta}>Κατηγορία: {categoryNames.join(', ')}</p>
-        )}
-        {Array.isArray(part.domains) && shouldShowDomainLabels(part.domains.filter(isDomain)) && (
-          <p className={styles.meta}>
-            Τομέας: {part.domains.filter(isDomain).map(getDomainLabel).join(' · ')}
-          </p>
+        <div className={styles.headerBody}>
+          <h1 className={styles.title}>{part.name_el}</h1>
+          <p className={styles.summary}>{part.summary_el}</p>
+          {categoryNames.length > 0 && (
+            <p className={styles.meta}>Κατηγορία: {categoryNames.join(', ')}</p>
+          )}
+          {partDomains.length > 0 && (
+            <p className={styles.meta}>
+              {partDomains.length === 1 ? 'Τομέας' : 'Τομείς'}:{' '}
+              {partDomains.map(getDomainLabel).join(' · ')}
+            </p>
+          )}
+        </div>
+        {part.aliases_el.length > 0 && (
+          <div className={styles.aliases}>
+            <h2 id="aliases-title" className={styles.aliasesTitle}>
+              Έτσι το λένε στο συνεργείο
+            </h2>
+            <ul className={styles.aliasList} aria-labelledby="aliases-title">
+              {part.aliases_el.map((alias) => (
+                <li key={alias}>
+                  <Link
+                    href={`/search?q=${encodeURIComponent(alias)}`}
+                    className={styles.aliasLink}
+                  >
+                    «{alias}»
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </header>
 
@@ -154,42 +180,29 @@ export default async function PartPage({ params }: PartPageProps) {
 
       {sections.length > 0 && (
         <div className={styles.sections}>
-          {sections.map((section) => (
-            <section key={section.slug} aria-labelledby={`block-${section.slug}`}>
-              <h2 id={`block-${section.slug}`} className={styles.sectionTitle}>
-                {section.label}
-              </h2>
+          {sections.map((section, index) => (
+            <details key={section.slug} className={styles.section} open={index === 0}>
+              <summary className={styles.summaryToggle}>
+                <h2 id={`block-${section.slug}`} className={styles.sectionTitle}>
+                  {section.label}
+                </h2>
+              </summary>
               <div className={styles.prose}>
-                {section.contents.map((data, index) => (
+                {section.contents.map((data, contentIndex) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: fixed block order within a section
-                  <LexicalContent key={index} data={data} />
+                  <LexicalContent key={contentIndex} data={data} />
                 ))}
               </div>
-            </section>
+            </details>
           ))}
         </div>
       )}
 
-      {part.aliases_el.length > 0 && (
-        <section className={styles.aliases} aria-labelledby="aliases-title">
-          <h2 id="aliases-title" className={styles.sectionTitle}>
-            Έτσι το λένε στο συνεργείο
-          </h2>
-          <ul className={styles.aliasList}>
-            {part.aliases_el.map((alias) => (
-              <li key={alias}>
-                <Link href={`/search?q=${encodeURIComponent(alias)}`} className={styles.aliasLink}>
-                  {alias}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <ShareButton title={part.name_el} text={part.summary_el} />
 
       {populatedRelated.length > 0 && (
         <section className={styles.related} aria-labelledby="related-title">
-          <h2 id="related-title" className={styles.sectionTitle}>
+          <h2 id="related-title" className={styles.relatedTitle}>
             {relatedTitle}
           </h2>
           <ul className={styles.relatedList}>

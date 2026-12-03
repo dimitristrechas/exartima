@@ -40,7 +40,7 @@
   font-size: var(--text-md);
   min-height: 44px;
   min-width: 44px;
-  padding: var(--space-1) var(--space-3);
+  padding: var(--pad-button);
   border-radius: var(--radius);
   cursor: pointer;
   border: 1px solid transparent;
@@ -48,7 +48,7 @@
 
 .accept {
   background: var(--color-footer-link);
-  color: #10233a;
+  color: var(--color-text);
   font-weight: 600;
 }
 

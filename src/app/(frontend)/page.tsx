@@ -83,20 +83,24 @@ export default async function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <h1 id="hero-title" className={styles.title}>
-          Μάθε τι σου είπε ο μάστορας.
+          Τι σου είπε ο μάστορας;
         </h1>
+        <p className={styles.lead}>Γράψ’ το ή πες το όπως το άκουσες. Σου εξηγούμε απλά.</p>
         <SearchForm variant="hero" />
       </section>
 
       <section className={styles.section} aria-labelledby="chips-title">
         <h2 id="chips-title" className={styles.sectionTitle}>
-          Δημοφιλή όροι συνεργείου
+          Ακούγονται συχνά
         </h2>
         <ul className={styles.chips}>
           {HOME_CHIP_TERMS.map((term) => (
             <li key={term}>
               <Link className={styles.chip} href={`/search?q=${encodeURIComponent(term)}`}>
-                {term}
+                «{term}»
+                <span aria-hidden="true" className={styles.chipArrow}>
+                  →
+                </span>
               </Link>
             </li>
           ))}

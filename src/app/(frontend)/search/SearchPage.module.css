@@ -1,34 +1,32 @@
 .page {
-  padding: var(--space-4) var(--space-3);
   max-width: var(--container-max);
-  margin: 0 auto;
 }
 
 .title {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--gap-block);
   font-size: var(--text-xl);
 }
 
 .count {
-  margin: var(--space-3) 0;
+  margin: var(--gap-block) 0 0;
   color: var(--color-text-muted);
 }
 
 .hint {
-  margin: var(--space-3) 0;
+  margin: 0;
   color: var(--color-text-muted);
 }
 
 .empty {
-  margin: var(--space-4) 0;
+  margin: var(--gap-block) 0 0;
 }
 
 .group {
-  margin: var(--space-4) 0;
+  margin: var(--gap-section) 0 0;
 }
 
 .groupTitle {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--gap-heading);
   font-size: var(--text-lg);
 }
 
@@ -39,7 +37,7 @@
 }
 
 .result {
-  padding: var(--space-3) 0;
+  padding: var(--pad-card) 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -65,14 +63,14 @@
 }
 
 .chipsTitle {
-  margin: var(--space-4) 0 var(--space-2);
+  margin: var(--gap-block) 0 var(--gap-heading);
   font-size: var(--text-md);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--gap-inline);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -82,15 +80,20 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding: var(--space-1) var(--space-3);
+  padding: var(--pad-control);
   font-size: var(--text-md);
+  font-weight: 600;
   color: var(--color-text);
   text-decoration: none;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px;
+}
+
+.chip:visited {
+  color: var(--color-text);
 }
 
 .chip:hover {
-  background: var(--color-border);
+  border-color: var(--color-text);
 }

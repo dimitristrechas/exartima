@@ -259,7 +259,9 @@ export function SearchForm({ defaultValue = '', variant = 'inline' }: SearchForm
                 setActiveIndex(-1);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Ψάξε εξάρτημα ή όρο που άκουσες στο συνεργείο…"
+              placeholder={
+                isHero ? 'π.χ. μπουζί ή τακάκια' : 'Ψάξε εξάρτημα ή όρο που άκουσες στο συνεργείο…'
+              }
               className={styles.input}
               autoComplete="off"
               role="combobox"

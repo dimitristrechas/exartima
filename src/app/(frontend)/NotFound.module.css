@@ -1,9 +1,17 @@
 .page {
-  padding: var(--space-4) var(--space-3);
   max-width: var(--container-max);
-  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.25;
+  margin: 0 0 var(--space-2);
+}
+
+.lead {
+  margin: 0 0 var(--gap-block);
 }
 
 .homeLink {
-  margin-top: var(--space-4);
+  margin: var(--gap-block) 0 0;
 }
