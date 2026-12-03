@@ -22,7 +22,7 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 | Runtime            | **Node 26 LTS** · TypeScript **`strict: true`**                                                        |
 | Rendering          | **SSR** on every request                                                                               |
 | Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                                         |
-| Database           | **Postgres** — one DB shared by prod and local dev (SSH tunnel); no staging                            |
+| Database           | **Postgres** — prod DB on VPS; separate local DB (`docker-compose`); no staging                        |
 | Hosting            | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)                          |
 | Domains            | `exartima.app` (prod only)                                                                             |
 | Images             | **Cloudinary**                                                                                         |
@@ -33,7 +33,7 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 | Public UI language | Greek (`lang="el"`)                                                                                    |
 | Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS                                |
 | Tests              | **Vitest** (search, seed lint); no Playwright E2E suite for MVP; **agent-browser** for local UI checks |
-| Admin              | `/admin` **local only** (blocked on prod)                                                              |
+| Admin              | `/admin` on **prod** (Cloudflare Access + Payload login) and **local** (own DB)                        |
 
 ## Repository map (update when code exists)
 
@@ -72,7 +72,7 @@ Full spec: [docs/PRD.md §10.1–10.5](docs/PRD.md#10-infrastructure-tooling--st
 | Rule              | Detail                                                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------- |
 | Branching         | **GitHub Flow** — `main` is deployable; feature branches → PR → merge                              |
-| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; **manual** local `pnpm seed` (writes prod)       |
+| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; migrations + new seed slugs apply on boot        |
 | Branch names      | Descriptive, e.g. `feat/homepage-search`, `fix/search-aria-live`                                   |
 | Commits           | **Conventional Commits** — `feat: …`, `fix: …`, `docs: …`, `chore: …` (imperative, lowercase type) |
 | Hooks             | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck + test)              |
@@ -117,7 +117,7 @@ Do **not** invent secrets. Use `.env.example` when added.
 | **12** | Cloudinary + category placeholders (100% coverage)                                                                 |
 | **13** | SEO: meta, sitemap, Open Graph; `noindex` env flag                                                                 |
 | **14** | Scale seed to **~50** slang-first parts                                                                            |
-| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; prod `/admin` blocked                                                      |
+| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; prod `/admin` behind Cloudflare Access                                     |
 | **16** | [a11y-aa.md](docs/agent/a11y-aa.md) launch gate — block launch if fail                                             |
 
 **First PR:** steps 1–2 only. **Second PR:** steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
@@ -133,10 +133,10 @@ Full DoD and launch gate: PRD §13.
 - Friend-tone Greek (εσύ); see PRD §8.
 - WCAG **2.1 AA** on public site — not AAA, not deferred.
 - **PostHog only after consent**; no analytics locally.
-- **No staging.** Local dev uses the **production database** (SSH tunnel) — admin edits, `pnpm seed`, migrations all hit prod.
-- Single Payload admin, **local only**; `/admin`, `/api/users`, `/api/graphql` blocked on prod; no public registration.
-- Schema changes via migrations (`pnpm payload migrate:create`); Payload `push` is off.
-- Hybrid content: git seed canonical; export CMS edits to `seed/` before re-seeding.
+- **No staging.** Two separate environments: **prod** (VPS DB) and **local** (`docker-compose` DB). Never point local at prod.
+- Prod content is edited in **prod `/admin`** (behind Cloudflare Access); no public registration.
+- **Prod DB is canonical for content.** `seed/` only adds new slugs: each new slug in `seed/` is imported **once**, automatically on deploy (`SEED_ON_BOOT=1`, after migrations); `seed_imports` ledger means existing docs are never overwritten and deleted docs stay deleted. `pnpm seed --update` (overwrite) is for local only.
+- Schema changes via committed migrations (`pnpm payload migrate:create`); prod applies them on boot. No manual prod DB commands.
 - No commits unless the user asks.
 - Do not commit `.env` or secrets.
 

@@ -12,7 +12,7 @@ Read the full playbook: `docs/agent/ui-check.md`
 
 ## Quick checklist
 
-- [ ] SSH tunnel to shared prod Postgres open
+- [ ] Local Postgres up (`docker compose up -d`) and seeded
 - [ ] `pnpm dev` is running
 - [ ] `agent-browser skills get core` loaded once in the session
 - [ ] Snapshot each changed route's accessibility tree
@@ -24,4 +24,4 @@ Read the full playbook: `docs/agent/ui-check.md`
 ## Limits
 
 - STT/voice cannot be automated — verify UI presence/keyboard only.
-- Production `/admin` is blocked; never target it.
+- Never target production `/admin` (live content).

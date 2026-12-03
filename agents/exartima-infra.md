@@ -17,8 +17,8 @@ Read `docs/agent/deploy-hetzner.md` and PRD §10, §10.5.
 - **GHCR** image pipeline: GitHub Actions builds on CI runners; Dokploy pulls `:prod` — no VPS build.
 - One **Postgres** service, two databases; separate DB users per environment.
 - Document env vars (no secrets in git).
-- **Seed:** manual, run locally against the shared prod DB (SSH tunnel).
-- Block `/admin`, `/api/users`, `/api/graphql` on production; CMS in local `/admin` only.
+- **Seed + migrations:** automatic on container boot (`SEED_ON_BOOT=1`); new slugs only, never overwrites. No manual prod DB commands.
+- Guard prod `/admin`, `/api/users`, `/api/graphql` with **Cloudflare Access**; local dev has its own DB + admin.
 - `/api/health` for Uptime Kuma; **Sentry** for errors; PostHog Cloud EU on prod only, after consent.
 - Volume snapshot backups; firewall notes.
 

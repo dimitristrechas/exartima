@@ -14,8 +14,8 @@ Read the full playbook: `docs/agent/deploy-hetzner.md`
 - **Cloudflare** proxy (Full strict); cache static only
 - **GHCR** public image `:prod` from `main`; **no build on VPS**
 - GitHub Actions: lint, typecheck, test, docker build, push, Dokploy webhook
-- **Seed:** **manual**, run locally via SSH tunnel
-- `/admin` **local only** — blocked on prod (with `/api/users`, `/api/graphql`)
-- One Postgres DB shared by prod + local dev; volume snapshots for backup
+- **Migrations + seed:** automatic on container boot; seed imports new slugs once (`seed_imports` ledger)
+- Prod `/admin`, `/api/users`, `/api/graphql` behind **Cloudflare Access**
+- Prod DB on VPS (canonical content) + separate local DB; volume snapshots for backup
 - PostHog prod only, after consent; **Sentry** + **Uptime Kuma** `/api/health`
 - Never commit secrets

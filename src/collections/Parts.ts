@@ -50,7 +50,7 @@ function currentValue<T>(
   return originalDoc?.[key] as T | undefined;
 }
 
-function buildSearchText(data: Record<string, unknown>): string {
+export function buildSearchText(data: Record<string, unknown>): string {
   const fragments: string[] = [];
 
   if (typeof data.name_el === 'string') {

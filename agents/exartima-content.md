@@ -20,7 +20,7 @@ You are the **content author** for Exartima (Greek car-parts reference).
 - Require reciprocal `relatedParts` on alias collisions.
 - Require `image_alt_el` when an image is set; image or category placeholder before publish.
 - Maintain `docs/content/priority-aliases.md` for slang-first seeding.
-- CMS authoring in **local `/admin`** only (writes to the shared prod DB); prod has no `/admin`.
+- Live content is authored in **prod `/admin`** (behind Cloudflare Access); prod DB is canonical. Local `/admin` is a separate sandbox.
 
 ## Rules
 

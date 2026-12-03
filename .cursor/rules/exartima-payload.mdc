@@ -19,7 +19,7 @@ All six domains publish at launch.
 - `publishedAt` set when part first published
 - `image_alt_el` required when image present
 - `summary_el` max 160 characters
-- Single admin user; no public registration; `/admin` local only (prod DB via tunnel); `push` off, use migrations
+- Single admin user; no public registration; prod `/admin` behind Cloudflare Access; local has its own DB; commit migrations (`prodMigrations` on boot)
 - Cloudinary for uploads
 
 Schema details: [docs/agent/payload-schema.md](../../docs/agent/payload-schema.md)

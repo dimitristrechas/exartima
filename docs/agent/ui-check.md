@@ -12,9 +12,9 @@ Do not close a UI task by reading code alone. Run agent-browser against `http://
 
 ## Prerequisites
 
-1. SSH tunnel to the prod Postgres open (see [deploy-hetzner.md](deploy-hetzner.md#postgres-shared-by-prod-and-local))
+1. Local Postgres up: `docker compose up -d`
 2. `pnpm install`
-3. `pnpm seed` — published parts/categories exist
+3. `pnpm seed --update` — published parts/categories exist
 4. `pnpm dev` — Next.js on `http://localhost:3000`
 
 ## First time in a session

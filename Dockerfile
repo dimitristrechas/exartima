@@ -22,6 +22,7 @@ FROM node:26-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
+    SEED_ON_BOOT=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 

@@ -25,11 +25,11 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 1 — Local monolith (Next.js + Payload + Postgres)
 
-**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `.env.example` (DB via SSH tunnel to the shared prod Postgres), Node 26 LTS, TypeScript `strict`, SSR default.
+**Build:** Next.js App Router, Payload 3 embedded, Postgres adapter, `.env.example` + `docker-compose.yml` (local Postgres), Node 26 LTS, TypeScript `strict`, SSR default.
 
 **Verify:**
 
-- SSH tunnel open → Postgres reachable
+- `docker compose up -d` → Postgres healthy
 - `pnpm install && pnpm dev` → app on `http://localhost:3000`
 - `http://localhost:3000/admin` → Payload login (create first user)
 - No secrets committed; `.env.example` lists `DATABASE_URI`, `PAYLOAD_SECRET`
@@ -220,12 +220,12 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 15 — CI/CD + production
 
-**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy prod app, prod `/admin` + `/api/users` + `/api/graphql` blocked, Sentry wired, Uptime Kuma on `/api/health`.
+**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy prod app, prod `/admin` + `/api/users` + `/api/graphql` behind Cloudflare Access, Sentry wired, Uptime Kuma on `/api/health`.
 
 **Verify:**
 
 - PR → CI green
-- Local `/admin` works; `exartima.app/admin` → 404
+- Local `/admin` works; `exartima.app/admin` → Cloudflare Access challenge, then Payload login
 - Uptime Kuma green on both hosts
 - Sentry test error appears in dashboard
 - Prod: PostHog only after consent (step 7) on real domain

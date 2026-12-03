@@ -29,47 +29,30 @@ describe('proxy', () => {
     expect(response.headers.get('X-Robots-Tag')).toBeNull();
   });
 
-  it('blocks /admin on production host', () => {
-    const response = proxy(makeRequest('exartima.app', '/admin'));
-    expect(response.status).toBe(404);
-  });
-
-  it('blocks nested /admin routes on production host', () => {
-    const response = proxy(makeRequest('exartima.app', '/admin/collections/parts'));
-    expect(response.status).toBe(404);
-  });
+  it.each(['/admin', '/admin/collections/parts', '/api/users/login', '/api/graphql'])(
+    'allows admin route %s on production (guarded by Cloudflare Access)',
+    (pathname) => {
+      const response = proxy(makeRequest('exartima.app', pathname));
+      expect(response.status).toBe(200);
+    },
+  );
 
   it.each([
+    '/admin',
     '/api/users/first-register',
-    '/api/users/login',
     '/api/users',
     '/api/graphql',
     '/api/graphql-playground',
-  ])('blocks Payload auth/admin API %s on production host', (pathname) => {
+  ])('blocks %s when ADMIN_DISABLED is set', (pathname) => {
+    vi.stubEnv('ADMIN_DISABLED', '1');
     const response = proxy(makeRequest('exartima.app', pathname));
     expect(response.status).toBe(404);
-  });
-
-  it('allows Payload auth API on localhost', () => {
-    const response = proxy(makeRequest('localhost:3005', '/api/users/login'));
-    expect(response.status).toBe(200);
   });
 
   it('sets noindex header when NEXT_PUBLIC_NOINDEX is true', () => {
     vi.stubEnv('NEXT_PUBLIC_NOINDEX', 'true');
     const response = proxy(makeRequest('exartima.app', '/'));
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
-  });
-
-  it('allows /admin on localhost by default', () => {
-    const response = proxy(makeRequest('localhost:3000', '/admin'));
-    expect(response.status).toBe(200);
-  });
-
-  it('blocks /admin when ADMIN_DISABLED is set', () => {
-    vi.stubEnv('ADMIN_DISABLED', '1');
-    const response = proxy(makeRequest('localhost:3000', '/admin'));
-    expect(response.status).toBe(404);
   });
 
   it('keeps public API routes open on production', () => {
