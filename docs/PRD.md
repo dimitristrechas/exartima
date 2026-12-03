@@ -74,12 +74,12 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 ### Success metrics
 
-| Metric    | Target                                                                                                                         |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Metric    | Target                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------- |
 | Content   | **~50 parts** at launch (slang-first); priority alias list covered; Cloudinary image optional |
-| Discovery | Median time-to-part <30s from home (n=5)                                                                                       |
-| Quality   | 4/5 users can explain part after one page (qualitative)                                                                        |
-| Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))                                        |
+| Discovery | Median time-to-part <30s from home (n=5)                                                      |
+| Quality   | 4/5 users can explain part after one page (qualitative)                                       |
+| Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))       |
 
 _Scale toward ~80 parts in Phase 2; even category coverage is not a launch blocker._
 
