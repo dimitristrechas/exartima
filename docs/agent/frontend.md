@@ -44,7 +44,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 - **«Μην το μπερδέψεις με»** for collision `relatedParts`; **«Σχετικά εξαρτήματα»** for other links.
 - Disclaimer microcopy + link to `/disclaimer` only.
 - Breadcrumbs: `Αρχική > Category > Part`.
-- Image or category placeholder required.
+- Image shown only when set. No fallback icon or placeholder.
 
 ## Consent & analytics
 
@@ -83,7 +83,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 
 - Unique `<title>` and meta description per part (`name_el` + `summary_el`).
 - Canonical URL per part slug.
-- `sitemap.xml` for published routes; Open Graph (image or placeholder).
+- `sitemap.xml` for published routes; Open Graph (part image or default OG image).
 - `NEXT_PUBLIC_NOINDEX=true`: `noindex`.
 
 ## Verify in browser

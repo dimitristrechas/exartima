@@ -114,7 +114,7 @@ Do **not** invent secrets. Use `.env.example` when added.
 | **9**  | Search: diacritic-insensitive, tiered ranking, disambiguation, `aria-live`                                         |
 | **10** | Category + part pages; aliases; related sections                                                                   |
 | **11** | STT (`el-GR`) on home + search                                                                                     |
-| **12** | Cloudinary + category placeholders (100% coverage)                                                                 |
+| **12** | Cloudinary images (optional; no fallback icon when missing)                                                        |
 | **13** | SEO: meta, sitemap, Open Graph; `noindex` env flag                                                                 |
 | **14** | Scale seed to **~50** slang-first parts                                                                            |
 | **15** | CI/CD: GitHub Actions → GHCR → Dokploy; prod `/admin` behind Cloudflare Access                                     |

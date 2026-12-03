@@ -179,16 +179,15 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ---
 
-## Step 12 — Cloudinary + placeholders
+## Step 12 — Cloudinary images
 
-**Build:** Cloudinary plugin, category placeholder SVG/icon, rule: every published part has image **or** placeholder.
+**Build:** Cloudinary plugin. Images are optional; parts without one render no image area (no fallback icon).
 
 **Verify:**
 
-- **agent-browser pass** per [ui-check.md](ui-check.md): image renders with `image_alt_el`; placeholder shows when no image
+- **agent-browser pass** per [ui-check.md](ui-check.md): image renders with `image_alt_el`; nothing renders when no image
 - Upload image in admin → renders on part page with `image_alt_el`
-- Part without image → category placeholder (no broken `<img>`)
-- Seed lint or publish hook rejects published part with neither image nor placeholder
+- Part without image → no image area (no broken `<img>`, no icon)
 
 ---
 
@@ -199,7 +198,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 **Verify:**
 
 - **agent-browser pass** per [ui-check.md](ui-check.md): OG tags present in page source; `noindex` when flag set
-- Part page OG tags present (title, description, image or placeholder)
+- Part page OG tags present (title, description, part image or default OG image)
 - `/sitemap.xml` lists published parts + categories
 - With `NEXT_PUBLIC_NOINDEX=true`: `noindex` in HTML or header
 

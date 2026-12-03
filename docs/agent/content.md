@@ -25,7 +25,7 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-a
 7. **relatedParts** — **Required** when alias overlaps another part; reciprocal links.
 8. **status** — `draft` while WIP; `published` when live.
 9. **publishedAt** — Set on first publish (drives homepage recent list).
-10. **image** or category **placeholder** — required before publish.
+10. **image**: optional. No image means no image area on the page.
 
 ## Avoid
 
@@ -50,7 +50,7 @@ On part pages:
 
 - Upload via Payload → Cloudinary when available.
 - Always set **image_alt_el** in Greek when image present.
-- Otherwise use category placeholder SVG (launch requires one or the other).
+- Otherwise leave it empty. No fallback icon or placeholder is shown.
 - No unlicensed shop photos.
 
 ## Categories (v1 car)

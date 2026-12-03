@@ -76,7 +76,7 @@ Users leave the συνεργείο with unfamiliar words on an invoice or in con
 
 | Metric    | Target                                                                                                                         |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Content   | **~50 parts** at launch (slang-first); priority alias list covered; **100%** with Cloudinary image **or** category placeholder |
+| Content   | **~50 parts** at launch (slang-first); priority alias list covered; Cloudinary image optional |
 | Discovery | Median time-to-part <30s from home (n=5)                                                                                       |
 | Quality   | 4/5 users can explain part after one page (qualitative)                                                                        |
 | Traffic   | Organic impressions for Greek part + slang (baseline TBD; see [§5.8](#58-seo--sharing))                                        |
@@ -123,15 +123,14 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 ### 5.4 Catalog
 
 - Flat categories (v1 `car`): Κινητήρας, Φρένα, Ανάρτηση, Ηλεκτρικά, Καρόσσι, Εξάτμιση, Μετάδοση, Κλιματισμός, Εσωτερικό.
-- Part cards: name, teaser, thumbnail or placeholder.
+- Part cards: name, teaser, thumbnail if set.
 - Canonical URL: `/parts/:partSlug`.
 
 ### 5.5 Media
 
 - Images via **Cloudinary** (optional per part).
 - `image_alt_el` required when image set.
-- **Launch requirement:** every published part has a Cloudinary image **or** category placeholder (icon / neutral SVG). Real photos are not a launch blocker.
-- Placeholder when no image (category icon / neutral SVG).
+- Images are optional and not a launch blocker. A part without an image shows no image area: no fallback icon or placeholder.
 
 ### 5.6 Legal, privacy & trust (launch blockers)
 
@@ -153,7 +152,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 
 - Per-route Greek `<title>` and meta `description` (from `name_el` + `summary_el`).
 - Auto-generated `sitemap.xml` for published parts and categories; `robots.txt` allows crawl on production.
-- **Open Graph** tags (title, description, image — part image or placeholder).
+- **Open Graph** tags (title, description, image: part image or default OG image).
 - `NEXT_PUBLIC_NOINDEX=true` forces `noindex` on any non-production deploy target.
 - JSON-LD structured data: deferred post-MVP.
 
@@ -465,7 +464,7 @@ All browser-based verification in the MVP build order runs through the **agent-b
 9. `/search` — diacritic-insensitive, tiered ranking, disambiguation, empty state + chips, `aria-live`
 10. `/categories`, `/parts/[slug]` — blocks, aliases, related sections, disclaimer microcopy
 11. STT (`el-GR`) on home + search
-12. Cloudinary uploads + category placeholders (100% coverage)
+12. Cloudinary uploads (optional images, no fallback icon)
 13. SEO — meta tags, `sitemap.xml`, Open Graph; `noindex` env flag
 14. Scale seed to **~50** slang-first parts ([priority-aliases.md](../content/priority-aliases.md))
 15. GitHub Actions → GHCR → Dokploy; prod `/admin` behind Cloudflare Access; `/api/health` monitored ([§10.5](#105-deploy--environments))
@@ -479,7 +478,7 @@ All browser-based verification in the MVP build order runs through the **agent-b
 | --------------- | ----------------------------------------------------------------------------------------------- |
 | Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
 | STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                      |
-| Part page       | h1; four block sections; aliases; related sections; disclaimer microcopy; image or placeholder  |
+| Part page       | h1; four block sections; aliases; related sections; disclaimer microcopy; image if set          |
 | Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                       |
 | Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                 |
 | Analytics       | PostHog prod only, after opt-in; normalized query events; no local script                       |

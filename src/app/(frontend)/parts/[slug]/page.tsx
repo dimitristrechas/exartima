@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import { LexicalContent } from '@/components/lexical/LexicalContent';
-import { PartImage } from '@/components/media/PartImage';
+import { hasPartImage, PartImage } from '@/components/media/PartImage';
 import { ReportForm } from '@/components/report/ReportForm';
 import type { Category, Part } from '@/payload-types';
 import { getDomainLabel, isDomain, shouldShowDomainLabels } from '@/shared/domains';
@@ -146,15 +146,11 @@ export default async function PartPage({ params }: PartPageProps) {
         )}
       </header>
 
-      <div className={styles.media}>
-        <PartImage
-          image={part.image}
-          imageAlt={part.image_alt_el}
-          categorySlug={primaryCategorySlug}
-          imageClassName={styles.image}
-          placeholderClassName={styles.placeholder}
-        />
-      </div>
+      {hasPartImage(part.image) && (
+        <div className={styles.media}>
+          <PartImage image={part.image} imageAlt={part.image_alt_el} className={styles.image} />
+        </div>
+      )}
 
       {orderedBlocks.length > 0 && (
         <div className={styles.sections}>
@@ -217,7 +213,7 @@ export default async function PartPage({ params }: PartPageProps) {
       <ReportForm partSlug={part.slug} />
 
       <p className={styles.disclaimer}>
-        Εκπαιδευτικό περιεχόμενο — δεν αντικαθιστά επίσκεψη σε συνεργείο.{' '}
+        Εκπαιδευτικό περιεχόμενο, δεν αντικαθιστά επίσκεψη σε συνεργείο.{' '}
         <Link href="/disclaimer">Αποποίηση ευθύνης</Link>.
       </p>
     </div>

@@ -68,7 +68,6 @@ type Domain = 'car' | 'motorcycle' | 'scooter' | 'tool' | 'construction' | 'farm
 - **beforeChange (parts):** on `status` → `published` and no `publishedAt`, set `publishedAt = now`.
 - **validate:** `image` present ⇒ `image_alt_el` required; `summary_el` length ≤160.
 - **validate (publish):** all four `body` blocks non-empty.
-- **validate (publish):** every published part has `image` **or** category placeholder (app/plugin layer).
 - **seed lint / beforeChange:** if term in `aliases_el` overlaps another published part, require reciprocal `relatedParts`.
 
 ## Auth

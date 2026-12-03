@@ -17,7 +17,7 @@ PRD appendices: sample JSON (B), example page (F), starter list (G) in `docs/PRD
 - [ ] `aliases_el` includes shop terms users search
 - [ ] `relatedParts` if alias overlaps another part
 - [ ] `domains: ["car"]` for v1
-- [ ] `image_alt_el` if image set; else category placeholder
+- [ ] `image_alt_el` if image set (image optional, no fallback icon)
 - [ ] Entry in `docs/content/priority-aliases.md` if new slang term
 - [ ] `publishedAt` on publish
 - [ ] Live edits: prod `/admin`. New slugs: add to `seed/`, merge — imported on deploy

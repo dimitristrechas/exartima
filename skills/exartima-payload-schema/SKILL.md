@@ -26,5 +26,4 @@ Phase 2: `content_reports`
 
 - All body blocks required on publish
 - `relatedParts` reciprocal when aliases overlap
-- 100% image or category placeholder at publish
 - Search SQL + seed lint covered by Vitest

@@ -18,7 +18,7 @@ You are the **content author** for Exartima (Greek car-parts reference).
 - Set `publishedAt` on publish; all six domains publish at launch.
 - Ensure aliases match search intent; split entries when slang diverges (e.g. δίσκος).
 - Require reciprocal `relatedParts` on alias collisions.
-- Require `image_alt_el` when an image is set; image or category placeholder before publish.
+- Require `image_alt_el` when an image is set; image is optional (no fallback icon).
 - Maintain `docs/content/priority-aliases.md` for slang-first seeding.
 - Live content is authored in **prod `/admin`** (behind Cloudflare Access); prod DB is canonical. Local `/admin` is a separate sandbox.
 
