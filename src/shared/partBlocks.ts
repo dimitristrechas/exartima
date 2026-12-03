@@ -2,38 +2,35 @@ export const BODY_BLOCK_ORDER = ['whatIs', 'whatItDoes', 'where', 'whenYouHear']
 
 export type BodyBlockSlug = (typeof BODY_BLOCK_ORDER)[number];
 
-export const BODY_BLOCK_LABELS: Record<BodyBlockSlug, string> = {
-  whatIs: 'Τι είναι',
-  whatItDoes: 'Τι κάνει',
-  where: 'Πού βρίσκεται',
-  whenYouHear: 'Πότε το ακούς στο συνεργείο',
-};
+export const PART_SECTIONS = [
+  { slug: 'overview', label: 'Τι είναι και τι κάνει', blocks: ['whatIs', 'whatItDoes'] },
+  { slug: 'where', label: 'Πού βρίσκεται', blocks: ['where'] },
+  { slug: 'whenYouHear', label: 'Πότε το ακούς στο συνεργείο', blocks: ['whenYouHear'] },
+] as const satisfies readonly { slug: string; label: string; blocks: readonly BodyBlockSlug[] }[];
 
 type BodyBlockLike = {
   blockType?: string;
   content?: Record<string, unknown> | null;
 };
 
-export type OrderedBlock = {
-  slug: BodyBlockSlug;
+export type PartSection = {
+  slug: (typeof PART_SECTIONS)[number]['slug'];
   label: string;
-  content: Record<string, unknown>;
+  contents: Record<string, unknown>[];
 };
 
-export function orderBodyBlocks(body: BodyBlockLike[]): OrderedBlock[] {
-  const byType = new Map<string, BodyBlockLike>();
+export function buildPartSections(body: BodyBlockLike[]): PartSection[] {
+  const contentByType = new Map<string, Record<string, unknown>>();
   for (const block of body) {
-    if (block.blockType) {
-      byType.set(block.blockType, block);
+    if (block.blockType && block.content) {
+      contentByType.set(block.blockType, block.content);
     }
   }
 
-  const ordered: OrderedBlock[] = [];
-  for (const slug of BODY_BLOCK_ORDER) {
-    const block = byType.get(slug);
-    if (block?.content) {
-      ordered.push({ slug, label: BODY_BLOCK_LABELS[slug], content: block.content });
-    }
-  }
-  return ordered;
+  return PART_SECTIONS.flatMap(({ slug, label, blocks }) => {
+    const contents = blocks
+      .map((type: BodyBlockSlug) => contentByType.get(type))
+      .filter((content) => content !== undefined);
+    return contents.length > 0 ? [{ slug, label, contents }] : [];
+  });
 }

@@ -39,7 +39,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 ## Part page
 
 - `h1` = `name_el`.
-- Four block sections with fixed `h2` order (Τι είναι / Τι κάνει / Πού βρίσκεται / Πότε…).
+- Three sections with fixed `h2` order: Τι είναι και τι κάνει (`whatIs` + `whatItDoes` merged) / Πού βρίσκεται / Πότε…
 - Section **«Έτσι το λένε στο συνεργείο»** listing `aliases_el`.
 - **«Μην το μπερδέψεις με»** for collision `relatedParts`; **«Σχετικά εξαρτήματα»** for other links.
 - Disclaimer microcopy + link to `/disclaimer` only.

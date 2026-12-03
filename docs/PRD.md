@@ -474,18 +474,18 @@ All browser-based verification in the MVP build order runs through the **agent-b
 
 ### Definition of done (MVP features)
 
-| Feature         | Done when                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live` |
-| STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                      |
-| Part page       | h1; four block sections; aliases; related sections; disclaimer microcopy; image if set          |
-| Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                       |
-| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                 |
-| Analytics       | PostHog prod only, after opt-in; normalized query events; no local script                       |
-| Observability   | Sentry errors; `/api/health` monitored on prod                                                  |
-| SEO             | Titles, descriptions, sitemap, OG; `noindex` env flag                                           |
-| Admin           | Single user; publish sets `publishedAt`; new `seed/` slugs imported on deploy                   |
-| Content         | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete              |
+| Feature         | Done when                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| Search          | Diacritic-insensitive; tiered ranking; grouped disambiguation; empty state + chips; `aria-live`              |
+| STT             | Mic works or hidden; fills field; user confirms; disclaimer mentions voice                                   |
+| Part page       | h1; three sections (whatIs+whatItDoes merged); aliases; related sections; disclaimer microcopy; image if set |
+| Home            | Search dominant; 6–10 popular chips; 8–12 recent; AA pass                                                    |
+| Legal / privacy | Three footer links everywhere; consent banner; privacy page with change-consent                              |
+| Analytics       | PostHog prod only, after opt-in; normalized query events; no local script                                    |
+| Observability   | Sentry errors; `/api/health` monitored on prod                                                               |
+| SEO             | Titles, descriptions, sitemap, OG; `noindex` env flag                                                        |
+| Admin           | Single user; publish sets `publishedAt`; new `seed/` slugs imported on deploy                                |
+| Content         | ~50 slang-first parts; priority aliases resolve; collision `relatedParts` complete                           |
 
 ### Launch gate (`exartima.app`)
 

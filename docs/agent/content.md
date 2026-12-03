@@ -16,7 +16,7 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-a
 2. **summary_el** — ≤160 chars; one sentence hook; also used as search disambiguator.
 3. **body** blocks (all required on publish):
    - `whatIs` — Τι είναι
-   - `whatItDoes` — Τι κάνει
+   - `whatItDoes` — Τι κάνει (shown under one heading with `whatIs`: «Τι είναι και τι κάνει»)
    - `where` — Πού βρίσκεται (απλά)
    - `whenYouHear` — Πότε το ακούς στο συνεργείο
 4. **aliases_el** — All slang/shop terms users might search (lowercase variants OK).
