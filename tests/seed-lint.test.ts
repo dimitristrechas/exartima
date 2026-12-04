@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
+import { isDomain } from '../src/shared/domains';
+import { normalizeGreek } from '../src/shared/normalizeGreek';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const seedDir = path.resolve(__dirname, '..', 'seed');
@@ -36,7 +38,7 @@ const BODY_BLOCK_KEYS = ['whatIs', 'whatItDoes', 'where', 'whenYouHear'] as cons
 
 function validateSeed(seedParts: PartSeed[], seedCategories: CategorySeed[]): string[] {
   const errors: string[] = [];
-  const categorySlugs = new Set(seedCategories.map((c) => c.slug));
+  const categoryBySlug = new Map(seedCategories.map((c) => [c.slug, c]));
   const seenSlugs = new Set<string>();
 
   for (const part of seedParts) {
@@ -60,9 +62,36 @@ function validateSeed(seedParts: PartSeed[], seedCategories: CategorySeed[]): st
       }
     }
 
+    for (const domain of part.domains) {
+      if (!isDomain(domain)) errors.push(`${part.slug}: unknown domain "${domain}"`);
+    }
+
     for (const slug of part.categorySlugs) {
-      if (!categorySlugs.has(slug)) {
+      const category = categoryBySlug.get(slug);
+      if (!category) {
         errors.push(`${part.slug}: references unknown category "${slug}"`);
+      } else if (!category.domains.some((d) => part.domains.includes(d))) {
+        errors.push(`${part.slug}: category "${slug}" shares no domain with the part`);
+      }
+    }
+  }
+
+  for (const category of seedCategories) {
+    for (const domain of category.domains) {
+      if (!isDomain(domain)) errors.push(`category ${category.slug}: unknown domain "${domain}"`);
+    }
+  }
+
+  const partsBySlug = new Map(seedParts.map((p) => [p.slug, p]));
+  for (const part of seedParts) {
+    for (const other of part.relatedPartSlugs) {
+      const related = partsBySlug.get(other);
+      if (other === part.slug) {
+        errors.push(`${part.slug}: relatedPartSlugs contains itself`);
+      } else if (!related) {
+        errors.push(`${part.slug}: references unknown related part "${other}"`);
+      } else if (!related.relatedPartSlugs.includes(part.slug)) {
+        errors.push(`${part.slug}: related part "${other}" does not link back`);
       }
     }
   }
@@ -70,7 +99,7 @@ function validateSeed(seedParts: PartSeed[], seedCategories: CategorySeed[]): st
   // Alias overlap -> reciprocal relatedParts
   const aliasToSlugs = new Map<string, string[]>();
   for (const part of seedParts) {
-    for (const alias of part.aliases_el) {
+    for (const alias of new Set(part.aliases_el.map(normalizeGreek))) {
       const list = aliasToSlugs.get(alias) ?? [];
       list.push(part.slug);
       aliasToSlugs.set(alias, list);
@@ -122,7 +151,9 @@ describe('seed lint', () => {
     );
     const errors = validateSeed(broken, categories);
     expect(errors.length).toBeGreaterThan(0);
-    expect(errors.some((e) => e.includes('diskos-frenou') && e.includes('δίσκος'))).toBe(true);
+    expect(
+      errors.some((e) => e.includes('diskos-frenou') && e.includes(normalizeGreek('δίσκος'))),
+    ).toBe(true);
   });
 
   test('seed has all phases published: ~160 parts, ~80+ car', () => {
@@ -143,7 +174,7 @@ describe('seed lint', () => {
       path.join(path.dirname(seedDir), 'docs', 'content', 'priority-aliases.md'),
       'utf8',
     );
-    const seededSlugs = new Set(parts.map((p) => p.slug));
+    const partsBySlug = new Map(parts.map((p) => [p.slug, p]));
 
     for (const line of content.split('\n')) {
       const trimmed = line.trim();
@@ -165,8 +196,15 @@ describe('seed lint', () => {
         .map((s) => s.trim())
         .filter((s) => s.length > 0);
 
-      const hasSeededSlug = slugs.some((slug) => seededSlugs.has(slug));
-      expect(hasSeededSlug).toBe(true);
+      const term = normalizeGreek(cells[0]);
+      const resolves = slugs.some((slug) => {
+        const part = partsBySlug.get(slug);
+        if (!part) return false;
+        return [part.name_el, ...part.aliases_el, ...(part.keywords_el ?? [])].some((text) =>
+          normalizeGreek(text).includes(term),
+        );
+      });
+      expect(resolves, `priority term "${cells[0]}" → ${cells[1]}`).toBe(true);
     }
   });
 });
