@@ -1,37 +1,82 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:best-practices", ":pinAllExceptPeerDependencies"],
   "timezone": "Europe/Athens",
   "labels": ["dependencies"],
   "commitMessagePrefix": "chore(deps): ",
-  "prHourlyLimit": 10,
-  "prConcurrentLimit": 10,
   "osvVulnerabilityAlerts": true,
   "platformAutomerge": true,
   "rebaseWhen": "conflicted",
+  "automergeSchedule": ["* 8-18 * * 1-5"],
   "lockFileMaintenance": {
     "enabled": true,
+    "automerge": true,
     "extends": ["schedule:weekly"]
   },
   "packageRules": [
     {
-      "description": "Mirror pnpm minimumReleaseAge (24h): hold npm updates until packages are a day old",
+      "description": "Hold npm updates 24h (supply-chain buffer); security fixes bypass via vulnerabilityAlerts",
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "1 day",
       "internalChecksFilter": "strict"
     },
     {
+      "description": "Wait for the Docker node image to publish so .nvmrc and Dockerfile bump in the same run (tests/versions-sync.test.ts)",
+      "matchDepNames": ["node"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "Minor/patch/digest grouped, automerged after required CI (lint/typecheck/test + Docker build). Node runtime bumps land in one PR for Dockerfile and .nvmrc.",
+      "groupName": "all minor and patch dependencies",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "matchPackageNames": [
+        "!payload",
+        "!/^@payloadcms//",
+        "!react",
+        "!react-dom",
+        "!@biomejs/biome",
+        "!postgres"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
       "groupName": "payload",
-      "matchPackageNames": ["payload"],
-      "matchPackagePatterns": ["^@payloadcms/"]
+      "matchPackageNames": ["payload", "/^@payloadcms//"]
     },
     {
+      "groupName": "react",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
+    },
+    {
+      "description": "Node major: runtime (Dockerfile, .nvmrc) and types move together, manual merge",
+      "groupName": "node major",
+      "matchPackageNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Local Postgres must match prod (Dokploy). Manual merge; update the Dokploy image in the same step.",
+      "matchPackageNames": ["postgres"],
+      "automerge": false,
+      "prBodyNotes": [
+        "⚠️ Before merging: set the Dokploy prod Postgres image to the exact same `postgres:<tag>@<digest>` as `docker-compose.yml`. See docs/agent/deploy-hetzner.md#postgres."
+      ]
+    },
+    {
+      "description": "Postgres major needs pg_upgrade on prod and a POSTGRES_MAJOR bump; do it by hand",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Payload 3 pins peer graphql ^16.8.1; v17 breaks Turbopack dev (graphql-js#4828). Revisit when Payload supports 17.",
       "matchPackageNames": ["graphql"],
-      "allowedVersions": "<17",
-      "description": "Payload 3 pins peer graphql ^16.8.1; v17 breaks Turbopack dev (graphql-js#4828). Revisit when Payload supports 17."
+      "allowedVersions": "<17"
     },
     {
-      "description": "Biome minor/patch releases often change formatter output (and biome.json schema), which breaks `pnpm lint`. Keep Biome in its own PR, never automerge it, and auto-run migrate + reformat in the branch so CI stays green.",
+      "description": "Biome minor/patch changes formatter output; own PR, never automerge, migrate + reformat in branch.",
       "matchPackageNames": ["@biomejs/biome"],
       "groupName": "biome",
       "automerge": false,
@@ -40,19 +85,6 @@
         "fileFilters": ["**/**"],
         "executionMode": "branch"
       }
-    },
-    {
-      "groupName": "react",
-      "matchPackageNames": ["react", "react-dom"]
-    },
-    {
-      "groupName": "all minor and patch dependencies",
-      "matchUpdateTypes": ["minor", "patch"],
-      "excludePackageNames": ["payload", "react", "react-dom", "@biomejs/biome"],
-      "excludePackagePatterns": ["^@payloadcms/"],
-      "description": "Group minor and patch updates; GitHub auto-merge once required CI passes. Payload and React stay manual.",
-      "automerge": true,
-      "automergeType": "pr"
     }
   ]
 }
