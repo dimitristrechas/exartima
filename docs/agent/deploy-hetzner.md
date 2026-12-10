@@ -36,6 +36,7 @@ Assumes the Hetzner VPS, Dokploy, and a Cloudflare zone for `exartima.app` are a
 
 2. **Dokploy Postgres**
    - Create one Postgres service on the VPS with database `exartima_prod` and user `exartima_prod_user`.
+   - Docker image: copy the exact `postgres:<tag>@sha256:<digest>` from `docker-compose.yml` (see [Postgres](#postgres)).
    - No external port needed — migrations and seed run inside the app container on boot.
 
 3. **Dokploy application**
@@ -94,6 +95,10 @@ Prod `/admin`, `/api/users/*`, `/api/graphql*` are guarded by **Cloudflare Acces
 
 - **Prod:** one Dokploy Postgres service, database `exartima_prod` — canonical content.
 - **Local:** `docker compose up -d` → separate DB; `pnpm seed --update` fills it from `seed/`.
+- **Same version everywhere:** `docker-compose.yml` is the source of truth for the Postgres image (tag + digest). The Dokploy service uses the identical string.
+  - Renovate Postgres PRs never automerge; set the new image in Dokploy, then merge.
+  - Majors are disabled in Renovate: they need `pg_upgrade` on prod plus a `POSTGRES_MAJOR` bump in `src/shared/postgres.ts`.
+  - `/api/health` returns 503 (`postgres_version_mismatch`) if the server major differs from `POSTGRES_MAJOR`; `tests/versions-sync.test.ts` ties the constant to `docker-compose.yml`.
 - No manual prod DB commands. On container start (`src/instrumentation.ts` → Payload init): pending migrations (`prodMigrations`), then boot seed (`SEED_ON_BOOT=1`, set in the Dockerfile).
 - Boot seed failure is logged and does not take the site down; a migration failure does (fix + redeploy).
 - Schema migrations skip when their table already exists (DB created by dev `push`), so first deploy onto an existing DB is safe. Data migrations (e.g. `rebuild_search_text`) run once like any other.
