@@ -7,7 +7,7 @@
   "prHourlyLimit": 10,
   "prConcurrentLimit": 10,
   "osvVulnerabilityAlerts": true,
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "rebaseWhen": "conflicted",
   "lockFileMaintenance": {
     "enabled": true,
@@ -50,8 +50,9 @@
       "matchUpdateTypes": ["minor", "patch"],
       "excludePackageNames": ["payload", "react", "react-dom", "@biomejs/biome"],
       "excludePackagePatterns": ["^@payloadcms/"],
-      "description": "Group minor and patch updates, then automerge once CI is green. Payload and React stay manual.",
-      "automerge": true
+      "description": "Group minor and patch updates; GitHub auto-merge once required CI passes. Payload and React stay manual.",
+      "automerge": true,
+      "automergeType": "pr"
     }
   ]
 }
