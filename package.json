@@ -24,25 +24,25 @@
     "@payloadcms/plugin-cloud-storage": "3.95.0",
     "@payloadcms/richtext-lexical": "3.95.0",
     "@payloadcms/ui": "3.95.0",
-    "@sentry/nextjs": "^11.0.0",
-    "cloudinary": "^2.10.1",
-    "cross-env": "^10.0.0",
+    "@sentry/nextjs": "11.24.0",
+    "cloudinary": "2.11.0",
+    "cross-env": "10.1.0",
     "dotenv": "18.0.10",
-    "graphql": "^16.8.1",
+    "graphql": "16.15.0",
     "next": "16.5.1",
     "payload": "3.95.0",
-    "posthog-js": "^1.418.10",
+    "posthog-js": "1.458.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@types/node": "^26.0.0",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "lefthook": "^2.1.10",
-    "tsx": "^4.23.12",
+    "lefthook": "2.3.2",
+    "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "5.1.2"
@@ -51,5 +51,5 @@
     "node": ">=26",
     "pnpm": ">=11"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.28.0"
 }
