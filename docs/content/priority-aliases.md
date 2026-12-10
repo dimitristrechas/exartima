@@ -53,6 +53,7 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 | σιλενσιέρ                   | silencer                                                     | no   |                                                                             |
 | καταλύτης                   | katalytis                                                    | no   |                                                                             |
 | λαιμός εξάτμισης            | laimos-exatmisis                                             | no   |                                                                             |
+| χταπόδι                     | pollapli-exatmisis                                           | no   |                                                                             |
 | συμπλέκτης                  | symplektis                                                   | no   |                                                                             |
 | σασμάν                      | sasman                                                       | no   |                                                                             |
 | ημιαξόνιο                   | imiaxonia                                                    | no   |                                                                             |
@@ -100,6 +101,7 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 | γρανάζι μηχανής             | moto-granazia                                                | no   |
 | ιμάντας σκούτερ             | scooter-imantas-cvt                                          | no   |
 | βαριατόρ                    | scooter-variator                                             | no   |
+| φυγοκεντρικός               | scooter-fygokentrikos                                        | no   |
 | πιρούνι                     | moto-pirouni                                                 | no   |
 | εξάτμιση μηχανής            | moto-exatmisi-teliko                                         | no   |
 | μπαταρία μηχανής            | moto-mpataria                                                | no   |
@@ -125,7 +127,7 @@ PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage
 | τσιμπίδα                    | pensa                                                        | no   |
 | κόφτης                      | plagiokoftis-koftis                                          | no   |
 | ματσόλα                     | sfyri-matsola                                                | no   |
-| γκρινιά                     | goniakos-trochos                                             | no   |
+| φλεξ                        | goniakos-trochos                                             | no   |
 | γρύλλος                     | grylos                                                       | no   |
 | καβαλέτο                    | kavaleta-tripoda                                             | no   |
 | ροπόκλειδο                  | dynamokleido                                                 | no   |
