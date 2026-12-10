@@ -21,6 +21,12 @@
       "internalChecksFilter": "strict"
     },
     {
+      "description": "Wait for the Docker node image to publish so .nvmrc and Dockerfile bump in the same run (tests/versions-sync.test.ts)",
+      "matchDepNames": ["node"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
+    },
+    {
       "description": "Minor/patch/digest grouped, automerged after required CI (lint/typecheck/test + Docker build). Node runtime bumps land in one PR for Dockerfile and .nvmrc.",
       "groupName": "all minor and patch dependencies",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
