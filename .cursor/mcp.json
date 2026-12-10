@@ -14,6 +14,15 @@
       "headers": {
         "Authorization": "Bearer ${env:CONTEXT7_API_KEY}"
       }
+    },
+    "dokploy": {
+      "command": "npx",
+      "args": ["-y", "@dokploy/mcp@latest"],
+      "env": {
+        "DOKPLOY_URL": "${env:DOKPLOY_URL}",
+        "DOKPLOY_API_KEY": "${env:DOKPLOY_API_KEY}",
+        "DOKPLOY_ENABLED_TAGS": "project,environment,server,application,domain,deployment,postgres"
+      }
     }
   }
 }
