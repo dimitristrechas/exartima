@@ -6,7 +6,7 @@
 
 ## Product phase
 
-**Current: Phase 1 (MVP)** — all **16 build steps complete**; [WCAG 2.1 AA launch gate **passed** 2026-08-26](docs/a11y-launch-gate-report.md). Production launch pending — launches with all six domains (phases 2–6 included). Build order: [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md).
+**Current: Phase 1 (MVP)** — all **16 build steps complete**; [WCAG 2.1 AA launch gate **passed** 2026-08-26](docs/a11y-launch-gate-report.md). Production runs as a **private preview** on the Dokploy domain (basic auth, `noindex`) until `exartima.app` is bought; public launch with all six domains (phases 2–6 included). Runbook: [docs/agent/deploy-hetzner.md](docs/agent/deploy-hetzner.md#current-phase-private-preview-no-domain-yet). Build order: [docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md).
 
 **North star:** decoder-first — users find parts by slang/alias from the συνεργείο.
 
