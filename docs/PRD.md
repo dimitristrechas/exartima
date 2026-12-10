@@ -118,7 +118,7 @@ _Scale toward ~80 parts in Phase 2; even category coverage is not a launch block
 - Search ranks alias hits first.
 - **No** `/οροι-συνεργειου` route (ever).
 - Optional `/ο/:aliasSlug` → 301 to part (Phase 2 nice-to-have).
-- **Related parts on collisions:** when the same term appears in multiple parts’ `aliases_el`, those parts **must** link each other via `relatedParts` (enforced at publish / seed lint). Section heading: **«Μην το μπερδέψεις με»**. Other optional `relatedParts` use heading **«Σχετικά εξαρτήματα»**.
+- **Related parts on collisions:** when the same term appears in multiple parts’ `aliases_el`, those parts **must** link each other via `relatedParts` (enforced at publish / seed lint). Linked parts that share an alias or an alias head word (first word, e.g. «τρόμπα βενζίνης» / «τρόμπα φρένων») show under **«Μην το μπερδέψεις με»**; other `relatedParts` under **«Σχετικά εξαρτήματα»**. A page can show both sections.
 
 ### 5.4 Catalog
 
@@ -623,8 +623,8 @@ Full page copy: [Appendix F](#appendix-f-example-part-page-greek).
 | Consent accept            | Αποδοχή                                                |
 | Consent continue without  | Συνέχεια χωρίς ανάλυση                                 |
 | Privacy settings (footer) | Ρυθμίσεις απορρήτου                                    |
-| Related (collision)       | Μην το μπερδέψεις με                                   |
-| Related (optional)        | Σχετικά εξαρτήματα                                     |
+| Related (shared term)     | Μην το μπερδέψεις με                                   |
+| Related (other)           | Σχετικά εξαρτήματα                                     |
 | 404                       | Δεν βρήκαμε αυτή τη σελίδα.                            |
 | Skip link                 | Παράλειψη στο κύριο περιεχόμενο                        |
 

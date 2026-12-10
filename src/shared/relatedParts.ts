@@ -4,24 +4,29 @@ type AliasContainer = {
   aliases_el?: string[] | null;
 };
 
-export function hasSharedAlias(currentAliases: string[], relatedParts: AliasContainer[]): boolean {
-  const normalizedCurrent = new Set(currentAliases.map(normalizeGreek));
-  for (const related of relatedParts) {
-    const relatedAliases = related.aliases_el ?? [];
-    for (const alias of relatedAliases) {
-      if (normalizedCurrent.has(normalizeGreek(alias))) {
-        return true;
-      }
-    }
+export const CONFUSABLE_TITLE = 'Μην το μπερδέψεις με';
+export const RELATED_TITLE = 'Σχετικά εξαρτήματα';
+
+// Head term = first word of an alias: «τρόμπα βενζίνης» and «τρόμπα φρένων» share «τρόμπα».
+function headTerms(aliases: string[] | null | undefined): Set<string> {
+  const heads = new Set<string>();
+  for (const alias of aliases ?? []) {
+    const head = normalizeGreek(alias).split(' ')[0];
+    if (head) heads.add(head);
   }
-  return false;
+  return heads;
 }
 
-export function resolveRelatedTitle(
+export function partitionRelated<T extends AliasContainer>(
   currentAliases: string[],
-  relatedParts: AliasContainer[],
-): 'Μην το μπερδέψεις με' | 'Σχετικά εξαρτήματα' {
-  return hasSharedAlias(currentAliases, relatedParts)
-    ? 'Μην το μπερδέψεις με'
-    : 'Σχετικά εξαρτήματα';
+  relatedParts: T[],
+): { confusable: T[]; related: T[] } {
+  const currentHeads = headTerms(currentAliases);
+  const confusable: T[] = [];
+  const related: T[] = [];
+  for (const part of relatedParts) {
+    const sharesHead = [...headTerms(part.aliases_el)].some((head) => currentHeads.has(head));
+    (sharesHead ? confusable : related).push(part);
+  }
+  return { confusable, related };
 }

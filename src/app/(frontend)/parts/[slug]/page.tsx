@@ -11,7 +11,7 @@ import type { Category, Part } from '@/payload-types';
 import { getDomainLabel, isDomain } from '@/shared/domains';
 import { DEFAULT_OG_IMAGE_PATH } from '@/shared/ogImage';
 import { buildPartSections } from '@/shared/partBlocks';
-import { resolveRelatedTitle } from '@/shared/relatedParts';
+import { CONFUSABLE_TITLE, partitionRelated, RELATED_TITLE } from '@/shared/relatedParts';
 
 import styles from './PartPage.module.css';
 
@@ -70,6 +70,44 @@ function categoryNamesForPart(part: Part, namesById: Map<number | string, string
   return part.categories.map((category) => categoryName(category, namesById)).filter(Boolean);
 }
 
+function RelatedSection({
+  id,
+  title,
+  parts,
+  namesById,
+}: {
+  id: string;
+  title: string;
+  parts: Part[];
+  namesById: Map<number | string, string>;
+}) {
+  return (
+    <section className={styles.related} aria-labelledby={id}>
+      <h2 id={id} className={styles.relatedTitle}>
+        {title}
+      </h2>
+      <ul className={styles.relatedList}>
+        {parts.map((related) => {
+          const relatedCategoryNames = categoryNamesForPart(related, namesById);
+          return (
+            <li key={related.id} className={styles.relatedItem}>
+              <Link href={`/parts/${related.slug}`} className={styles.relatedLink}>
+                <span className={styles.relatedName}>{related.name_el}</span>
+                <span className={styles.relatedSummary}>{related.summary_el}</span>
+                {relatedCategoryNames.length > 0 && (
+                  <span className={styles.relatedMeta}>
+                    Κατηγορία: {relatedCategoryNames.join(', ')}
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function getPartImageUrl(part: Part): string | undefined {
   if (typeof part.image === 'object' && part.image !== null && typeof part.image.url === 'string') {
     return part.image.url;
@@ -117,7 +155,7 @@ export default async function PartPage({ params }: PartPageProps) {
     (a, b) => Number(b.slug === 'whenYouHear') - Number(a.slug === 'whenYouHear'),
   );
   const populatedRelated = (part.relatedParts ?? []).filter(isPopulatedPart);
-  const relatedTitle = resolveRelatedTitle(part.aliases_el, populatedRelated);
+  const { confusable, related } = partitionRelated(part.aliases_el, populatedRelated);
   const categoryNames = categoryNamesForPart(part, namesById);
   const partDomains = Array.isArray(part.domains) ? part.domains.filter(isDomain) : [];
 
@@ -200,30 +238,21 @@ export default async function PartPage({ params }: PartPageProps) {
 
       <ShareButton title={part.name_el} text={part.summary_el} />
 
-      {populatedRelated.length > 0 && (
-        <section className={styles.related} aria-labelledby="related-title">
-          <h2 id="related-title" className={styles.relatedTitle}>
-            {relatedTitle}
-          </h2>
-          <ul className={styles.relatedList}>
-            {populatedRelated.map((related) => {
-              const relatedCategoryNames = categoryNamesForPart(related, namesById);
-              return (
-                <li key={related.id} className={styles.relatedItem}>
-                  <Link href={`/parts/${related.slug}`} className={styles.relatedLink}>
-                    <span className={styles.relatedName}>{related.name_el}</span>
-                    <span className={styles.relatedSummary}>{related.summary_el}</span>
-                    {relatedCategoryNames.length > 0 && (
-                      <span className={styles.relatedMeta}>
-                        Κατηγορία: {relatedCategoryNames.join(', ')}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+      {confusable.length > 0 && (
+        <RelatedSection
+          id="confusable-title"
+          title={CONFUSABLE_TITLE}
+          parts={confusable}
+          namesById={namesById}
+        />
+      )}
+      {related.length > 0 && (
+        <RelatedSection
+          id="related-title"
+          title={RELATED_TITLE}
+          parts={related}
+          namesById={namesById}
+        />
       )}
 
       <ReportForm partSlug={part.slug} />

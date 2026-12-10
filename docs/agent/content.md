@@ -43,8 +43,8 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-a
 
 On part pages:
 
-- Collision pairs: section **«Μην το μπερδέψεις με»**
-- Other optional links: **«Σχετικά εξαρτήματα»**
+- Linked parts sharing an alias or its head word (e.g. «τρόμπα βενζίνης» / «τρόμπα φρένων»): section **«Μην το μπερδέψεις με»**
+- Other links: **«Σχετικά εξαρτήματα»**
 
 ## Images
 

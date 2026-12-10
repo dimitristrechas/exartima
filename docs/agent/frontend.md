@@ -41,7 +41,7 @@ PRD: [../PRD.md](../PRD.md) §5, §7, §10.
 - `h1` = `name_el`.
 - Three sections with fixed `h2` order: Τι είναι και τι κάνει (`whatIs` + `whatItDoes` merged) / Πού βρίσκεται / Πότε…
 - Section **«Έτσι το λένε στο συνεργείο»** listing `aliases_el`.
-- **«Μην το μπερδέψεις με»** for collision `relatedParts`; **«Σχετικά εξαρτήματα»** for other links.
+- **«Μην το μπερδέψεις με»** for `relatedParts` sharing an alias or its head word (`partitionRelated`); **«Σχετικά εξαρτήματα»** for other links. Both can render.
 - Disclaimer microcopy + link to `/disclaimer` only.
 - Breadcrumbs: `Αρχική > Category > Part`.
 - Image shown only when set. No fallback icon or placeholder.
