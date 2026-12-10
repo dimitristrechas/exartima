@@ -1,30 +1,45 @@
 import { describe, expect, test } from 'vitest';
-import { hasSharedAlias, resolveRelatedTitle } from '../src/shared/relatedParts';
+import { partitionRelated } from '../src/shared/relatedParts';
 
-describe('relatedParts section title', () => {
-  test('uses disambiguation title when an alias is shared', () => {
-    const current = ['δίσκος', 'δισκόπλακα'];
-    const related = [{ aliases_el: ['δίσκος', 'δισκόπλακα'] }];
-    expect(resolveRelatedTitle(current, related)).toBe('Μην το μπερδέψεις με');
+const part = (slug: string, aliases_el: string[]) => ({ slug, aliases_el });
+const slugs = (parts: { slug: string }[]) => parts.map((p) => p.slug);
+
+describe('partitionRelated', () => {
+  test('shared alias goes to confusable, the rest stays related', () => {
+    const { confusable, related } = partitionRelated(
+      ['δίσκος', 'δίσκος συμπλέκτη'],
+      [part('diskos-frenou', ['δίσκος', 'δισκόπλακα']), part('volan', ['βολάν'])],
+    );
+    expect(slugs(confusable)).toEqual(['diskos-frenou']);
+    expect(slugs(related)).toEqual(['volan']);
   });
 
-  test('uses disambiguation title with diacritic-insensitive alias match', () => {
-    const current = ['δίσκος'];
-    const related = [{ aliases_el: ['δισκος'] }];
-    expect(resolveRelatedTitle(current, related)).toBe('Μην το μπερδέψεις με');
+  test('matches aliases diacritic-insensitively', () => {
+    const { confusable } = partitionRelated(['δίσκος'], [part('a', ['δισκος'])]);
+    expect(slugs(confusable)).toEqual(['a']);
   });
 
-  test('uses related title when no alias is shared', () => {
-    const current = ['μπουζί'];
-    const related = [{ aliases_el: ['τακάκια'] }];
-    expect(resolveRelatedTitle(current, related)).toBe('Σχετικά εξαρτήματα');
+  test('shared head word goes to confusable', () => {
+    const { confusable, related } = partitionRelated(
+      ['τρόμπα βενζίνης', 'τρόμπα'],
+      [part('kyrios', ['τρόμπα φρένων']), part('floter', ['φλοτέρ'])],
+    );
+    expect(slugs(confusable)).toEqual(['kyrios']);
+    expect(slugs(related)).toEqual(['floter']);
   });
 
-  test('returns false for no shared alias', () => {
-    expect(hasSharedAlias(['μπουζί'], [{ aliases_el: ['τακάκια'] }])).toBe(false);
+  test('a word later in the alias is not a head match', () => {
+    const { confusable, related } = partitionRelated(
+      ['μπουζί'],
+      [part('mpouzokalodia', ['καλώδια μπουζί'])],
+    );
+    expect(confusable).toEqual([]);
+    expect(slugs(related)).toEqual(['mpouzokalodia']);
   });
 
-  test('returns true for shared alias', () => {
-    expect(hasSharedAlias(['δίσκος'], [{ aliases_el: ['δίσκος'] }])).toBe(true);
+  test('handles parts without aliases', () => {
+    const { confusable, related } = partitionRelated(['μπουζί'], [{ slug: 'x', aliases_el: null }]);
+    expect(confusable).toEqual([]);
+    expect(slugs(related)).toEqual(['x']);
   });
 });
