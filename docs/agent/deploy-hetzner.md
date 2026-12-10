@@ -18,12 +18,41 @@ Build: GitHub Actions on GitHub runners — NOT on the VPS (avoids CPU spikes).
 Deploy: Action pushes image to public GHCR → Dokploy webhook → pull & run tagged image.
 ```
 
-- **Single Hetzner VPS**; one **Dokploy application** (`exartima-prod`). **No staging environment.**
+- **Single Hetzner VPS (ARM64, CAX)**; one **Dokploy application** (`exartima-prod`). **No staging environment.**
 - **One prod Postgres database** (`exartima_prod`) — canonical for content. Local dev uses a separate `docker-compose` DB.
 - **Prod `/admin`** is where live content is edited, guarded by **Cloudflare Access**.
 - **PostHog Cloud EU** on production only, loaded after consent banner accept. Never locally.
 - **Sentry** (free tier) for client/server errors; **Uptime Kuma** (on VPS) monitors `/api/health`.
 - **Cloudflare:** orange-cloud DNS; **Full (strict)** to origin; cache static assets only (not SSR HTML).
+
+## Current phase: private preview (no domain yet)
+
+`exartima.app` is not bought yet. Prod runs on the Dokploy generated domain until it is.
+
+| Item        | Value                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| URL         | `http://exartima-prod-0nai5m-dab709-5-75-152-4.sslip.io` (HTTP only; LE cert failed)            |
+| Dokploy     | project `exartima` → env `production` → app `exartima-prod`, Postgres `exartima-db`             |
+| Access      | Dokploy **Security → basic auth** on the whole app (user `exartima`); Payload login on `/admin` |
+| Indexing    | `NOINDEX=true` → `X-Robots-Tag: noindex, nofollow` everywhere                                   |
+| Site URL    | `SITE_URL=<sslip url>` (runtime; `NEXT_PUBLIC_SITE_URL` is build time, leave unset)             |
+| Cloudinary  | on (`CLOUDINARY_*` set in Dokploy)                                                              |
+| Off for now | Cloudflare (DNS, Access, origin lock), PostHog, Sentry, Uptime Kuma (basic auth blocks it)      |
+| Backups     | daily to R2, see [Backups](#backups)                                                            |
+
+Payload auth cookies are not `secure`, so `/admin` login works over plain HTTP.
+
+### Cutover once `exartima.app` exists
+
+1. Cloudflare zone + DNS + Full (strict) + Access on admin paths + cache rule (runbook step 6).
+2. Dokploy: add domain `exartima.app` (HTTPS, Let's Encrypt), remove the sslip domain.
+3. Env: `SITE_URL=https://exartima.app`, remove `NOINDEX`.
+4. Remove basic auth (Security tab). Admin is then guarded by Cloudflare Access.
+5. Hetzner firewall: 80/443 from Cloudflare IP ranges only.
+6. Client Sentry/PostHog: `NEXT_PUBLIC_*` are inlined at build, so pass them as build args in `deploy.yml` (GitHub repo variables → Dockerfile `ARG`) before enabling.
+7. Uptime Kuma monitor on `https://exartima.app/api/health`.
+
+Same DB; no content migration.
 
 ## Step-by-step launch runbook (VPS + Dokploy already installed)
 
@@ -124,6 +153,7 @@ Local: leave PostHog keys empty so analytics never loads.
 - Multi-stage Dockerfile; `.dockerignore` excludes `.env` and secrets.
 - **Public GHCR** package — no registry login on Dokploy; no secrets in build args or layers.
 - **Tags:** `:prod` + commit SHA on merge to `main`.
+- **Platform:** `linux/arm64` only, built natively on `ubuntu-24.04-arm` (VPS is ARM64; an amd64 image fails with `no matching manifest for linux/arm64/v8`). CI's Docker build check uses the same runner.
 
 Dokploy runs the pre-built image only — no `docker build` on Hetzner.
 
@@ -163,9 +193,11 @@ Manual fallback: trigger Dokploy redeploy to re-pull current tag.
 
 ## Backups
 
-- **Dokploy / VPS volume snapshots** on schedule (no off-box `pg_dump` for MVP).
-- Document restore procedure in runbook (TBD).
-- Prod content lives only in the DB — snapshots are the backup.
+- **Dokploy scheduled `pg_dump`** of `exartima_prod` → R2 destination `R2-dimitristrechas`, prefix `exartima/`.
+- Daily at 03:00 (server time, `0 3 * * *`), keeps the latest **14**.
+- Files: `exartima/exartima-db-c9r5br/backup-*.sql.gz`. Manual run: Dokploy → `exartima-db` → Backups → Run.
+- Restore: Dokploy → `exartima-db` → Backups → Restore (pick file). Restore procedure still untested.
+- Prod content lives only in the DB, so these dumps are the backup.
 
 ## PostHog (production only)
 

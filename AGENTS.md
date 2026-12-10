@@ -12,7 +12,7 @@ Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MV
 
 **MVP north star:** **decoder-first** — slang/alias lookup from the συνεργείο is primary; category browse is secondary.
 
-**Product phase:** MVP build complete + phases 2–6 built; production launch pending. Current status: [README.md](README.md#product-phase).
+**Product phase:** MVP build complete + phases 2–6 built; prod running as private preview on Dokploy domain, public launch pending `exartima.app`. Current status: [README.md](README.md#product-phase).
 
 ## Stack (fixed)
 
