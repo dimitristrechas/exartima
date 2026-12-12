@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Κατηγορίες',
-  description: 'Περιήγηση σε κατηγορίες ανταλλακτικών αυτοκινήτου.',
+  description: 'Περιήγηση σε κατηγορίες ανταλλακτικών και εργαλείων ανά τομέα.',
   alternates: { canonical: '/categories' },
   openGraph: { images: [{ url: DEFAULT_OG_IMAGE_PATH }] },
 };

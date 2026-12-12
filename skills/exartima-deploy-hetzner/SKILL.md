@@ -10,12 +10,11 @@ Read the full playbook: `docs/agent/deploy-hetzner.md`
 
 ## Reminders
 
-- **Single Hetzner VPS** · **Dokploy** + Traefik · one app (`exartima-prod`); no staging
-- **Cloudflare** proxy (Full strict); cache static only
-- **GHCR** public image `:prod` from `main`; **no build on VPS**
-- GitHub Actions: lint, typecheck, test, docker build, push, Dokploy webhook
-- **Migrations + seed:** automatic on container boot; seed imports new slugs once (`seed_imports` ledger)
-- Prod `/admin`, `/api/users`, `/api/graphql` behind **Cloudflare Access**
-- Prod DB on VPS (canonical content) + separate local DB; volume snapshots for backup
-- PostHog prod only, after consent; **Sentry** + **Uptime Kuma** `/api/health`
+- **Single Hetzner VPS (ARM64)** · **Dokploy** + Traefik · one app (`exartima-prod`); no staging
+- **Cloudflare** proxy (Full strict); cache static only (or Dokploy basic auth + `NOINDEX=true` during private preview)
+- **GHCR** public `linux/arm64` image `:prod` from `main`; **no build on VPS**
+- **Migrations + seed:** automatic on container boot (`SEED_ON_BOOT=1`, `seed_imports` ledger)
+- Prod `/admin`, `/api/users`, `/api/graphql`, `/api/graphql-playground` behind **Cloudflare Access**
+- Prod DB on VPS (canonical content) + separate local DB; scheduled `pg_dump` backups to R2
+- `NEXT_PUBLIC_POSTHOG_*` and `NEXT_PUBLIC_SENTRY_DSN` are build-time Docker args; PostHog runs prod-only after consent
 - Never commit secrets

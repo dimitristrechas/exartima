@@ -1,15 +1,15 @@
 # Playbook: Git workflow (Exartima)
 
-Branching, commits, and local hooks. PRD: [../PRD.md](../PRD.md) §10.1–10.4.
+Branching, commits, hooks, CI, and dependency updates. PRD: [../PRD.md](../PRD.md) §10.1–10.4.
 
 ## GitHub Flow
 
-1. Branch from `main` (e.g. `feat/hero-search`).
+1. Branch from `main` (e.g. `feat/hero-search`, `fix/search-aria-live`).
 2. Commit with Conventional Commits.
 3. Open PR → review → merge when CI/hooks pass.
 4. Deploy from `main`.
 
-`main` stays deployable. No long-lived `develop` in v1.
+`main` stays deployable. No long-lived `develop` branch.
 
 ## Commits
 
@@ -23,27 +23,32 @@ Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`. Optional scope:
 
 ## Lefthook
 
-Config: `lefthook.yml` (committed). Install once per clone:
+Config: [lefthook.yml](../../lefthook.yml). Install once per clone:
 
 ```bash
 lefthook install
 ```
 
-| Hook       | Typical commands                           |
-| ---------- | ------------------------------------------ |
-| pre-commit | Biome on staged files                      |
-| pre-push   | `pnpm lint`, `pnpm typecheck`, `pnpm test` |
+| Hook       | Commands                                                       |
+| ---------- | -------------------------------------------------------------- |
+| pre-commit | `biome check --no-errors-on-unmatched --write` on staged files |
+| pre-push   | `pnpm lint`, `pnpm typecheck`, `pnpm test`                     |
 
 Do not skip hooks unless the user explicitly requests `--no-verify`.
 
-## CI (GitHub Actions)
+## CI & Deploy (GitHub Actions)
 
-On PRs and deploy branches: `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest), then Docker build.
+- **PRs ([.github/workflows/ci.yml](../../.github/workflows/ci.yml)):** `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest) on `ubuntu-latest`, plus `linux/arm64` Docker build check on `ubuntu-24.04-arm`.
+- **Deploy ([.github/workflows/deploy.yml](../../.github/workflows/deploy.yml)):** on push to `main`, runs checks, builds/pushes `linux/arm64` image (`:prod` + `:<sha>`) to public GHCR, and triggers the Dokploy webhook. See [deploy-hetzner.md](deploy-hetzner.md).
 
-Deploy branch: `main` pushes image to public GHCR (`:prod`), triggers Dokploy webhook. See [deploy-hetzner.md](deploy-hetzner.md).
+## Dependency updates (Renovate)
+
+- Self-hosted via [.github/workflows/renovate.yml](../../.github/workflows/renovate.yml) + [renovate.json](../../renovate.json) + [.github/renovate/config.js](../../.github/renovate/config.js).
+- Minor/patch/digest deps automerge after CI, **except** `payload`/`@payloadcms/*`, `react`/`react-dom`, `@biomejs/biome` (runs `biome migrate` + format on branch), `node` major, and `postgres`.
+- **Postgres & Node sync:** [tests/versions-sync.test.ts](../../tests/versions-sync.test.ts) fails CI if [Dockerfile](../../Dockerfile) drifts from [.nvmrc](../../.nvmrc) or [docker-compose.yml](../../docker-compose.yml) drifts from `POSTGRES_MAJOR` in [src/shared/postgres.ts](../../src/shared/postgres.ts).
 
 ## Lint & format
 
-**Biome** — `pnpm lint` → `biome check`. See PRD §10.4 for ESLint/Oxlint comparison.
+**Biome** ([biome.json](../../biome.json)): `pnpm lint` runs `biome check .`; `pnpm format` runs `biome check --write .`. Excludes generated `src/payload-types.ts`, `src/app/(payload)`, `src/migrations`, and `pnpm-lock.yaml`.
 
 WCAG AA launch checklist is separate ([a11y-aa.md](a11y-aa.md)).
