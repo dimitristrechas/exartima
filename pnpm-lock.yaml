@@ -202,7 +202,7 @@ importers:
         version: 3.95.0(@types/react@19.3.3)(monaco-editor@0.56.0)(next@16.5.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.95.0(graphql@16.15.0)(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
       '@sentry/nextjs':
         specifier: 11.27.0
-        version: 11.27.0(next@16.5.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))
+        version: 11.27.0(next@16.5.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))
       cloudinary:
         specifier: 2.11.0
         version: 2.11.0
@@ -222,8 +222,8 @@ importers:
         specifier: 3.95.0
         version: 3.95.0(graphql@16.15.0)(typescript@7.0.2)
       posthog-js:
-        specifier: 1.458.9
-        version: 1.458.9(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.458.10
+        version: 1.458.10(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -250,17 +250,17 @@ importers:
         specifier: 2.3.2
         version: 2.3.2
       tsx:
-        specifier: 4.23.15
-        version: 4.23.15
+        specifier: 4.23.16
+        version: 4.23.16
       typescript:
         specifier: 7.0.2
         version: 7.0.2
       vite-tsconfig-paths:
         specifier: 6.1.1
-        version: 6.1.1(typescript@7.0.2)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))
+        version: 6.1.1(typescript@7.0.2)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@20.11.6)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@20.11.6)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))
 
 packages:
 
@@ -3151,8 +3151,8 @@ packages:
     resolution: {integrity: sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==}
     engines: {node: '>=0.10.0'}
 
-  posthog-js@1.458.9:
-    resolution: {integrity: sha512-CAmy79oRk/PeqOcOQaY18xMMGrNEdYXsVOkJ4XXKM1R/azX/zJOTwOraDVGcGMuCl9QDhQ40emYQJ+SbHcucYw==}
+  posthog-js@1.458.10:
+    resolution: {integrity: sha512-Bg+TiCAIto3SZHP1Bq2qvnmic7yB0GBgV04TU0dw6+g/XyLWld74AYOgjLsDhr+Pt74OpfR3xFUstzpDEMyMlQ==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -3464,6 +3464,11 @@ packages:
 
   tsx@4.23.15:
     resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -5037,7 +5042,7 @@ snapshots:
     optionalDependencies:
       rollup: 4.62.5
 
-  '@sentry/cloudflare@11.27.0(rollup@4.62.5)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))':
+  '@sentry/cloudflare@11.27.0(rollup@4.62.5)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@sentry/bundler-plugins': 11.27.0(rollup@4.62.5)
@@ -5047,7 +5052,7 @@ snapshots:
       '@sentry/server-utils': 11.27.0
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)
+      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)
     transitivePeerDependencies:
       - rollup
       - webpack
@@ -5062,13 +5067,13 @@ snapshots:
     dependencies:
       '@sentry/core': 11.27.0
 
-  '@sentry/nextjs@11.27.0(next@16.5.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))':
+  '@sentry/nextjs@11.27.0(next@16.5.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@rollup/plugin-commonjs': 28.0.1(rollup@4.62.5)
       '@sentry/browser-utils': 11.27.0
       '@sentry/bundler-plugins': 11.27.0(rollup@4.62.5)
-      '@sentry/cloudflare': 11.27.0(rollup@4.62.5)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))
+      '@sentry/cloudflare': 11.27.0(rollup@4.62.5)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))
       '@sentry/conventions': 0.38.0
       '@sentry/core': 11.27.0
       '@sentry/node': 11.27.0(rollup@4.62.5)
@@ -5288,14 +5293,14 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@vitest/mocker@5.1.2(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))':
+  '@vitest/mocker@5.1.2(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)
+      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)
 
   '@vitest/spy@5.1.2': {}
 
@@ -6412,7 +6417,7 @@ snapshots:
     dependencies:
       xtend: 4.0.2
 
-  posthog-js@1.458.9(@types/react@19.3.3)(react@19.3.1):
+  posthog-js@1.458.10(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@posthog/browser-common': 0.16.4
       '@posthog/core': 1.73.1
@@ -6740,6 +6745,12 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
+  tsx@4.23.16:
+    dependencies:
+      esbuild: 0.28.2
+    optionalDependencies:
+      fsevents: 2.3.3
+
   typescript@7.0.2:
     optionalDependencies:
       '@typescript/typescript-aix-ppc64': 7.0.2
@@ -6812,17 +6823,17 @@ snapshots:
       '@types/unist': 3.0.3
       unist-util-stringify-position: 4.0.0
 
-  vite-tsconfig-paths@6.1.1(typescript@7.0.2)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)):
+  vite-tsconfig-paths@6.1.1(typescript@7.0.2)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)):
     dependencies:
       debug: 4.4.3
       globrex: 0.1.2
       tsconfck: 3.1.6(typescript@7.0.2)
-      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)
+      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15):
+  vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16):
     dependencies:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -6834,12 +6845,12 @@ snapshots:
       '@types/node': 26.6.12
       fsevents: 2.3.3
       sass: 1.77.4
-      tsx: 4.23.15
+      tsx: 4.23.16
 
-  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@20.11.6)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)):
+  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(happy-dom@20.11.6)(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15))
+      '@vitest/mocker': 5.1.2(vite@7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -6850,7 +6861,7 @@ snapshots:
       tinybench: 6.2.4
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.15)
+      vite: 7.3.6(@types/node@26.6.12)(sass@1.77.4)(tsx@4.23.16)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
