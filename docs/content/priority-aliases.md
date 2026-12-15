@@ -1,6 +1,6 @@
 # Priority aliases (slang-first seed)
 
-Canonical list for MVP content seeding and homepage/search chips.
+Canonical list for slang-first content seeding across all six domains and homepage/search chips.
 PRD: [§6](../PRD.md#6-content-model-payload-cms), [§5.1](../PRD.md#51-homepage).
 
 **Rules:**

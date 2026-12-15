@@ -8,13 +8,13 @@ description: Propose N Greek garage terms/aliases for admin approval using web r
 
 Read the full playbook: `docs/agent/suggest-terms.md`
 
-**Argument:** desired term count N (default 20 if unspecified).
+**Argument:** desired term count N (default 20 if unspecified) and optional target domain (defaults to `car`; any of the 6 active domains supported).
 
 ## Quick checklist
 
 - [ ] Read PRD §12 evidence tiers + `docs/content/priority-aliases.md` + `seed/` (dedupe)
 - [ ] Web research across Tier A / A2 / B sources
-- [ ] Mainland ΚΝΕ only — no Cypriot variants; `car` domain only
+- [ ] Mainland ΚΝΕ only: no Cypriot variants; scoped to requested domain(s)
 - [ ] Confidence: high / medium-high / medium / low per playbook rules (evidence-derived)
 - [ ] Every term cites ≥1 real URL with tier tag
 - [ ] Write `docs/content/proposals/YYYY-MM-DD-N-terms.md` + present table in chat

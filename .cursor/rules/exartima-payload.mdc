@@ -1,25 +1,26 @@
 ---
 description: Payload CMS collections and domain rules for Exartima
-globs: "**/payload.config.ts,src/payload/**/*.{ts,tsx}"
+globs: "src/payload.config.ts,src/collections/**/*.ts,src/seed/**/*.ts,src/storage/**/*.ts,src/migrations/**/*.ts"
 alwaysApply: false
 ---
 
 # Exartima Payload
 
-Collections: `categories`, `parts` (MVP); `content_reports` (Phase 2).
+Collections: `categories`, `parts`, `media`, `content_reports`, `seed_imports`, `users`.
 
 ## Domain enum
 
 `car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
-All six domains publish at launch.
+All six domains are published.
 
 ## Required behavior
 
-- `publishedAt` set when part first published
-- `image_alt_el` required when image present
+- `publishedAt` set automatically on first publish (`_status: 'published'`)
+- `image_alt_el` required when `image` is present
 - `summary_el` max 160 characters
+- `search_text_el` computed on `beforeChange` (hidden field)
 - Single admin user; no public registration; prod `/admin` behind Cloudflare Access; local has its own DB; commit migrations (`prodMigrations` on boot)
-- Cloudinary for uploads
+- Cloudinary for uploads when `CLOUDINARY_*` env vars are configured
 
 Schema details: [docs/agent/payload-schema.md](../../docs/agent/payload-schema.md)

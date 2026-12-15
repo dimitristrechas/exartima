@@ -1,48 +1,50 @@
 # AGENTS.md — Exartima
 
-This repository is optimized for **Cursor**, **OpenAI Codex**, **Claude Code**, and **OpenCode**.
+This repository is configured for **Cursor**, **OpenAI Codex**, **Claude Code**, and **OpenCode**.
 
-## Start here (both tools)
+## Start here (all harnesses)
 
-Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and follow the **MVP implementation order** below.
+Before non-trivial work, read **[docs/PRD.md](docs/PRD.md)** and check the relevant playbook under **[docs/agent/](docs/agent/)**.
 
 ## Project snapshot
 
-**Exartima** is a Greek-first web reference for car parts and garage slang. Users search or browse to learn what a part is and what their mechanic meant. Launches with **all six domains** (car first; moto, scooter, tool, construction, farm). Educational only — not repair advice.
+**Exartima** is a Greek-first educational reference for parts, tools, and garage slang across **all six domains** (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`). Educational only: not repair advice.
 
-**MVP north star:** **decoder-first** — slang/alias lookup from the συνεργείο is primary; category browse is secondary.
+**North star:** **decoder-first**. Slang/alias lookup from the συνεργείο is primary; category browse is secondary.
 
-**Product phase:** MVP build complete + phases 2–6 built; prod running as private preview on Dokploy domain, public launch pending `exartima.app`. Current status: [README.md](README.md#product-phase).
+**Product phase:** Phases 0–6 built & verified (164 parts, 26 categories); prod runs as private preview on Dokploy, public launch on `exartima.app` pending domain + updated AA re-check. Current status: [README.md](README.md#product-phase).
 
 ## Stack (fixed)
 
-| Layer              | Choice                                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------ |
-| App                | Next.js App Router + Payload CMS 3 (embedded)                                                          |
-| Runtime            | **Node 26 LTS** · TypeScript **`strict: true`**                                                        |
-| Rendering          | **SSR** on every request                                                                               |
-| Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                                         |
-| Database           | **Postgres** — prod DB on VPS; separate local DB (`docker-compose`); no staging                        |
-| Hosting            | **Single Hetzner VPS** · **Dokploy** + Traefik · **Cloudflare** (Full strict)                          |
-| Domains            | `exartima.app` (prod only)                                                                             |
-| Images             | **Cloudinary**                                                                                         |
-| Analytics          | **PostHog Cloud EU** on production only, after consent (no Umami)                                      |
-| Observability      | **Sentry** (errors) · **Uptime Kuma** (`/api/health`)                                                  |
-| Public CSS         | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS)                                                   |
-| Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                                                 |
-| Public UI language | Greek (`lang="el"`)                                                                                    |
-| Deploy             | **GitHub Actions** → public **GHCR** → Dokploy webhook; no build on VPS                                |
-| Tests              | **Vitest** (search, seed lint); no Playwright E2E suite for MVP; **agent-browser** for local UI checks |
-| Admin              | `/admin` on **prod** (Cloudflare Access + Payload login) and **local** (own DB)                        |
+| Layer              | Choice                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| App                | Next.js App Router + Payload CMS 3 (embedded)                                                       |
+| Runtime            | **Node 26 LTS** (`.nvmrc`) · TypeScript **`strict: true`**                                          |
+| Rendering          | **SSR** on every request (`force-dynamic`)                                                          |
+| Data               | **Payload Local API** (pages) · **Postgres SQL** (search only)                                      |
+| Database           | **Postgres 19**: prod DB on VPS (`exartima_prod`); separate local DB (`docker-compose`); no staging |
+| Hosting            | **Single Hetzner VPS (ARM64)** · **Dokploy** + Traefik · **Cloudflare** (Full strict)               |
+| Domains            | `exartima.app` (prod only)                                                                          |
+| Images             | **Cloudinary** (optional)                                                                           |
+| Analytics          | **PostHog Cloud EU** on production only, after consent (currently records `consent_accepted` only)  |
+| Observability      | **Sentry** (errors, no PII) · **Uptime Kuma** (`/api/health`)                                       |
+| Public CSS         | **Native CSS** + CSS Modules (no Tailwind/CSS-in-JS)                                                |
+| Accessibility      | **WCAG 2.1 Level AA** (launch blocker)                                                              |
+| Public UI language | Greek (`lang="el"`)                                                                                 |
+| Deploy             | **GitHub Actions** (`ubuntu-24.04-arm`) → public **GHCR** (`:prod`) → Dokploy webhook; no VPS build |
+| Tests              | **Vitest** (unit, search, seed lint, version sync); **agent-browser** for local UI checks           |
+| Admin              | `/admin` on **prod** (Cloudflare Access + Payload login) and **local** (own DB)                     |
 
-## Repository map (update when code exists)
+## Repository map
 
 ```
 docs/PRD.md                      Product requirements
-docs/agent/                      Portable playbooks (all harnesses)
+docs/a11y-launch-gate-report.md  Phase 1 AA baseline & post-MVP re-check scope
+docs/agent/                      Portable playbooks (canonical role/workflow guides)
 docs/content/priority-aliases.md Slang-first alias list + chip flags
-seed/                            Git-canonical part/category seed (hybrid model)
-scripts/                         Seed / utility scripts
+docs/content/proposals/          Admin-reviewed term proposal logs
+seed/                            Bootstrap categories.json + parts.json
+scripts/                         CLI scripts (seed.ts, generate-og-image.ts)
 AGENTS.md                        Onboarding (Codex auto-loads; Claude via CLAUDE.md symlink)
 CLAUDE.md                        Symlink → AGENTS.md (Claude Code)
 agents/                          Canonical subagents (edit here)
@@ -50,170 +52,105 @@ skills/                          Canonical skills (edit here)
 .cursor/                         Cursor rules + symlinks to agents/ and skills/
 .claude/                         Claude Code symlinks to agents/ and skills/
 .opencode/                       OpenCode symlinks to agents/ and skills/
-src/app/(frontend)/              Next.js public routes (SSR)
-src/app/(payload)/               Payload admin + API routes
-src/app/api/                     Public API routes (/api/health, /api/search-suggestions)
-src/collections/                 Payload collections (categories, media, parts, users)
-src/components/                  Shared React components (consent, lexical, media, search)
-src/payload.config.ts            Payload + Next config entry
-src/payload-types.ts             Generated Payload types
-src/search/                      Postgres search + ranking + suggestions
-src/shared/                      Pure helpers (chips, domains, Greek normalization, icons, etc.)
-src/storage/                     Cloudinary adapter for Payload plugin
-src/types/                       Additional global type declarations
-tests/                           Vitest tests
-src/app/(frontend)/styles.css    Global design tokens
+src/app/(frontend)/              Next.js public routes (SSR) + styles.css
+src/app/(payload)/               Payload admin + REST/GraphQL API routes
+src/app/api/                     Public APIs (/api/alias-redirect, /api/health, /api/reports, /api/search-suggestions)
+src/collections/                 Payload collections (categories, content_reports, media, parts, seed_imports, users)
+src/components/                  UI components (brand, consent, lexical, media, report, search, share)
+src/migrations/                  Committed Postgres migrations (prodMigrations)
+src/reports/                     Report validation, alias-redirect resolution, rate limiter
+src/search/                      Postgres search query, tiered ranking, suggestions
+src/seed/                        runSeed.ts (boot + CLI seed runner)
+src/shared/                      Pure helpers (chips, cloudinaryUrl, domains, lexicalText, normalizeGreek, ogImage, partBlocks, postgres, relatedParts, siteUrl, tableExists)
+src/storage/                     Cloudinary adapter for Payload cloud-storage plugin
+src/types/                       Global type declarations (Web Speech API)
+src/proxy.ts                     Admin kill-switch, /ο/:alias rewrite, X-Robots-Tag noindex
+src/instrumentation.ts           Sentry init + startup Payload init when SEED_ON_BOOT=1
+tests/                           Vitest suite
 ```
 
-## Git workflow (GitHub Flow)
+## Git workflow
 
-Full spec: [docs/PRD.md §10.1–10.5](docs/PRD.md#10-infrastructure-tooling--styling).
+See [docs/agent/git-workflow.md](docs/agent/git-workflow.md) and [docs/PRD.md §10.1–10.4](docs/PRD.md#101-git--branching).
 
-| Rule              | Detail                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| Branching         | **GitHub Flow** — `main` is deployable; feature branches → PR → merge                              |
-| Production deploy | `main` → GHCR `:prod` → Dokploy → `exartima.app`; migrations + new seed slugs apply on boot        |
-| Branch names      | Descriptive, e.g. `feat/homepage-search`, `fix/search-aria-live`                                   |
-| Commits           | **Conventional Commits** — `feat: …`, `fix: …`, `docs: …`, `chore: …` (imperative, lowercase type) |
-| Hooks             | **Lefthook** — pre-commit (Biome on staged files), pre-push (lint + typecheck + test)              |
-| Direct to `main`  | Avoid for feature work; use branch + PR                                                            |
+- **Branching:** GitHub Flow. Branch from `main`, PR → CI green → merge (`main` deploys to prod). Avoid direct feature commits to `main`.
+- **Commits:** Conventional Commits (`feat: …`, `fix: …`, `docs: …`, `chore: …`).
+- **Hooks:** Lefthook (`lefthook install`) runs Biome on pre-commit and `lint` + `typecheck` + `test` on pre-push. Never pass `--no-verify` unless the user asks.
 
-After clone (once scaffold exists): `lefthook install`. Do not use `--no-verify` unless the user explicitly asks.
-
-## Commands (update when package.json exists)
+## Commands
 
 ```bash
-# Placeholders — replace with real scripts after scaffold
-pnpm install
-lefthook install  # git hooks (pre-commit, pre-push)
-pnpm dev          # local Next.js + Payload
-pnpm build
-pnpm start        # production
-pnpm lint         # biome check (target)
-pnpm typecheck    # tsc --noEmit (target)
-pnpm test         # vitest (target)
-pnpm seed         # import seed/ into DB (target)
+pnpm install              # install dependencies
+lefthook install          # install git hooks
+pnpm dev                  # local Next.js + Payload on http://localhost:3005
+pnpm devsafe              # clear .next and run dev on port 3005
+pnpm build                # production standalone build
+pnpm start                # run production server
+pnpm lint                 # biome check .
+pnpm format               # biome check --write .
+pnpm typecheck            # tsc --noEmit
+pnpm test                 # vitest run
+pnpm seed                 # import new seed/ slugs (--update overwrites local DB)
+pnpm payload              # Payload CLI (e.g. migrate:create)
+pnpm generate:types       # regenerate src/payload-types.ts
+pnpm generate:importmap   # regenerate Payload admin importMap
 ```
 
-Do **not** invent secrets. Use `.env.example` when added.
+Do **not** invent secrets. Copy `.env.example` to `.env` for local configuration. MCP server configs for harnesses live in `.mcp.json`, `.cursor/mcp.json`, and `opencode.json`.
 
-## MVP implementation order
+## MVP build record
 
-**16 sequential steps** — do not start step N+1 until step N verification passes. Full build spec + verify checklists: **[docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md)**.
-
-| Step   | Scope                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------ |
-| **1**  | Local monolith: Next.js + Payload + Postgres (`.env.example`, `pnpm dev`, `/admin`)                                |
-| **2**  | Toolchain: Biome, Lefthook, Vitest smoke test                                                                      |
-| **3**  | Collections `categories`, `parts` (body blocks), publish hooks — [payload-schema.md](docs/agent/payload-schema.md) |
-| **4**  | Seed pipeline + **pilot** 3–5 parts; seed lint for alias collisions                                                |
-| **5**  | Dockerfile (`standalone`, Node 26) + `GET /api/health` (Postgres check)                                            |
-| **6**  | Public layout (`lang="el"`, skip link, footer) + legal pages                                                       |
-| **7**  | Consent banner + PostHog gate (prod + opt-in only)                                                                 |
-| **8**  | Homepage: hero search, chips, recent parts, categories                                                             |
-| **9**  | Search: diacritic-insensitive, tiered ranking, disambiguation, `aria-live`                                         |
-| **10** | Category + part pages; aliases; related sections                                                                   |
-| **11** | STT (`el-GR`) on home + search                                                                                     |
-| **12** | Cloudinary images (optional; no fallback icon when missing)                                                        |
-| **13** | SEO: meta, sitemap, Open Graph; `noindex` env flag                                                                 |
-| **14** | Scale seed to **~50** slang-first parts                                                                            |
-| **15** | CI/CD: GitHub Actions → GHCR → Dokploy; prod `/admin` behind Cloudflare Access                                     |
-| **16** | [a11y-aa.md](docs/agent/a11y-aa.md) launch gate — block launch if fail                                             |
-
-**First PR:** steps 1–2 only. **Second PR:** steps 3–4. Do not ship CI/CD (step 15) before `/api/health` (step 5).
-
-Full DoD and launch gate: PRD §13.
+All **16 MVP steps** are complete; historical checklists live in **[docs/agent/mvp-build-order.md](docs/agent/mvp-build-order.md)**.
 
 ## Non-negotiables
 
 - **Decoder-first** — optimize for slang/alias lookup, not even category coverage.
-- **No** `/οροι-συνεργειου` (no separate garage glossary section).
-- Aliases on part pages + search only.
-- Canonical part URL: `/parts/:slug` (not nested under category). All routes are English/ASCII — UI copy stays Greek.
-- Friend-tone Greek (εσύ); see PRD §8.
+- **No** `/οροι-συνεργειου` (no separate garage glossary section); aliases live on part pages and search.
+- Canonical part URL: `/parts/:slug` (English/ASCII routes; UI copy Greek; `/ο/:alias` 307 redirects via `src/proxy.ts`).
+- Friend-tone Greek (εσύ); see [docs/PRD.md §8](docs/PRD.md#8-brand--language).
 - WCAG **2.1 AA** on public site — not AAA, not deferred.
 - **PostHog only after consent**; no analytics locally.
-- **No staging.** Two separate environments: **prod** (VPS DB) and **local** (`docker-compose` DB). Never point local at prod.
-- Prod content is edited in **prod `/admin`** (behind Cloudflare Access); no public registration.
-- **Prod DB is canonical for content.** `seed/` only adds new slugs: each new slug in `seed/` is imported **once**, automatically on deploy (`SEED_ON_BOOT=1`, after migrations); `seed_imports` ledger means existing docs are never overwritten and deleted docs stay deleted. `pnpm seed --update` (overwrite) is for local only.
-- Schema changes via committed migrations (`pnpm payload migrate:create`); prod applies them on boot. No manual prod DB commands.
-- No commits unless the user asks.
-- Do not commit `.env` or secrets.
+- **No staging.** Separate prod and local DBs (`exartima_prod` vs `docker-compose`); never point local at prod.
+- **Prod DB is canonical for content** (edited in prod `/admin` behind Cloudflare Access; no public registration). `SEED_ON_BOOT=1` runs migrations and imports unseen `seed/` slugs once (`seed_imports` ledger); `pnpm seed --update` is local only.
+- Schema changes via committed migrations (`pnpm payload migrate:create`); no manual prod DB edits.
+- No commits unless the user asks; never commit `.env` or secrets.
 
 ## Harness layout (single source, symlinks)
 
 Shared agent/skill content lives once under `agents/` and `skills/`. Each harness directory symlinks to those files — **edit the canonical paths**, not the symlinks.
 
-| Harness         | Onboarding                           | Subagents                       | Skills                          | Rules / notes                                |
-| --------------- | ------------------------------------ | ------------------------------- | ------------------------------- | -------------------------------------------- |
-| **Cursor**      | [AGENTS.md](AGENTS.md)               | `.cursor/agents/` → `agents/`   | `.cursor/skills/` → `skills/`   | `.cursor/rules/` (Cursor-only)               |
-| **Codex**       | [AGENTS.md](AGENTS.md) (auto-loaded) | —                               | —                               | Playbooks in `docs/agent/`                   |
-| **Claude Code** | [CLAUDE.md](CLAUDE.md) → `AGENTS.md` | `.claude/agents/` → `agents/`   | `.claude/skills/` → `skills/`   | No duplicated rules; essentials in AGENTS.md |
-| **OpenCode**    | [AGENTS.md](AGENTS.md)               | `.opencode/agents/` → `agents/` | `.opencode/skills/` → `skills/` | Playbooks in `docs/agent/`                   |
+| Harness         | Onboarding                           | Subagents                       | Skills                          | Rules / notes                       |
+| --------------- | ------------------------------------ | ------------------------------- | ------------------------------- | ----------------------------------- |
+| **Cursor**      | [AGENTS.md](AGENTS.md)               | `.cursor/agents/` → `agents/`   | `.cursor/skills/` → `skills/`   | `.cursor/rules/` (Cursor-only)      |
+| **Codex**       | [AGENTS.md](AGENTS.md) (auto-loaded) | -                               | -                               | Playbooks in `docs/agent/`          |
+| **Claude Code** | [CLAUDE.md](CLAUDE.md) → `AGENTS.md` | `.claude/agents/` → `agents/`   | `.claude/skills/` → `skills/`   | Essentials in AGENTS.md + playbooks |
+| **OpenCode**    | [AGENTS.md](AGENTS.md)               | `.opencode/agents/` → `agents/` | `.opencode/skills/` → `skills/` | Playbooks in `docs/agent/`          |
 
-Playbooks in `docs/agent/` are harness-neutral and shared by all four.
+## Specialized roles & workflows
 
-## Specialized roles
-
-| Role              | Subagent (`agents/`)   | Playbook                                                     |
-| ----------------- | ---------------------- | ------------------------------------------------------------ |
-| Content / Payload | `exartima-content.md`  | [docs/agent/content.md](docs/agent/content.md)               |
-| Public frontend   | `exartima-frontend.md` | [docs/agent/frontend.md](docs/agent/frontend.md)             |
-| Accessibility AA  | `exartima-a11y.md`     | [docs/agent/a11y-aa.md](docs/agent/a11y-aa.md)               |
-| Infra / deploy    | `exartima-infra.md`    | [docs/agent/deploy-hetzner.md](docs/agent/deploy-hetzner.md) |
-
-## Workflow index
-
-| Task                           | Skill (`skills/`)          | Playbook                                            |
-| ------------------------------ | -------------------------- | --------------------------------------------------- |
-| MVP build sequence             | —                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
-| Git / commits / hooks          | —                          | [git-workflow.md](docs/agent/git-workflow.md)       |
-| Write/edit part                | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
-| Suggest terms for approval (N) | `exartima-suggest-terms/`  | [suggest-terms.md](docs/agent/suggest-terms.md)     |
-| Change schema                  | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
-| Review a11y                    | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
-| Verify UI locally              | `exartima-ui-check/`       | [ui-check.md](docs/agent/ui-check.md)               |
-| Deploy VPS                     | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
-
-## Cursor-only
-
-- **Rules:** `.cursor/rules/exartima-core.mdc` (always), `exartima-css.mdc`, `exartima-next-public.mdc`, `exartima-payload.mdc`.
-- **Subagents:** Use Task tool with agents in `agents/` (also at `.cursor/agents/`).
-- **Skills:** Read skill `SKILL.md` in `skills/` (also at `.cursor/skills/`), then linked playbook.
-
-## Codex-only
-
-- No `skills/` invocation — open the **playbook** from the workflow index.
-- `AGENTS.md` is auto-loaded; **you must read `docs/PRD.md`** for full requirements.
-- Optional personal overrides: `~/.codex/AGENTS.md` (not in repo).
-- Keep combined project docs under ~32 KiB; long checklists live in `docs/agent/`.
-
-## Claude Code-only
-
-- `CLAUDE.md` symlinks to `AGENTS.md` — do not duplicate onboarding text.
-- Subagents and skills resolve via `.claude/agents/` and `.claude/skills/` symlinks.
-- Cursor rules (`.cursor/rules/`) are not mirrored; follow essentials in AGENTS.md + PRD.
-
-## OpenCode-only
-
-- Subagents and skills resolve via `.opencode/agents/` and `.opencode/skills/` symlinks.
-- Read playbooks directly from `docs/agent/` when a skill points there.
-- No duplicated onboarding — start from `AGENTS.md`.
+| Task / Role                    | Subagent (`agents/`)   | Skill (`skills/`)          | Playbook (`docs/agent/`)                            |
+| ------------------------------ | ---------------------- | -------------------------- | --------------------------------------------------- |
+| Content / Payload authoring    | `exartima-content.md`  | `exartima-write-part/`     | [content.md](docs/agent/content.md)                 |
+| Suggest terms for approval (N) | -                      | `exartima-suggest-terms/`  | [suggest-terms.md](docs/agent/suggest-terms.md)     |
+| Change Payload schema          | -                      | `exartima-payload-schema/` | [payload-schema.md](docs/agent/payload-schema.md)   |
+| Public frontend                | `exartima-frontend.md` | -                          | [frontend.md](docs/agent/frontend.md)               |
+| Verify UI locally              | -                      | `exartima-ui-check/`       | [ui-check.md](docs/agent/ui-check.md)               |
+| Accessibility AA review        | `exartima-a11y.md`     | `exartima-a11y-aa/`        | [a11y-aa.md](docs/agent/a11y-aa.md)                 |
+| Infra / Hetzner deploy         | `exartima-infra.md`    | `exartima-deploy-hetzner/` | [deploy-hetzner.md](docs/agent/deploy-hetzner.md)   |
+| Git / commits / hooks / CI     | -                      | -                          | [git-workflow.md](docs/agent/git-workflow.md)       |
+| Historical MVP build sequence  | -                      | -                          | [mvp-build-order.md](docs/agent/mvp-build-order.md) |
 
 ## Working agreements
 
-- PRD + this file override chat assumptions.
-- **[README.md](README.md)** always includes a **Product phase** overview (current phase + roadmap table); update it when advancing phases — see PRD §11.
+- [docs/PRD.md](docs/PRD.md) + this file override chat assumptions.
+- **[README.md](README.md)** always includes a **Product phase** overview; update it when advancing phases.
 - Update this file when commands or paths change.
 - Prefer minimal diffs; match existing conventions.
-- Follow **GitHub Flow** and **Conventional Commits** (`feat: description`); respect **Lefthook** hooks.
 - Payload `/admin` styling: default Payload UI — do not restyle unless asked.
 
-## Domain enum (content)
+## Domain enum (all six published)
 
-`car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland` (farm)
-
-All six domains are published at launch.
+`car` | `motorcycle` | `scooter` | `tool` | `construction` | `farmland`
 
 <!-- BEGIN:nextjs-agent-rules -->
 

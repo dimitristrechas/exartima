@@ -8,21 +8,21 @@ PRD: [../PRD.md](../PRD.md) §12 (evidence tiers), §5.2 (search), §6 (content 
 
 ## Invocation
 
-- Argument: **desired term count N** (default **20** if unspecified).
+- Argument: **desired term count N** (default **20** if unspecified) and optional target domain (defaults to `car`; any of the 6 active domains supported: `car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`).
 - All four harnesses: Claude Code / OpenCode / Cursor via the `exartima-suggest-terms` skill; Codex by reading this playbook directly.
 
 ## Workflow
 
-1. **Load context:** read PRD §12 evidence tiers, `docs/content/priority-aliases.md`, and `seed/` (if present) to know existing terms.
+1. **Load context:** read PRD §12 evidence tiers, `docs/content/priority-aliases.md`, and `seed/` to know existing terms.
 2. **Research (web search required):** find candidate terms from the accepted tiers:
    - **Tier A** — lexicographic/academic/journalistic: motori.gr glossary, ELETO terminology papers, Glavopoulos glossary, ΤΕΕ/ΕΛΟΤ, translatum.
    - **Tier A2** — commercial taxonomies: Skroutz category tree, TecDoc-derived Greek catalogs (strongest anchor for canonical `name_el`).
    - **Tier B** — live usage: forums (autoin.gr etc.), enthusiast blogs, Car.gr / used-parts listing titles, Skroutz search autocomplete (demand signal).
 3. **Filter:**
    - Mainland Standard Modern Greek (ΚΝΕ) register only — **exclude Cypriot variants entirely** (e.g. στόπερ, ριμς, ραδιατέρ).
-   - v1: `car` domain only.
+   - Scope to requested domain(s) (default `car`).
    - Deduplicate against existing terms and previous proposals in `docs/content/proposals/`.
-   - Driver-culture slang that is not a part/alias (e.g. κόντρα, λέζας) is out of scope.
+   - Driver-culture slang that is not a part/alias/tool (e.g. κόντρα, λέζας) is out of scope.
 4. **Score confidence** (evidence-derived, never model self-report):
 
    | Band        | Rule                                                         |

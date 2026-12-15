@@ -5,31 +5,13 @@ alwaysApply: true
 
 # Exartima core
 
-Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before large changes.
+Read [AGENTS.md](../../AGENTS.md) and [docs/PRD.md](../../docs/PRD.md) before non-trivial changes.
 
-## Stack (do not substitute)
+## Non-negotiables (see AGENTS.md for full stack & repo map)
 
-- Next.js + Payload CMS 3 on Hetzner VPS (**Dokploy** + Traefik, **Cloudflare** Full strict)
-- Postgres · Cloudinary · PostHog Cloud EU (prod, after consent) · Sentry · Uptime Kuma
-- SSR · Payload Local API (pages) · Postgres SQL (search only) · Node 26 LTS · TypeScript strict
-- Native CSS on public site (no Tailwind/CSS-in-JS)
-- WCAG 2.1 **Level AA** on public UI
-- Prod `/admin` behind Cloudflare Access; local dev uses its own DB; prod DB is canonical for content
-
-## Product rules
-
-- Greek public UI only (`lang="el"`); friend tone (εσύ)
-- **Decoder-first** — slang/alias lookup is the MVP north star
-- Launch domains: all six (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`)
-- No `/οροι-συνεργειου` — aliases on part pages + search
-- Part canonical URL: `/parts/:slug` — routes English/ASCII, UI Greek
-- No commits unless user asks; no secrets in repo
-- **GitHub Flow** + **Conventional Commits** (`feat: …`); **Lefthook** pre-commit/pre-push — see PRD §10.1–10.3
-
-## Docs
-
-- Playbooks: `docs/agent/`
-- MVP build order (16 steps): [docs/agent/mvp-build-order.md](../../docs/agent/mvp-build-order.md)
-- Content help: `exartima-write-part` skill
-- **UI verification:** use the **agent-browser** CLI via `exartima-ui-check` skill; playbook [docs/agent/ui-check.md](../../docs/agent/ui-check.md)
-- **README.md** must include a **Product phase** overview: current phase, short status, and roadmap table (sync with [PRD §11](../../docs/PRD.md#11-roadmap)); update when phase changes
+- **Stack:** Next.js App Router + Payload CMS 3 + Postgres on Hetzner VPS (**Dokploy** + Traefik, **Cloudflare** Full strict), Node 26 LTS, TypeScript `strict`, SSR, Payload Local API + Postgres SQL search only, Native CSS, WCAG 2.1 **Level AA**
+- **Product:** Greek public UI (`lang="el"`), friend tone (εσύ), **decoder-first**, all six domains (`car`, `motorcycle`, `scooter`, `tool`, `construction`, `farmland`) active
+- **Routes:** English/ASCII only (`/parts/:slug` canonical; `/ο/:alias` 307 via `src/proxy.ts`); **never** build `/οροι-συνεργειου`
+- **Data & privacy:** Prod DB is canonical (`SEED_ON_BOOT=1` imports new `seed/` slugs once); PostHog Cloud EU prod-only after opt-in; Sentry errors
+- **Git:** GitHub Flow + Conventional Commits + Lefthook; no commits unless asked; no secrets in repo
+- **Verification:** `pnpm dev` runs on `http://localhost:3005`; verify public UI with **agent-browser** ([docs/agent/ui-check.md](../../docs/agent/ui-check.md)); keep [README.md](../../README.md#product-phase) synced when phase advances

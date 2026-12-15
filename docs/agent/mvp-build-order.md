@@ -1,14 +1,12 @@
-# Playbook: MVP build order (16 steps)
+# Playbook: MVP build order (16 steps, completed)
 
-Sequential implementation plan for Phase 1. **Do not start step N+1 until step N verification passes.**
+> **Status:** All 16 MVP steps **complete** (and Phases 2–6 built). Kept as the historical Phase 1 build record. Current specs live in [frontend.md](frontend.md), [payload-schema.md](payload-schema.md), [content.md](content.md), and [deploy-hetzner.md](deploy-hetzner.md); local dev runs on `http://localhost:3005`.
 
-**Browser verification:** every browser-based `Verify` item below runs through the **agent-browser** CLI against `http://localhost:3000` per [ui-check.md](ui-check.md). Do not mark a UI step complete by code inspection alone.
-
-Full DoD and launch gate: [PRD §13](../PRD.md#13-for-ai-implementers-cursor--codex--claude-code--opencode). Summary also in [AGENTS.md](../../AGENTS.md#mvp-implementation-order).
+Full DoD and launch gate: [PRD §13](../PRD.md#13-for-ai-implementers-cursor--codex--claude-code--opencode).
 
 ## Why 16 steps (not 14)
 
-The original 14-step list bundled local scaffold, toolchain, Docker, and CI/CD into step 1 while repeating deploy in step 13. This order splits those concerns and moves `/api/health` before first deploy, pilot seed before UI that needs content, and content scale (~50 parts) before production launch.
+The original 14-step list bundled local scaffold, toolchain, Docker, and CI/CD into step 1 while repeating deploy in step 13. This order split those concerns and moved `/api/health` before first deploy, pilot seed before UI that needs content, and content scale (~50 parts) before production launch.
 
 ## PR scope guidance
 
@@ -19,8 +17,6 @@ The original 14-step list bundled local scaffold, toolchain, Docker, and CI/CD i
 | 3   | 5–7   | Docker/health, layout, consent             |
 | 4+  | 8–16  | Features, content scale, deploy, a11y gate |
 
-Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
-
 ---
 
 ## Step 1 — Local monolith (Next.js + Payload + Postgres)
@@ -30,8 +26,8 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 **Verify:**
 
 - `docker compose up -d` → Postgres healthy
-- `pnpm install && pnpm dev` → app on `http://localhost:3000`
-- `http://localhost:3000/admin` → Payload login (create first user)
+- `pnpm install && pnpm dev` → app on `http://localhost:3005`
+- `http://localhost:3005/admin` → Payload login (create first user)
 - No secrets committed; `.env.example` lists `DATABASE_URI`, `PAYLOAD_SECRET`
 
 ---
@@ -51,7 +47,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 3 — Payload collections + publish rules
 
-**Build:** `categories`, `parts` with four body blocks, domain enum, hooks per [payload-schema.md](payload-schema.md): `publishedAt` on first publish, block validation, `image_alt_el` when image set, alias-collision `relatedParts` validation.
+**Build:** `categories`, `parts` with four body blocks, domain enum, hooks per [payload-schema.md](payload-schema.md): `publishedAt` on first publish, block validation, `image_alt_el` when image set (plus `seed/` alias-collision `relatedParts` checked in `seed-lint`).
 
 **Verify:**
 
@@ -82,7 +78,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 **Verify:**
 
 - `docker build -t exartima:local .` succeeds
-- Run container with env → `curl localhost:3000/api/health` → `200` JSON
+- Run container with env → `curl localhost:3000/api/health` → `200` JSON (container port 3000)
 - Stop Postgres → health returns non-200
 - Image runs without `.env` in layers
 
@@ -106,7 +102,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 7 — Consent banner + PostHog gate
 
-**Build:** Opt-in banner («Αποδοχή» / «Συνέχεια χωρίς ανάλυση»), `localStorage`, footer reopens banner; PostHog loads **only** when production + consent + keys set.
+**Build:** Opt-in banner («Αποδοχή» / «Συνέχεια χωρίς ανάλυση»), `localStorage`, footer reopens banner; PostHog loads **only** when consent accepted + `NEXT_PUBLIC_POSTHOG_KEY` set.
 
 **Verify:**
 
@@ -123,7 +119,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 8 — Homepage (decoder entry)
 
-**Build:** Hero search → `/search?q=`, 6–10 chips from `priority-aliases.md` (`chip: true`), 8–12 recent published parts, category links secondary.
+**Build:** Hero search → `/search?q=`, chips (`priority-aliases.md` / `src/shared/chips.ts`), recent published parts, category links secondary.
 
 **Verify:**
 
@@ -144,7 +140,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 - **agent-browser pass** per [ui-check.md](ui-check.md) on `/search?q=...`
 - `?q=μπουζι` (no accent) finds `μπουζί`
-- `?q=δίσκος` shows **two** alias rows with disambiguator (`summary_el` or category)
+- `?q=δίσκος` shows **two** alias rows with disambiguator (`summary_el` + category)
 - Unknown query → empty copy + chips
 - Result count updates in `aria-live` region
 - Vitest: ranking order tests (alias beats name beats body)
@@ -153,12 +149,12 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 10 — Category + part pages
 
-**Build:** `/categories`, `/categories/[slug]`, `/parts/[slug]` — blocks in fixed `h2` order, «Έτσι το λένε στο συνεργείο», «Μην το μπερδέψεις με» / «Σχετικά εξαρτήματα», breadcrumbs, disclaimer microcopy → `/disclaimer`.
+**Build:** `/categories`, `/categories/[slug]`, `/parts/[slug]`: blocks, «Έτσι το λένε στο συνεργείο», «Μην το μπερδέψεις με» / «Σχετικά εξαρτήματα», breadcrumbs, disclaimer microcopy → `/disclaimer`. (Note: later redesigned in `feat/ui-decoder-look` to collapsible `<details>` with `whenYouHear` first.)
 
 **Verify:**
 
 - **agent-browser pass** per [ui-check.md](ui-check.md) on `/categories`, `/categories/[slug]`, `/parts/[slug]`
-- `/parts/mpouzi` (or pilot slug): four sections, aliases, one `h1`
+- `/parts/mpouzi` (or pilot slug): three sections, aliases, one `h1`
 - Collision parts show «Μην το μπερδέψεις με» with reciprocal links
 - Category page lists only parts in that category
 - Canonical URL is `/parts/:slug` (not nested under category)
@@ -193,7 +189,7 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 13 — SEO + noindex flag
 
-**Build:** Per-route `<title>` + meta description, `sitemap.xml`, Open Graph, `robots.txt`; `NEXT_PUBLIC_NOINDEX=true` → `noindex` / `X-Robots-Tag`.
+**Build:** Per-route `<title>` + meta description, `sitemap.xml`, Open Graph, `robots.txt`; `NEXT_PUBLIC_NOINDEX=true` / `NOINDEX=true` → `noindex` / `X-Robots-Tag`.
 
 **Verify:**
 
@@ -206,26 +202,25 @@ Avoid shipping CI/CD (step 15) before `/api/health` exists (step 5).
 
 ## Step 14 — Scale content to ~50 parts
 
-**Build:** Expand `seed/` + `priority-aliases.md` toward ~50 slang-first parts; all priority aliases resolve; all collision `relatedParts` complete.
+**Build:** Expand `seed/` + `priority-aliases.md` toward ~50 slang-first parts; all priority aliases resolve; all collision `relatedParts` complete. _(Later expanded in Phases 2–6 to 164 parts across all 6 domains.)_
 
 **Verify:**
 
 - **agent-browser pass** per [ui-check.md](ui-check.md): spot-check 10 random aliases from priority list → correct part(s) in search
 - `pnpm seed && pnpm test` (seed lint) green
-- Spot-check 10 random aliases from priority list → correct part(s) in search
 - `published` count ≈ 50 in admin or via script
 
 ---
 
 ## Step 15 — CI/CD + production
 
-**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy prod app, prod `/admin` + `/api/users` + `/api/graphql` behind Cloudflare Access, Sentry wired, Uptime Kuma on `/api/health`.
+**Build:** GitHub Actions (lint, typecheck, test, docker push GHCR), Dokploy prod app, prod `/admin` + `/api/users` + `/api/graphql` + `/api/graphql-playground` behind Cloudflare Access, Sentry wired, Uptime Kuma on `/api/health`.
 
 **Verify:**
 
 - PR → CI green
 - Local `/admin` works; `exartima.app/admin` → Cloudflare Access challenge, then Payload login
-- Uptime Kuma green on both hosts
+- Uptime Kuma green
 - Sentry test error appears in dashboard
 - Prod: PostHog only after consent (step 7) on real domain
 
@@ -240,31 +235,9 @@ See [deploy-hetzner.md](deploy-hetzner.md) for Dokploy/Traefik/Cloudflare detail
 **Verify:**
 
 - **agent-browser pass** per [ui-check.md](ui-check.md): keyboard walkthrough home → search → part → legal pages → consent
-- Keyboard-only walkthrough: home → search → part → legal pages → consent
 - axe or equivalent: no critical violations on home, search, part, legal
 - Contrast check on text + chips + focus rings
 - 44px touch targets on search, chips, mic, consent buttons
 - Document pass/fail checklist — **launch blocked if any fail**
 
-**Status:** ✅ **PASS (2026-08-26)** — report: [../a11y-launch-gate-report.md](../a11y-launch-gate-report.md). MVP build order complete; production launch pending.
-
----
-
-## Mapping from old 14-step list
-
-| Old step                                 | New steps                          |
-| ---------------------------------------- | ---------------------------------- |
-| 1 Scaffold + tooling + Docker + pipeline | **1–2**, **5**, **15**             |
-| 2 Collections                            | **3**                              |
-| 3 priority-aliases + seed ~50            | **4** pilot, **14** scale          |
-| 4 Layout                                 | **6**                              |
-| 5 Legal pages                            | **6**                              |
-| 6 Consent                                | **7**                              |
-| 7 Homepage                               | **8**                              |
-| 8 Search                                 | **9**                              |
-| 9 Category + part                        | **10**                             |
-| 10 STT                                   | **11**                             |
-| 11 Cloudinary                            | **12**                             |
-| 12 SEO                                   | **13**                             |
-| 13 Deploy + health                       | **5** health, **15** deploy        |
-| 14 A11y                                  | **16** (+ mini checks in UI steps) |
+**Status:** Phase 1 baseline passed **2026-08-26** ([../a11y-launch-gate-report.md](../a11y-launch-gate-report.md)); requires re-verification for post-MVP UI changes before `exartima.app` public launch.

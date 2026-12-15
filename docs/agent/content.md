@@ -1,37 +1,36 @@
 # Playbook: Content & parts (Exartima)
 
-Use when authoring or editing **parts** and **categories** in Payload, or seeding Greek copy.
+Use when authoring or editing **parts** and **categories** in Payload or `seed/`.
 
-PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-aliases.md](../content/priority-aliases.md).
+PRD: [../PRD.md](../PRD.md) §6. Priority aliases: [priority-aliases.md](../content/priority-aliases.md). Schema details: [payload-schema.md](payload-schema.md).
 
-## Content strategy (MVP)
+## Content strategy
 
-- **Slang-first:** seed from `docs/content/priority-aliases.md`, not balanced category quotas.
-- Launch target: **~50 parts** with priority garage terms resolving cleanly.
-- **Decoder-first:** aliases matter more than filling every category evenly.
+- **Decoder-first & slang-first:** prioritize garage/trade terms users hear over balanced category quotas.
+- **All six domains are published:** `car` (~87 seeded parts across 13 categories), `motorcycle`, `scooter`, `tool`, `construction`, and `farmland` (~164 total seeded parts across 26 categories in [seed/parts.json](../../seed/parts.json) and [seed/categories.json](../../seed/categories.json)).
+- **Register:** mainland Standard Modern Greek (ΚΝΕ) only: exclude Cypriot dialect variants across all domains.
 
 ## Part writing template (friend tone, εσύ)
 
-1. **name_el** — Common Greek name; add clarification in parentheses if needed: «Μπουζί (μπουζί ανάφλεξης)».
-2. **summary_el** — ≤160 chars; one sentence hook; also used as search disambiguator.
-3. **body** blocks (all required on publish):
+1. **`name_el`**: Common Greek name; add clarification in parentheses if needed: «Μπουζί» or «Τουρμπίνα (υπερσυμπιεστής)».
+2. **`summary_el`**: ≤160 chars; one-sentence hook; also serves as search disambiguator.
+3. **`body` blocks** (all 4 required on publish):
    - `whatIs` — Τι είναι
-   - `whatItDoes` — Τι κάνει (shown under one heading with `whatIs`: «Τι είναι και τι κάνει»)
+   - `whatItDoes`: Τι κάνει (rendered merged with `whatIs` under «Τι είναι και τι κάνει»)
    - `where` — Πού βρίσκεται (απλά)
-   - `whenYouHear` — Πότε το ακούς στο συνεργείο
-4. **aliases_el** — All slang/shop terms users might search (lowercase variants OK).
-5. **domains** — `["car"]` for v1.
-6. **categories** — At least one; must share a domain with the part.
-7. **relatedParts** — **Required** when alias overlaps another part; reciprocal links.
-8. **status** — `draft` while WIP; `published` when live.
-9. **publishedAt** — Set on first publish (drives homepage recent list).
-10. **image**: optional. No image means no image area on the page.
+   - `whenYouHear`: Πότε το ακούς στο συνεργείο (**rendered first and open by default** on the part page)
+4. **`aliases_el`**: Shop/slang terms users search.
+5. **`domains`**: One or more from the 6-domain enum.
+6. **`categories`**: At least one; should share a domain with the part (enforced for `seed/` in `tests/seed-lint.test.ts`).
+7. **`relatedParts`**: Reciprocal links required when an alias overlaps another part (enforced for `seed/` in `tests/seed-lint.test.ts`).
+8. **`_status` / `publishedAt`**: `draft` while WIP; `published` sets `publishedAt` automatically on first publish (drives homepage recent list).
+9. **`image` / `image_alt_el`**: Optional; no fallback icon or placeholder when unset.
 
 ## Avoid
 
 - Imperative repair steps («άλλαξέ το έτσι»).
 - Textbook tone or long spec lists.
-- Wrong alias → wrong part (prefer disambiguation entries).
+- Mapping an ambiguous alias to only one part without disambiguation.
 
 ## Aliases & disambiguation
 
@@ -41,35 +40,20 @@ PRD: [../PRD.md](../PRD.md) §6, Appendix B, F, G. Priority aliases: [priority-a
 | φίλτρο  | Air/oil/fuel/cabin | Separate entries                                                             |
 | σωλήνας | Context-dependent  | Split by domain when meanings differ                                         |
 
-On part pages:
+On part pages, [partitionRelated](../../src/shared/relatedParts.ts) splits `relatedParts` into:
 
-- Linked parts sharing an alias or its head word (e.g. «τρόμπα βενζίνης» / «τρόμπα φρένων»): section **«Μην το μπερδέψεις με»**
-- Other links: **«Σχετικά εξαρτήματα»**
+- **«Μην το μπερδέψεις με»** for linked parts sharing an alias or its first word (e.g. «τρόμπα βενζίνης» / «τρόμπα φρένων»)
+- **«Σχετικά εξαρτήματα»** for all other linked parts
 
 ## Images
 
-- Upload via Payload → Cloudinary when available.
-- Always set **image_alt_el** in Greek when image present.
-- Otherwise leave it empty. No fallback icon or placeholder is shown.
+- Upload via Payload `/admin` → Cloudinary when `CLOUDINARY_*` is configured.
+- Always set **`image_alt_el`** in Greek when an image is attached.
+- Note: [cloudinaryAdapter.ts](../../src/storage/cloudinaryAdapter.ts) uses `overwrite: true` keyed by filename stem in folder `exartima`, so use distinct filenames.
 - No unlicensed shop photos.
-
-## Categories (v1 car)
-
-Suggested slugs: `kinitiras`, `frena`, `anarsi`, `ilektrika`, `karossi`, `exatmisi`, `metadosi`, `klimatismos`, `esoteriko`.
 
 ## Authoring workflow
 
-**Prod DB is canonical.** Live content is created and edited in **`https://exartima.app/admin`** (behind Cloudflare Access + Payload login). Use draft → publish for review.
-
-`seed/` is a **bootstrap** source, not a mirror of prod:
-
-1. Bulk-add new parts to `seed/` JSON; update `docs/content/priority-aliases.md` for new slang (`chip: true` for chips).
-2. Try locally: `docker compose up -d`, `pnpm seed --update`, `pnpm dev`.
-3. Commit seed + priority list.
-4. Merge to `main`. On deploy the prod container imports **new** slugs automatically (`SEED_ON_BOOT=1`). Each slug is imported once (`seed_imports` ledger): existing prod docs are never overwritten, and parts you delete in admin stay deleted.
-
-Editing an existing part's entry in `seed/` does **not** change prod — edit it in prod `/admin`. `pnpm seed --update` (overwrite) is for the local DB only.
-
-## Seed list
-
-See PRD Appendix G for ~25 starter parts; extend slang-first toward **~50** via priority alias list.
+- **Live edits:** edit existing parts in **prod `/admin`** (see [deploy-hetzner.md](deploy-hetzner.md)).
+- **New seed entries:** add new parts/categories to `seed/`, update [priority-aliases.md](../content/priority-aliases.md), test locally (`docker compose up -d && pnpm seed --update && pnpm dev` + `pnpm test` for seed lint), commit, and merge to `main`.
+- On prod boot (`SEED_ON_BOOT=1`), only slugs not yet in `seed_imports` are created; existing prod docs are never overwritten. `pnpm seed --update` overwrites from `seed/` and is for local dev only.
