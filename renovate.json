@@ -41,6 +41,27 @@
       "automergeType": "pr"
     },
     {
+      "description": "Group major npm updates (payload, react, node, biome keep their own groups below)",
+      "matchUpdateTypes": ["major"],
+      "matchManagers": ["npm"],
+      "groupName": "npm packages (major)",
+      "groupSlug": "major-npm-packages"
+    },
+    {
+      "description": "Group major GitHub Actions updates",
+      "matchUpdateTypes": ["major"],
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions (major)",
+      "groupSlug": "major-github-actions"
+    },
+    {
+      "description": "Group major Docker image updates (node, postgres handled below)",
+      "matchUpdateTypes": ["major"],
+      "matchDatasources": ["docker"],
+      "groupName": "Docker images (major)",
+      "groupSlug": "major-docker-images"
+    },
+    {
       "groupName": "payload",
       "matchPackageNames": ["payload", "/^@payloadcms//"]
     },
@@ -56,11 +77,13 @@
       "automerge": false
     },
     {
-      "description": "Local Postgres must match prod (Dokploy). Manual merge; update the Dokploy image in the same step.",
+      "description": "Local Postgres must match prod (Dokploy). Exact minor tag, no digest: PRs only on Postgres minor releases, not base-image rebuilds. Manual merge; update the Dokploy image in the same step.",
+      "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
+      "pinDigests": false,
       "automerge": false,
       "prBodyNotes": [
-        "⚠️ Before merging: set the Dokploy prod Postgres image to the exact same `postgres:<tag>@<digest>` as `docker-compose.yml`. See docs/agent/deploy-hetzner.md#postgres."
+        "⚠️ Before merging: set the Dokploy prod Postgres image to the exact same `postgres:<tag>` as `docker-compose.yml`. See docs/agent/deploy-hetzner.md#postgres."
       ]
     },
     {
@@ -84,6 +107,10 @@
         "fileFilters": ["**/**"],
         "executionMode": "branch"
       }
+    },
+    {
+      "matchPackageNames": ["renovatebot/github-action"],
+      "extends": ["schedule:weekly"]
     }
   ]
 }

@@ -52,7 +52,7 @@ Same DB; no content migration needed.
 ## Launch runbook (VPS + Dokploy already installed)
 
 1. **Accounts / packages:** Create Sentry project (keep DSN) and PostHog Cloud EU project (keep key + host). Ensure public GHCR package `ghcr.io/dimitristrechas/exartima` is **public** (no registry login needed on Dokploy).
-2. **Dokploy Postgres:** Create service `exartima-db` (`exartima_prod` DB, `exartima_prod_user`), no external port. Pin the exact `postgres:<tag>@sha256:<digest>` from [docker-compose.yml](../../docker-compose.yml).
+2. **Dokploy Postgres:** Create service `exartima-db` (`exartima_prod` DB, `exartima_prod_user`), no external port. Pin the exact `postgres:<tag>` (exact minor, no digest) from [docker-compose.yml](../../docker-compose.yml).
 3. **Dokploy app:** `exartima-prod`, image `ghcr.io/dimitristrechas/exartima:prod`, branch `main`.
 4. **GitHub secret:** `DOKPLOY_PROD_WEBHOOK_URL` from Dokploy → `exartima-prod` → Webhooks.
 5. **Cloudflare:**
@@ -81,7 +81,7 @@ Same DB; no content migration needed.
 
 ## Postgres, migrations & boot seed
 
-- **Version lock:** Prod (Dokploy) and local ([docker-compose.yml](../../docker-compose.yml)) must use the identical `postgres:<tag>@sha256:<digest>` image.
+- **Version lock:** Prod (Dokploy) and local ([docker-compose.yml](../../docker-compose.yml)) must use the identical `postgres:<tag>` (exact minor, no digest) image.
   - Renovate Postgres PRs never automerge ([renovate.json](../../renovate.json)): update Dokploy's image first, then merge.
   - Majors are disabled in Renovate: major upgrades require `pg_upgrade` on prod plus bumping `POSTGRES_MAJOR` in [src/shared/postgres.ts](../../src/shared/postgres.ts).
   - `/api/health` returns `503` (`postgres_version_mismatch`) on major mismatch; [tests/versions-sync.test.ts](../../tests/versions-sync.test.ts) checks `docker-compose.yml` ↔ `POSTGRES_MAJOR` and `.nvmrc` ↔ `Dockerfile`.
@@ -109,5 +109,5 @@ Same DB; no content migration needed.
 ## Security checklist
 
 - Hetzner Cloud Firewall: ports 22 (SSH restricted), 80, 443 (Cloudflare IPs only after cutover). DB has no public port.
-- Keep OS, Dokploy, and pinned container digests updated (via Renovate + CI).
+- Keep OS, Dokploy, and pinned container versions updated (via Renovate + CI).
 - Never commit `.env` or secrets.

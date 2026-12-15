@@ -20,11 +20,9 @@ describe('pinned runtime versions stay in sync', () => {
     }
   });
 
-  it('docker-compose Postgres is digest-pinned on POSTGRES_MAJOR', () => {
+  it('docker-compose Postgres is an exact minor tag on POSTGRES_MAJOR', () => {
     const image = read('docker-compose.yml').match(/image: (postgres:\S+)/)?.[1];
 
-    expect(image).toMatch(
-      new RegExp(`^postgres:${POSTGRES_MAJOR}\\.\\d+-alpine@sha256:[a-f0-9]{64}$`),
-    );
+    expect(image).toMatch(new RegExp(`^postgres:${POSTGRES_MAJOR}\\.\\d+-alpine$`));
   });
 });
