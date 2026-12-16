@@ -86,9 +86,7 @@ export type AliasPart = {
 };
 
 export type AliasResolution =
-  | { type: 'part'; slug: string }
-  | { type: 'search'; query: string }
-  | { type: 'none' };
+  { type: 'part'; slug: string } | { type: 'search'; query: string } | { type: 'none' };
 
 /**
  * Resolve a /ο/:alias slug to a redirect target.

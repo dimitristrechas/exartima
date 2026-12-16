@@ -5,10 +5,7 @@ import { ISSUE_TYPE_LABELS, ISSUE_TYPES, type IssueType } from '@/reports/report
 import styles from './ReportForm.module.css';
 
 type Status =
-  | { kind: 'idle' }
-  | { kind: 'sending' }
-  | { kind: 'error'; message: string }
-  | { kind: 'done' };
+  { kind: 'idle' } | { kind: 'sending' } | { kind: 'error'; message: string } | { kind: 'done' };
 
 export function ReportForm({ partSlug }: { partSlug: string }) {
   const [checked, setChecked] = useState<IssueType[]>([]);
