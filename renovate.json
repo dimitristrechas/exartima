@@ -9,7 +9,7 @@
   "commitMessagePrefix": "chore(deps): ",
   "osvVulnerabilityAlerts": true,
   "platformAutomerge": true,
-  "rebaseWhen": "conflicted",
+  "rebaseWhen": "auto",
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
