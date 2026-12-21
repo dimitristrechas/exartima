@@ -89,6 +89,13 @@
       "matchPackageNames": ["payload", "/^@payloadcms//"]
     },
     {
+      "description": "Payload minor/patch automerged after required CI; majors stay manual",
+      "matchPackageNames": ["payload", "/^@payloadcms//"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
       "groupName": "react",
       "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
     },
