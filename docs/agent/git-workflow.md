@@ -43,7 +43,7 @@ Do not skip hooks unless the user explicitly requests `--no-verify`.
 
 ## Dependency updates (Renovate)
 
-- Self-hosted via [.github/workflows/renovate.yml](../../.github/workflows/renovate.yml) + [renovate.json](../../renovate.json) + [.github/renovate/config.js](../../.github/renovate/config.js).
+- Self-hosted via [.github/workflows/renovate.yml](../../.github/workflows/renovate.yml) + [renovate.json](../../renovate.json) + [.github/renovate/config.js](../../.github/renovate/config.js). Shared settings (schedule, release-age holds, major grouping) come from [`dimitristrechas/renovate-config`](https://github.com/dimitristrechas/renovate-config); `renovate.json` holds only what is specific to this repo.
 - **Schedule:** minor/patch/digest updates and lock file maintenance run on Mondays, majors daily before 10am Athens time. Security fixes ignore the schedule. GitHub can delay scheduled runs by hours, so avoid narrow windows: `schedule:weekly` (Monday before 4am) rarely matches.
 - Minor/patch/digest deps automerge after CI, **except** `react`/`react-dom`, `@biomejs/biome` (runs `biome migrate` + format on branch), `node` major, and `postgres` (exact minor tag, no digest). Majors are grouped per ecosystem (npm, Actions, Docker) and merged by hand. Payload minor/patch is its own group, automerged.
 - **Postgres & Node sync:** [tests/versions-sync.test.ts](../../tests/versions-sync.test.ts) fails CI if [Dockerfile](../../Dockerfile) drifts from [.nvmrc](../../.nvmrc) or [docker-compose.yml](../../docker-compose.yml) drifts from `POSTGRES_MAJOR` in [src/shared/postgres.ts](../../src/shared/postgres.ts).
