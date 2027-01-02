@@ -7,7 +7,14 @@
       "description": "Minor/patch/digest grouped, automerged after required CI (lint/typecheck/test + Docker build). Node runtime bumps land in one PR for Dockerfile and .nvmrc.",
       "groupName": "all minor and patch dependencies",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "matchPackageNames": ["!payload", "!/^@payloadcms//", "!react", "!react-dom", "!@biomejs/biome", "!postgres"],
+      "matchPackageNames": [
+        "!payload",
+        "!/^@payloadcms//",
+        "!react",
+        "!react-dom",
+        "!@biomejs/biome",
+        "!postgres"
+      ],
       "automerge": true,
       "automergeType": "pr"
     },
