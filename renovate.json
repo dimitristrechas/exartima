@@ -14,7 +14,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
-    "extends": ["schedule:weekly"]
+    "schedule": ["* * * * 1"]
   },
   "customManagers": [
     {
@@ -141,7 +141,12 @@
     },
     {
       "matchPackageNames": ["renovatebot/github-action"],
-      "extends": ["schedule:weekly"]
+      "schedule": ["* * * * 1"]
+    },
+    {
+      "description": "Keep last: every minor/patch/pin/digest update waits for Monday. The window is the whole day because GitHub can delay scheduled runs by hours. Security fixes ignore the schedule",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "schedule": ["* * * * 1"]
     }
   ]
 }
